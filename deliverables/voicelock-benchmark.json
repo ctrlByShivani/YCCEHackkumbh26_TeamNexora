@@ -1,0 +1,935 @@
+{
+  "generated_at": "2026-12-18T09:47:18Z",
+  "hardware": {
+    "cpu_count": 16,
+    "backend_rss_start_mb": 193.2,
+    "backend_rss_end_mb": 312.4
+  },
+  "enrollment_ms": 2512.6,
+  "scenarios_15": {
+    "scenarios": [
+      {
+        "scenario": "01_primary_quiet",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 0,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.7646191120147705,
+        "median_snr_db": 31.722548157003786,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": 500.0,
+        "extraction_p50_ms": 4.9543499771971256,
+        "verification_p50_ms": 33.110199961811304,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "Kirchhoff-चा नियम circuit-मध्ये current आणि voltage शोधण्यासाठी कसा वापरायचा?",
+        "voicelock_stt": "Kirchhoff-चा नियम circuit-मध्ये current आणि voltage शोधण्यासाठी. कसा वापरायचा?",
+        "baseline_term_hit": true,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "02_primary_fan_10db",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 0,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.578799307346344,
+        "median_snr_db": 8.029557083105626,
+        "stage1_duck_after_onset_ms": 240.0,
+        "stage2_confirm_after_onset_ms": 840.0,
+        "extraction_p50_ms": 4.842200025450438,
+        "verification_p50_ms": 32.922750018769875,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "Kirchhoff-चा नियम circuit-मध्ये current आणि voltage शोधण्यासाठी कसा वापरायचा?",
+        "voicelock_stt": "Kirchhoff-चा नियम circuit-मध्ये current आणि voltage शोधण्यासाठी. कसा वापरायचा?",
+        "baseline_term_hit": true,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "03_bg_female_only",
+        "role": "background",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": true,
+        "voicelock_accepted": false,
+        "voicelock_rejected_events": 2,
+        "voicelock_silero_starts": 0,
+        "max_similarity": null,
+        "median_snr_db": 2.4363685348860495,
+        "stage1_duck_after_onset_ms": 1000.0,
+        "stage2_confirm_after_onset_ms": null,
+        "extraction_p50_ms": 5.009549960959703,
+        "verification_p50_ms": null,
+        "false_barge_baseline": true,
+        "false_barge_voicelock": false,
+        "baseline_stt": "अरे, आज डब्यात काय आणलं आहेस? बाहेर खूप पाऊस पडत आहे आणि bus",
+        "voicelock_stt": ""
+      },
+      {
+        "scenario": "03b_bg_male_only",
+        "role": "background",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": true,
+        "voicelock_accepted": false,
+        "voicelock_rejected_events": 2,
+        "voicelock_silero_starts": 3,
+        "max_similarity": 0.22951672971248627,
+        "median_snr_db": 36.33730874827185,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": null,
+        "extraction_p50_ms": 4.806499986443669,
+        "verification_p50_ms": 15.108600025996566,
+        "false_barge_baseline": true,
+        "false_barge_voicelock": false
+      },
+      {
+        "scenario": "04_simultaneous_overlap_equal",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 1,
+        "voicelock_silero_starts": 1,
+        "max_similarity": 0.6829074621200562,
+        "median_snr_db": 22.228858148020223,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": 1160.0,
+        "extraction_p50_ms": 4.793400003109127,
+        "verification_p50_ms": 32.485100033227354,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "अरे आजचा नियम circuitमध्ये current आणि voltage शोधण्यासाठी कसा वापरायचा?",
+        "voicelock_stt": "Kirchhoff-चा नियम circuit-मध्ये current आणि voltage शोधण्यासाठी कसा वापरायचा?",
+        "baseline_term_hit": false,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "05_bg_while_ai_answering",
+        "role": "background_barge",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": true,
+        "voicelock_accepted": false,
+        "voicelock_rejected_events": 2,
+        "voicelock_silero_starts": 3,
+        "max_similarity": 0.22951672971248627,
+        "median_snr_db": 36.33730874827185,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": null,
+        "extraction_p50_ms": 4.950150003423914,
+        "verification_p50_ms": 15.520300017669797,
+        "false_barge_baseline": true,
+        "false_barge_voicelock": false
+      },
+      {
+        "scenario": "06_genuine_barge_in_while_ai_answering",
+        "role": "primary_barge",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 1,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.7862507104873657,
+        "median_snr_db": 24.329843336102694,
+        "stage1_duck_after_onset_ms": 80.0,
+        "stage2_confirm_after_onset_ms": 1040.0,
+        "extraction_p50_ms": 5.596199975116178,
+        "verification_p50_ms": 35.503749997587875,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false
+      },
+      {
+        "scenario": "07_quiet_primary_louder_bg",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 1,
+        "voicelock_silero_starts": 1,
+        "max_similarity": 0.5861907601356506,
+        "median_snr_db": 18.27537451143918,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": 1160.0,
+        "extraction_p50_ms": 4.982649988960475,
+        "verification_p50_ms": 33.618400018895045,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "अरे आज डब्यात काय आणलं आहेस? बाहेर खूप पाऊस पडत आहे. आणि बस.",
+        "voicelock_stt": "Kirchhoff-चा नियम circuit-मध्ये current आणि voltage शोधण्यासाठी कसा वापरायचा?",
+        "baseline_term_hit": false,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "08_distant_reverb_primary",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 0,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.7552407383918762,
+        "median_snr_db": 31.80376632143711,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": 520.0,
+        "extraction_p50_ms": 4.833599989069626,
+        "verification_p50_ms": 32.71594998659566,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false
+      },
+      {
+        "scenario": "09_marathi_english_codemix",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 1,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.7862507104873657,
+        "median_snr_db": 24.329843336102694,
+        "stage1_duck_after_onset_ms": 80.0,
+        "stage2_confirm_after_onset_ms": 1040.0,
+        "extraction_p50_ms": 4.894500016234815,
+        "verification_p50_ms": 32.66764999716543,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "थांब, मला Newton-चा दुसरा नियम आणि acceleration-चे सूत्र सांग.",
+        "voicelock_stt": "हम. मला Newton-चा दुसरा नियम आणि acceleration-चे सूत्र सांग.",
+        "baseline_term_hit": true,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "10_hindi_english_codemix",
+        "role": "same_spk_or_hi",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 0,
+        "voicelock_silero_starts": 1,
+        "max_similarity": 0.7861083149909973,
+        "median_snr_db": 38.40206206470857,
+        "stage1_duck_after_onset_ms": 20.0,
+        "stage2_confirm_after_onset_ms": 480.0,
+        "extraction_p50_ms": 4.83364998945035,
+        "verification_p50_ms": 32.65169996302575,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "Acceleration और velocity का फ़र्क एक छोटे उदाहरण से बताओ।",
+        "voicelock_stt": "Acceleration और velocity का फ़र्क एक छोटे उदाहरण से बताओ।",
+        "baseline_term_hit": true,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "11_difficult_tech_vocab",
+        "role": "primary_en",
+        "baseline_silero_starts": 2,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 0,
+        "voicelock_silero_starts": 1,
+        "max_similarity": 0.7411233186721802,
+        "median_snr_db": 37.30508605689765,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": 520.0,
+        "extraction_p50_ms": 4.846499999985099,
+        "verification_p50_ms": 32.803700014483184,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false,
+        "baseline_stt": "Explain electromagnetic induction and Faraday law in one concise sentence.",
+        "voicelock_stt": "Explain electromagnetic induction and Faraday law in one concise sentence.",
+        "baseline_term_hit": true,
+        "voicelock_term_hit": true
+      },
+      {
+        "scenario": "12_ai_loudspeaker_echo_only",
+        "role": "background",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": true,
+        "voicelock_accepted": false,
+        "voicelock_rejected_events": 2,
+        "voicelock_silero_starts": 3,
+        "max_similarity": 0.19616484642028809,
+        "median_snr_db": 28.13765422127835,
+        "stage1_duck_after_onset_ms": 20.0,
+        "stage2_confirm_after_onset_ms": null,
+        "extraction_p50_ms": 4.805600008694455,
+        "verification_p50_ms": 15.334399999119341,
+        "false_barge_baseline": true,
+        "false_barge_voicelock": false
+      },
+      {
+        "scenario": "13_multiple_classroom_speakers_bg",
+        "role": "background",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": true,
+        "voicelock_accepted": false,
+        "voicelock_rejected_events": 1,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.17938052117824554,
+        "median_snr_db": 25.366121204094725,
+        "stage1_duck_after_onset_ms": 80.0,
+        "stage2_confirm_after_onset_ms": null,
+        "extraction_p50_ms": 4.79300000006333,
+        "verification_p50_ms": 15.06639999570325,
+        "false_barge_baseline": true,
+        "false_barge_voicelock": false
+      },
+      {
+        "scenario": "14_packet_jitter_dropout_primary",
+        "role": "primary",
+        "baseline_silero_starts": 1,
+        "baseline_would_accept_bg": false,
+        "voicelock_accepted": true,
+        "voicelock_rejected_events": 0,
+        "voicelock_silero_starts": 2,
+        "max_similarity": 0.7705727815628052,
+        "median_snr_db": 31.308249168251358,
+        "stage1_duck_after_onset_ms": 40.0,
+        "stage2_confirm_after_onset_ms": 500.0,
+        "extraction_p50_ms": 4.822999995667487,
+        "verification_p50_ms": 32.767800032161176,
+        "false_barge_baseline": false,
+        "false_barge_voicelock": false
+      }
+    ],
+    "summary": {
+      "primary_acceptance_rate": 1.0,
+      "primary_false_rejection_rate": 0.0,
+      "baseline_bg_false_acceptance_rate": 1.0,
+      "voicelock_bg_false_acceptance_rate": 0.0,
+      "baseline_false_interruption_rate": 1.0,
+      "voicelock_false_interruption_rate": 0.0,
+      "stage1_duck_median_ms": 40.0,
+      "stage2_confirm_median_ms": 680.0
+    }
+  },
+  "ed02_suite": {
+    "provenance": "Synthesized Bulbul v4 Flash Marathi/Hindi utterances mixed at 10 dB SNR with deterministic synthetic fan+transient noise (seed 20261218). Separate from human-consented corpus.",
+    "utterances": 20,
+    "total_terms": 25,
+    "baseline_10db_micro_recall": 1.0,
+    "keyterms_raw_10db_micro_recall": 1.0,
+    "keyterms_corrected_10db_micro_recall": 1.0,
+    "baseline_10db_mean_wer": 0.020535714285714286,
+    "upgraded_10db_mean_wer": 0.020535714285714286,
+    "stt_finalization_p50_ms": 125.0,
+    "rows": [
+      {
+        "id": "u01",
+        "language": "mr-IN",
+        "subject": "Computer Science",
+        "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+        "terms": [
+          "Dijkstra"
+        ],
+        "baseline_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा शोधतो?",
+        "keyterms_raw_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा शोधतो?",
+        "keyterms_corrected_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा शोधतो?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 188.00000002374873
+      },
+      {
+        "id": "u02",
+        "language": "hi-IN",
+        "subject": "Maths",
+        "reference": "इस matrix का eigenvalue क्या बताता है?",
+        "terms": [
+          "matrix",
+          "eigenvalue"
+        ],
+        "baseline_transcript": "इस matrix का eigenvalue क्या बताता है?",
+        "keyterms_raw_transcript": "इस matrix का eigenvalue क्या बताता है?",
+        "keyterms_corrected_transcript": "इस matrix का eigenvalue क्या बताता है?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 62.000000034458935
+      },
+      {
+        "id": "u03",
+        "language": "mr-IN",
+        "subject": "Physics",
+        "reference": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+        "terms": [
+          "Kirchhoff"
+        ],
+        "baseline_transcript": "Kirchhoff-चा नियम circuit-मध्ये कसा वापरायचा?",
+        "keyterms_raw_transcript": "Kirchhoff-चा नियम circuit-मध्ये कसा वापरायचा?",
+        "keyterms_corrected_transcript": "Kirchhoff-चा नियम circuit-मध्ये कसा वापरायचा?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 125.0
+      },
+      {
+        "id": "u04",
+        "language": "hi-IN",
+        "subject": "Computer Science",
+        "reference": "इस algorithm की Big-O complexity समझाओ.",
+        "terms": [
+          "Big-O"
+        ],
+        "baseline_transcript": "इस algorithm की Big O complexity समझाओ।",
+        "keyterms_raw_transcript": "इस algorithm की Big-O complexity समझाओ।",
+        "keyterms_corrected_transcript": "इस algorithm की Big-O complexity समझाओ।",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.14285714285714285,
+        "keyterms_wer": 0.14285714285714285,
+        "stt_finalization_ms": 0.0
+      },
+      {
+        "id": "u05",
+        "language": "mr-IN",
+        "subject": "Computer Science",
+        "reference": "recursion आणि iteration यात काय फरक आहे?",
+        "terms": [
+          "recursion"
+        ],
+        "baseline_transcript": "Recursion आणि Iteration यात काय फरक आहे?",
+        "keyterms_raw_transcript": "recursion आणि iteration यात काय फरक आहे?",
+        "keyterms_corrected_transcript": "recursion आणि iteration यात काय फरक आहे?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 93.99999998277053
+      },
+      {
+        "id": "u06",
+        "language": "hi-IN",
+        "subject": "Physics",
+        "reference": "acceleration और velocity का फर्क उदाहरण से बताओ.",
+        "terms": [
+          "acceleration",
+          "velocity"
+        ],
+        "baseline_transcript": "Acceleration और Velocity का फर्क उदाहरण से बताओ।",
+        "keyterms_raw_transcript": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+        "keyterms_corrected_transcript": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.125,
+        "keyterms_wer": 0.125,
+        "stt_finalization_ms": 141.00000000325963
+      },
+      {
+        "id": "u07",
+        "language": "mr-IN",
+        "subject": "Chemistry",
+        "reference": "entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+        "terms": [
+          "entropy",
+          "enthalpy"
+        ],
+        "baseline_transcript": "Entropy आणि enthalpy-चा अर्थ सोप्या भाषेत सांग.",
+        "keyterms_raw_transcript": "entropy आणि enthalpy-चा अर्थ सोप्या भाषेत सांग.",
+        "keyterms_corrected_transcript": "entropy आणि enthalpy-चा अर्थ सोप्या भाषेत सांग.",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 125.0
+      },
+      {
+        "id": "u08",
+        "language": "hi-IN",
+        "subject": "Maths",
+        "reference": "derivative से curve की slope कैसे मिलती है?",
+        "terms": [
+          "derivative"
+        ],
+        "baseline_transcript": "derivative से curve की slope कैसे मिलती है?",
+        "keyterms_raw_transcript": "derivative से curve की slope कैसे मिलती है?",
+        "keyterms_corrected_transcript": "derivative से curve की slope कैसे मिलती है?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 125.0
+      },
+      {
+        "id": "u09",
+        "language": "mr-IN",
+        "subject": "Maths",
+        "reference": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+        "terms": [
+          "integral"
+        ],
+        "baseline_transcript": "Integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+        "keyterms_raw_transcript": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+        "keyterms_corrected_transcript": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 108.99999999674037
+      },
+      {
+        "id": "u10",
+        "language": "hi-IN",
+        "subject": "Maths",
+        "reference": "इस घटना की probability कैसे निकालेंगे?",
+        "terms": [
+          "probability"
+        ],
+        "baseline_transcript": "इस घटना की probability कैसे निकालेंगे?",
+        "keyterms_raw_transcript": "इस घटना की probability कैसे निकालेंगे?",
+        "keyterms_corrected_transcript": "इस घटना की probability कैसे निकालेंगे?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 516.0000000032596
+      },
+      {
+        "id": "u11",
+        "language": "mr-IN",
+        "subject": "Maths",
+        "reference": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+        "terms": [
+          "vector"
+        ],
+        "baseline_transcript": "Vector-ची दिशा आणि magnitude कशी ठरवतात?",
+        "keyterms_raw_transcript": "vector-ची दिशा आणि magnitude कशी ठरवतात?",
+        "keyterms_corrected_transcript": "vector-ची दिशा आणि magnitude कशी ठरवतात?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 125.0
+      },
+      {
+        "id": "u12",
+        "language": "hi-IN",
+        "subject": "Physics",
+        "reference": "टक्कर में momentum क्यों conserve होता है?",
+        "terms": [
+          "momentum"
+        ],
+        "baseline_transcript": "टक्कर में momentum क्यों conserve होता है?",
+        "keyterms_raw_transcript": "टक्कर में momentum क्यों conserve होता है?",
+        "keyterms_corrected_transcript": "टक्कर में momentum क्यों conserve होता है?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 78.00000003771856
+      },
+      {
+        "id": "u13",
+        "language": "mr-IN",
+        "subject": "Physics",
+        "reference": "resistance वाढल्यावर current कसा बदलतो?",
+        "terms": [
+          "resistance"
+        ],
+        "baseline_transcript": "Resistance वाढल्यावर current कसा बदलतो?",
+        "keyterms_raw_transcript": "resistance वाढल्यावर current कसा बदलतो?",
+        "keyterms_corrected_transcript": "resistance वाढल्यावर current कसा बदलतो?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 47.0000000204891
+      },
+      {
+        "id": "u14",
+        "language": "hi-IN",
+        "subject": "Physics",
+        "reference": "voltage और force में क्या संबंध है?",
+        "terms": [
+          "voltage",
+          "force"
+        ],
+        "baseline_transcript": "Voltage और Force में क्या संबंध है?",
+        "keyterms_raw_transcript": "voltage और force में क्या संबंध है?",
+        "keyterms_corrected_transcript": "voltage और force में क्या संबंध है?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 93.99999998277053
+      },
+      {
+        "id": "u15",
+        "language": "mr-IN",
+        "subject": "Chemistry",
+        "reference": "molecule आणि atom यात फरक काय आहे?",
+        "terms": [
+          "molecule"
+        ],
+        "baseline_transcript": "Molecule आणि Atom यात फरक काय आहे?",
+        "keyterms_raw_transcript": "molecule आणि atom यात फरक काय आहे?",
+        "keyterms_corrected_transcript": "molecule आणि atom यात फरक काय आहे?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 125.0
+      },
+      {
+        "id": "u16",
+        "language": "hi-IN",
+        "subject": "Chemistry",
+        "reference": "catalyst reaction की गति कैसे बदलता है?",
+        "terms": [
+          "catalyst"
+        ],
+        "baseline_transcript": "catalyst reaction की गति कैसे बदलता है?",
+        "keyterms_raw_transcript": "catalyst reaction की गति कैसे बदलता है?",
+        "keyterms_corrected_transcript": "catalyst reaction की गति कैसे बदलता है?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 139.99999995576218
+      },
+      {
+        "id": "u17",
+        "language": "mr-IN",
+        "subject": "Chemistry",
+        "reference": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+        "terms": [
+          "equilibrium"
+        ],
+        "baseline_transcript": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+        "keyterms_raw_transcript": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+        "keyterms_corrected_transcript": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 155.9999999590218
+      },
+      {
+        "id": "u18",
+        "language": "hi-IN",
+        "subject": "Chemistry",
+        "reference": "oxidation में electron क्यों निकलता है?",
+        "terms": [
+          "oxidation",
+          "electron"
+        ],
+        "baseline_transcript": "Oxidation में electron क्यों निकलता है?",
+        "keyterms_raw_transcript": "oxidation में electron क्यों निकलता है?",
+        "keyterms_corrected_transcript": "oxidation में electron क्यों निकलता है?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 280.9999999590218
+      },
+      {
+        "id": "u19",
+        "language": "mr-IN",
+        "subject": "Computer Science",
+        "reference": "binary search ला sorted array का लागतो?",
+        "terms": [
+          "binary search"
+        ],
+        "baseline_transcript": "Binary search-ला sorted array का लागतो?",
+        "keyterms_raw_transcript": "Binary search-ला sorted array का लागतो?",
+        "keyterms_corrected_transcript": "Binary search-ला sorted array का लागतो?",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.0,
+        "keyterms_wer": 0.0,
+        "stt_finalization_ms": 125.0
+      },
+      {
+        "id": "u20",
+        "language": "hi-IN",
+        "subject": "Computer Science",
+        "reference": "polymorphism का एक छोटा code example समझाओ.",
+        "terms": [
+          "polymorphism"
+        ],
+        "baseline_transcript": "Polymorphism का एक छोटा code example समझाओ।",
+        "keyterms_raw_transcript": "Polymorphism का एक छोटा code example समझाओ।",
+        "keyterms_corrected_transcript": "Polymorphism का एक छोटा code example समझाओ।",
+        "corrections": [],
+        "baseline_recall": 1.0,
+        "keyterms_raw_recall": 1.0,
+        "keyterms_corrected_recall": 1.0,
+        "baseline_wer": 0.14285714285714285,
+        "keyterms_wer": 0.14285714285714285,
+        "stt_finalization_ms": 155.9999999590218
+      }
+    ]
+  },
+  "stem_ground_truth": {
+    "total_questions": 16,
+    "baseline_accuracy": 0.9375,
+    "upgraded_accuracy": 1.0,
+    "llm_first_token_p50_ms": 150.7957499998156,
+    "llm_first_token_p95_ms": 763.3555749926018,
+    "rows": [
+      {
+        "subject": "Physics",
+        "language": "en-IN",
+        "question": "A body has mass 4 kg and acceleration 3.5 m/s^2. What is the net force in newtons?",
+        "sympy_verified": true,
+        "rag_hits": [
+          "phys-newton-2",
+          "phys-momentum"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 121.23079999582842,
+        "upgraded_answer": "The net force is determined using Newton's Second Law of Motion.\n\n**Formula:**\n$$F = m \\cdot a$$\n\n**Given values:**\n- Mass, $m = 4$ kg\n- Acceleration, $a = 3.5$ m/s$^2$\n\n**Calculation:**\n$$F = 4 \\text{ kg} \\times 3.5 \\text{ m/s}^2 = 14 \\text{ N}$$\n\n**Result:**\nThe net force actin"
+      },
+      {
+        "subject": "Physics",
+        "language": "en-IN",
+        "question": "Calculate voltage if current is 3 A and resistance is 8 ohm.",
+        "sympy_verified": true,
+        "rag_hits": [
+          "phys-ohm",
+          "phys-kirchhoff"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 115.54490000708029,
+        "upgraded_answer": "To calculate the voltage across a resistor, we apply Ohm's Law for an ohmic conductor at constant temperature:\n\n**V = I × R**\n\nGiven:\n- Current, I = 3 A\n- Resistance, R = 8 Ω\n\nSubstituting the values:\n\nV = 3 A × 8 Ω = **24 V**\n\nThus, the potential difference across the resistor i"
+      },
+      {
+        "subject": "Physics",
+        "language": "en-IN",
+        "question": "What is the kinetic energy of a 2 kg mass moving at 5 m/s?",
+        "sympy_verified": true,
+        "rag_hits": [
+          "phys-kinetic",
+          "phys-kirchhoff"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 187.32939998153597,
+        "upgraded_answer": "The kinetic energy (KE) of a body is given by the formula:\n\n$$KE = \\frac{1}{2} m v^2$$\n\nGiven:\n- Mass, $m = 2 \\text{ kg}$\n- Speed, $v = 5 \\text{ m/s}$\n\nSubstituting the values into the formula:\n\n$$KE = \\frac{1}{2} \\times 2 \\times (5)^2$$\n\n$$KE = \\frac{1}{2} \\times 2 \\times 25$$\n\n"
+      },
+      {
+        "subject": "Physics",
+        "language": "mr-IN",
+        "question": "Kirchhoff चा Current Law कोणत्या संवर्धन नियमावर आधारित आहे?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "phys-kirchhoff",
+          "phys-ohm"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 216.10330004477873,
+        "upgraded_answer": "Kirchhoff चा Current Law (KCL) **charge conservation** (आवेश संवर्धन) या संवर्धन नियमावर आधारित आहे. \n\nया नियमानुसार, कोणत्याही junction (जोडणी बिंदू) वर येणाऱ्या currents ची algebraic sum आणि बाहेर जाणाऱ्या currents ची algebraic sum शून्य असते. \n\nयाचा अर्थ असा की, circuit मध्ये "
+      },
+      {
+        "subject": "Physics",
+        "language": "hi-IN",
+        "question": "Electromagnetic induction में Faraday law क्या बताता है?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "phys-em-induction"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 1900.976200005971,
+        "upgraded_answer": "Faraday's Law of Electromagnetic Induction के अनुसार, जब किसी closed circuit से गुजरने वाला magnetic flux समय के साथ बदलता है, तो उस circuit में एक electromotive force (emf) induce होता है। \n\nइसका mathematical formula यह है:\n\nemf = -N * (dPhi_B / dt)\n\nजहाँ:\n- emf (electromotive f"
+      },
+      {
+        "subject": "Maths",
+        "language": "en-IN",
+        "question": "What is the derivative of x^3 + 2*x with respect to x?",
+        "sympy_verified": true,
+        "rag_hits": [
+          "math-derivative",
+          "math-integral"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 384.1486999881454,
+        "upgraded_answer": "The derivative of \\(x^3 + 2x\\) with respect to \\(x\\) is \\(3x^2 + 2\\).\n\nUsing the power rule \\( \\frac{d}{dx}(x^n) = n \\cdot x^{n-1} \\):\n\n- For \\(x^3\\): \\( \\frac{d}{dx}(x^3) = 3x^{2} \\)\n- For \\(2x\\): \\( \\frac{d}{dx}(2x) = 2 \\)\n\nCombining these:\n\\[\n\\frac{d}{dx}(x^3 + 2x) = 3x^2 + 2\n"
+      },
+      {
+        "subject": "Maths",
+        "language": "en-IN",
+        "question": "Find the integral of 3*x^2 dx.",
+        "sympy_verified": true,
+        "rag_hits": [
+          "math-integral",
+          "math-derivative"
+        ],
+        "baseline_pass": false,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 157.25849999580532,
+        "upgraded_answer": "The integral of 3*x^2 dx is found using the power rule for integration:\n\n∫ 3*x^2 dx = 3 * [x^(2+1) / (2+1)] + C\n\n= 3 * [x^3 / 3] + C\n\n= x^3 + C\n\nwhere C is the constant of integration.\n\n**Verification:** Differentiating the result gives d/dx(x^3 + C) = 3*x^2, confirming the antid"
+      },
+      {
+        "subject": "Maths",
+        "language": "en-IN",
+        "question": "Find the eigenvalues of [[2, 1], [1, 2]].",
+        "sympy_verified": true,
+        "rag_hits": [
+          "math-eigen",
+          "math-derivative"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 121.33049999829382,
+        "upgraded_answer": "To find the eigenvalues of the square matrix  \n\\[\nA = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix},\n\\]  \nwe solve the characteristic equation \\(\\det(A - \\lambda I) = 0\\).\n\n**Step 1: Form \\(A - \\lambda I\\)**  \n\\[\nA - \\lambda I = \\begin{bmatrix} 2 - \\lambda & 1 \\\\ 1 & 2 - \\lambda \\"
+      },
+      {
+        "subject": "Maths",
+        "language": "en-IN",
+        "question": "What is (125 * 16 + 48) / 4?",
+        "sympy_verified": true,
+        "rag_hits": [],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 154.8763999599032,
+        "upgraded_answer": "The expression is evaluated as follows:\n\n1. **Multiplication:**  \n   \\(125 \\times 16 = 2000\\)\n\n2. **Addition:**  \n   \\(2000 + 48 = 2048\\)\n\n3. **Division:**  \n   \\(2048 / 4 = 512\\)\n\nTherefore,  \n\\[\n\\frac{(125 \\times 16 + 48)}{4} = 512\n\\]\n\nThe final result is **512** (dimensionless"
+      },
+      {
+        "subject": "Maths",
+        "language": "hi-IN",
+        "question": "Solve x^2 - 5*x + 6 = 0.",
+        "sympy_verified": true,
+        "rag_hits": [
+          "math-derivative",
+          "math-eigen"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 185.84640003973618,
+        "upgraded_answer": "समीकरण x^2 - 5x + 6 = 0 को हल करने के लिए, हम इसे गुणनखंड (factoring) द्वारा हल कर सकते हैं।\n\nसमीकरण: x^2 - 5x + 6 = 0\n\nइसे दो संख्याओं के गुणनफल और योग के रूप में लिखा जा सकता है:\nx^2 - 2x - 3x + 6 = 0\n\nसमूहीकरण (grouping) से:\nx(x - 2) - 3(x - 2) = 0\n\n(x - 2)(x - 3) = 0\n\nअतः, x "
+      },
+      {
+        "subject": "Chemistry",
+        "language": "en-IN",
+        "question": "In oxidation, does an atom gain or lose electrons?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "chem-redox",
+          "chem-molecule"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 150.69909999147058,
+        "upgraded_answer": "In oxidation, an atom **loses** electrons. \n\nAccording to the redox principle (OIL RIG), oxidation is defined as the **loss of electrons**, which corresponds to an increase in the oxidation number. The general formula for oxidation is:\n\n**M → M^(n+) + n e⁻**\n\nHere, the charge is "
+      },
+      {
+        "subject": "Chemistry",
+        "language": "en-IN",
+        "question": "Does a catalyst change the equilibrium constant of a reversible reaction?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "chem-equilibrium",
+          "chem-catalyst"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 115.52680004388094,
+        "upgraded_answer": "No, a catalyst does not change the equilibrium constant ($K_{eq}$) of a reversible reaction.\n\nA catalyst accelerates both the forward and reverse reactions by providing an alternative reaction pathway with a lower activation energy ($E_a$). It increases the rate constants ($k$) o"
+      },
+      {
+        "subject": "Chemistry",
+        "language": "mr-IN",
+        "question": "Gibbs free energy समीकरण Delta G = Delta H - T Delta S मध्ये spontaneous reaction साठी Delta G कसे असावे?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "chem-thermo",
+          "chem-catalyst"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 82.4688000138849,
+        "upgraded_answer": "Gibbs free energy समीकरण Delta G = Delta H - T * Delta S नुसार, spontaneous reaction साठी Delta G चे मूल्य **negative (< 0)** असावे लागते.\n\nयाचे वैज्ञानिक स्पष्टीकरण आणि SI units खालीलप्रमाणे आहेत:\n\n- **Delta G**: Gibbs free energy मधील बदल (Units: kJ/mol)\n- **Delta H**: Enthalpy"
+      },
+      {
+        "subject": "Computer Science",
+        "language": "en-IN",
+        "question": "What is the worst-case Big-O time complexity of binary search on a sorted array of n elements?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "cs-binary-search",
+          "cs-recursion"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 150.89240000816062,
+        "upgraded_answer": "The worst-case Big-O time complexity of binary search on a sorted array of n elements is **O(log₂ n)**.\n\nThis arises because binary search operates on a sorted random-access sequence and halves the search interval with each comparison. In the worst case, the algorithm performs a "
+      },
+      {
+        "subject": "Computer Science",
+        "language": "en-IN",
+        "question": "Can Dijkstra algorithm fail if a graph has negative edge weights?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "cs-dijkstra",
+          "math-eigen"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 105.54379998939112,
+        "upgraded_answer": "Yes, Dijkstra's algorithm can fail if a graph contains negative edge weights.\n\nDijkstra's algorithm is a greedy graph search method that finds the shortest paths from a single source vertex to all other vertices when all edge weights are non-negative. It operates by repeatedly ex"
+      },
+      {
+        "subject": "Computer Science",
+        "language": "hi-IN",
+        "question": "Recursion में infinite loop रोकने के लिए क्या ज़रूरी होता है?",
+        "sympy_verified": false,
+        "rag_hits": [
+          "cs-recursion",
+          "phys-kirchhoff"
+        ],
+        "baseline_pass": true,
+        "upgraded_pass": true,
+        "upgraded_first_token_ms": 138.9766000211239,
+        "upgraded_answer": "Recursion में infinite loop को रोकने के लिए दो मुख्य चीज़ें ज़रूरी होती हैं:\n\n1. **Base case**: हर recursive function में एक ऐसी condition होनी चाहिए जो recursion को रोक दे। जब यह condition पूरी हो जाती है, तो function खुद को call करना बंद कर देता है। \n2. **Progress toward base c"
+      }
+    ]
+  }
+}

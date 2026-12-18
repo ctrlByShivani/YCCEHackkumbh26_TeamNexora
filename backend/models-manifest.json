@@ -1,0 +1,68 @@
+{
+  "repository": "Scicom-intl/voice-isolator-cpu",
+  "revision": "e5799ee4a33539658cc349a6d1b063694e382e87",
+  "files": {
+    "README.md": {
+      "bytes": 18464,
+      "sha256": "ab77f570dc9d27ad57329bdb12ed2c083414702366a7264ab8d3ace6ad913c38"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "agent-10m/int8/config.json": {
+      "bytes": 7454,
+      "sha256": "0bfbd62ccc4f744d635db90ff0c48df9c25e86b988705678991274e15ced6a05"
+    },
+    "agent-10m/int8/enroll.onnx": {
+      "bytes": 3477116,
+      "sha256": "9c7d8e5af26b16a129bf1165a235cb426308bf27dd3f93b600481ee43bb79b9f"
+    },
+    "agent-10m/int8/step.onnx": {
+      "bytes": 12239244,
+      "sha256": "e7560952f72dc4582f584034c1fc9aba060a689217a3f7353dfe6179d6cddb10"
+    },
+    "voice_isolator/__init__.py": {
+      "bytes": 1251,
+      "sha256": "95af6f460c5cd19f72eeff9536c8e3603bc6e51eddc7ddabfa5260c1a14b4172"
+    },
+    "voice_isolator/backends.py": {
+      "bytes": 15412,
+      "sha256": "bb88db2726d7bcbafa56d52bbf1da494a968138bfd7a64a4122eaf266a6406c2"
+    },
+    "voice_isolator/isolator.py": {
+      "bytes": 13669,
+      "sha256": "15e068e1ef0105f76a8c3527c86e365dec993b5c009d23a03e72868ad014c45e"
+    },
+    "voice_isolator/onnx_stream.py": {
+      "bytes": 21279,
+      "sha256": "7006fc06cf3a0a376d59fcfd2ab6ebba8aeae3539541982184c2f15896dce481"
+    },
+    "voice_isolator/README.md": {
+      "bytes": 17328,
+      "sha256": "4a3da2ec1bc1042b51fb5d952ac657e1c63f9cfa9afda7275bd5ec04f69f809c"
+    },
+    "voice_isolator/resources/LICENSE.voicebot_decoy": {
+      "bytes": 719,
+      "sha256": "01b1b8b7d9c9a756f08f836cdd0a57df0e6eca5141a6b132ae30f54337278635"
+    },
+    "voice_isolator/resources/voicebot_decoy.npy": {
+      "bytes": 128128,
+      "sha256": "ad02386dd88d7a92276b5be23237ecd67c746a9dd1b10c7faaa75622383b1b7b"
+    }
+  },
+  "ecapa": {
+    "README.md": {
+      "revision": "a2f3dcb1c8702caccc7a55ceb57f5e8d1842112b",
+      "sha256": "62636b78c4ef56c18035c1d171e5a92ae3c350e2a9f293f00cd6e5b829a83eb4"
+    },
+    "config.yaml": {
+      "revision": "a2f3dcb1c8702caccc7a55ceb57f5e8d1842112b",
+      "sha256": "7515e0d1a73accd160f85b05b4a76d505a3c545457eb05b6fc61e7614db50d5a"
+    },
+    "voxceleb_ECAPA512_LM.onnx": {
+      "revision": "a2f3dcb1c8702caccc7a55ceb57f5e8d1842112b",
+      "sha256": "d71b85d9b48058ef68004f04f1b78acebefb9dfcf542e19b976a12a5ad1f10b0"
+    }
+  }
+}

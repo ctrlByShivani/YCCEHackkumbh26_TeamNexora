@@ -1,0 +1,54 @@
+{
+  "package": "com.anuvad.in",
+  "kotlin_namespace": "ai.anuvad.app",
+  "version_name": "1.1.1",
+  "version_code": 3,
+  "min_sdk": 26,
+  "target_sdk": 36,
+  "signing": "Android debug certificate; APK v2 verified",
+  "apk_file": "deliverables/AnuvadAI-VoiceLock.apk",
+  "apk_bytes": 72410613,
+  "source_bytes": 454961,
+  "checksums": [
+    "419abb6024c5f9a01ec1e9cb5db1c418ce4dd54081a929f4d037d04efcb3240b  AnuvadAI-VoiceLock.apk",
+    "419abb6024c5f9a01ec1e9cb5db1c418ce4dd54081a929f4d037d04efcb3240b  AnuvadAI-debug.apk",
+    "27dce3bd27d4c7ecea10043d5f64fd0bbc9b8c5e4d3c261a699b7a41992b79e8  AnuvadAI-source.zip"
+  ],
+  "tested_device": "Motorola Edge 60 Pro (ZA22355GSL)",
+  "firebase_client_configured": true,
+  "firebase_admin_configured": true,
+  "sarvam_key_present": true,
+  "livekit_configured": true,
+  "voicelock_models": [
+    "Scicom-intl/voice-isolator-cpu/agent-10m/int8 (Apache-2.0)",
+    "Wespeaker/wespeaker-ecapa-tdnn512-LM (CC BY 4.0)"
+  ],
+  "voicelock_15_scenarios": {
+    "primary_acceptance_rate": 1.0,
+    "primary_false_rejection_rate": 0.0,
+    "baseline_bg_false_acceptance_rate": 1.0,
+    "voicelock_bg_false_acceptance_rate": 0.0,
+    "baseline_false_interruption_rate": 1.0,
+    "voicelock_false_interruption_rate": 0.0,
+    "stage1_duck_median_ms": 40.0,
+    "stage2_confirm_median_ms": 680.0
+  },
+  "ed02_suite_summary": {
+    "provenance": "Synthesized Bulbul v4 Flash Marathi/Hindi utterances mixed at 10 dB SNR with deterministic synthetic fan+transient noise (seed 20261218). Separate from human-consented corpus.",
+    "utterances": 20,
+    "total_terms": 25,
+    "baseline_10db_micro_recall": 1.0,
+    "keyterms_raw_10db_micro_recall": 1.0,
+    "keyterms_corrected_10db_micro_recall": 1.0,
+    "baseline_10db_mean_wer": 0.020535714285714286,
+    "upgraded_10db_mean_wer": 0.020535714285714286,
+    "stt_finalization_p50_ms": 125.0
+  },
+  "stem_accuracy_summary": {
+    "total_questions": 16,
+    "baseline_accuracy": 0.9375,
+    "upgraded_accuracy": 1.0,
+    "llm_first_token_p50_ms": 150.7957499998156,
+    "llm_first_token_p95_ms": 763.3555749926018
+  }
+}

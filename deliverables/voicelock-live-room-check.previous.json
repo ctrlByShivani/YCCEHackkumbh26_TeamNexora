@@ -1,0 +1,15 @@
+{
+  "kind": "live WebRTC room with real VoiceLock + Sarvam + SymPy",
+  "checks": {
+    "bg_idle_ignored": true,
+    "primary_physics_12N": true,
+    "tutor_1_answer": "The force is 12 Newtons. Using Newton's Second Law, F = m * a, where mass m is 4 kg and acceleration a is 3 m/s^2. Multiplying 4 kg by 3 m/s^2 gives 12 kg*m/s^2, which is 12 N.",
+    "bg_during_ai_no_cancel": true
+  },
+  "status": "FAIL",
+  "error": {
+    "error_type": "RuntimeError",
+    "status_code": null,
+    "message": "The voice stream failed. Check provider connectivity, quota and server configuration, then reconnect."
+  }
+}

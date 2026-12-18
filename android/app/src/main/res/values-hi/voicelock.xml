@@ -1,0 +1,33 @@
+<resources>
+<string name="stop_and_listen">बोलना रोकें और सुनें</string>
+<string name="vl_title">VoiceLock AI</string>
+<string name="vl_subtitle">आपकी आवाज़ के लिए व्यक्तिगत फ़िल्टर</string>
+<string name="vl_privacy">एन्क्रिप्टेड वॉइस प्रोफ़ाइल इस फ़ोन पर रहता है। सहमति पर 8 सेकंड की आवाज़ आपके बैकएंड की मेमोरी में ECAPA प्रोसेसिंग के लिए जाती है, फिर मिटा दी जाती है। हर सुरक्षित सत्र में प्रोफ़ाइल उसी बैकएंड की मेमोरी में भेजा जाता है। Sarvam को केवल फ़िल्टर किया गया सत्र का ऑडियो मिलता है। यह वैकल्पिक फ़िल्टर है; पहचान प्रमाणीकरण या पूर्ण अलगाव की गारंटी नहीं।</string>
+<string name="vl_consent">मैं वॉइस प्रोफ़ाइल बनाने और ऊपर बताई गई अस्थायी बैकएंड प्रोसेसिंग की सहमति देता/देती हूँ।</string>
+<string name="vl_guardian">मैं 18 वर्ष या अधिक का/की हूँ, या मैं उपस्थित अभिभावक हूँ और इस विद्यार्थी के लिए स्पष्ट सहमति देता/देती हूँ।</string>
+<string name="vl_calibrate">आवाज़ कैलिब्रेट करें · 8 सेकंड</string>
+<string name="vl_recalibrate">आवाज़ फिर कैलिब्रेट करें</string>
+<string name="vl_instructions">शांत जगह चुनें। केवल आप बोलें। फ़ोन पास रखकर 8 सेकंड किसी परिचित विषय को स्वाभाविक तरीके से समझाएँ। शोर वाले या असंगत नमूने अस्वीकार हो सकते हैं। ऐप छोड़ने पर कैलिब्रेशन बंद हो जाता है।</string>
+<string name="vl_saved">एन्क्रिप्टेड वॉइस प्रोफ़ाइल सेव हो गया</string>
+<string name="vl_none">अभी वॉइस प्रोफ़ाइल नहीं है</string>
+<string name="vl_delete">वॉइस प्रोफ़ाइल मिटाएँ</string>
+<string name="vl_delete_body">एन्क्रिप्टेड प्रोफ़ाइल और उसकी डिवाइस की मिटाएँ? सक्रिय सत्र भी समाप्त होगा।</string>
+<string name="vl_balanced">संतुलित</string>
+<string name="vl_strict">सख्त</string>
+<string name="vl_open">खुली बातचीत</string>
+<string name="vl_modes">संतुलित डिफ़ॉल्ट है। सख्त मोड में धीमी आवाज़ छूट सकती है। खुली बातचीत कई वक्ताओं को अनुमति देती है। बदलाव अगले सत्र में लागू होंगे।</string>
+<string name="vl_sensitivity">आवाज़ अलगाव संवेदनशीलता</string>
+<string name="vl_sensitivity_note">बायाँ: आसानी से स्वीकार। दायाँ: अधिक सख्त फ़िल्टर। दूसरे वक्ताओं के साथ वास्तविक परीक्षण अभी ज़रूरी है।</string>
+<string name="vl_noise">शोर कम करना</string>
+<string name="vl_noise_standard">WebRTC मानक</string>
+<string name="vl_noise_off">बंद · जाँच के लिए</string>
+<string name="vl_active">VoiceLock सक्रिय</string>
+<string name="vl_listening">आपको सुन रहा है</string>
+<string name="vl_filtered">पीछे की बातचीत फ़िल्टर हुई</string>
+<string name="vl_unclear">आवाज़ अस्पष्ट · फिर बोलें</string>
+<string name="vl_recalibrate_recommended">फिर से कैलिब्रेशन अनुशंसित · शांत जगह आज़माएँ</string>
+<string name="vl_level">पढ़ाई का स्तर</string>
+<string name="vl_school">स्कूल</string>
+<string name="vl_secondary">माध्यमिक / कॉलेज</string>
+<string name="vl_university">विश्वविद्यालय</string>
+</resources>

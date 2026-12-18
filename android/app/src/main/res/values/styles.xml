@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Anuvad.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#F5F5F5</item><item name="windowSplashScreenAnimatedIcon">@drawable/ic_wave</item><item name="postSplashScreenTheme">@style/Theme.Anuvad</item>
+    </style>
+    <style name="Theme.Anuvad" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">true</item><item name="android:windowActionModeOverlay">true</item><item name="android:colorAccent">#F36B32</item><item name="android:windowBackground">#F5F5F5</item>
+    </style>
+</resources>

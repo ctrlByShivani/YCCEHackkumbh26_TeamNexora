@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ai.anuvad.app.model.ProtocolTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-18T12:41:07.153Z" hostname="VINAY" time="0.365">
+  <properties/>
+  <testcase name="duplicateOrReorderedPacketIsIgnored" classname="ai.anuvad.app.model.ProtocolTest" time="0.043"/>
+  <testcase name="anotherRoomIsIgnored" classname="ai.anuvad.app.model.ProtocolTest" time="0.0"/>
+  <testcase name="staleTurnCannotRestoreVisualsOrSpeech" classname="ai.anuvad.app.model.ProtocolTest" time="0.001"/>
+  <testcase name="nearestRankIncludesTailAndIgnoresInvalidValues" classname="ai.anuvad.app.model.ProtocolTest" time="0.035"/>
+  <testcase name="unknownEventCannotAdvanceTurn" classname="ai.anuvad.app.model.ProtocolTest" time="0.0"/>
+  <testcase name="detectedContextUpdatesWithoutResettingConversation" classname="ai.anuvad.app.model.ProtocolTest" time="0.025"/>
+  <testcase name="malformedOrOversizedMessagesAreRejected" classname="ai.anuvad.app.model.ProtocolTest" time="0.087"/>
+  <testcase name="malformedPayloadCannotCrashReducer" classname="ai.anuvad.app.model.ProtocolTest" time="0.0"/>
+  <testcase name="duplicateVisualUsesStableUniqueKey" classname="ai.anuvad.app.model.ProtocolTest" time="0.021"/>
+  <testcase name="voiceLockStatesAndStatsUpdateCleanly" classname="ai.anuvad.app.model.ProtocolTest" time="0.001"/>
+  <testcase name="unicodeSerializationRoundtrip" classname="ai.anuvad.app.model.ProtocolTest" time="0.133"/>
+  <testcase name="finalTranscriptReplacesPartial" classname="ai.anuvad.app.model.ProtocolTest" time="0.013"/>
+  <testcase name="unknownMeasurementIsNotZero" classname="ai.anuvad.app.model.ProtocolTest" time="0.001"/>
+  <testcase name="interruptionRemovesCancelledVisualAndPartial" classname="ai.anuvad.app.model.ProtocolTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

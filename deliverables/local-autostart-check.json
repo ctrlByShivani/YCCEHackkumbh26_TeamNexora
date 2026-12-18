@@ -1,0 +1,9 @@
+﻿{
+    "supervisor_running":  true,
+    "automatic_restart_verified":  true,
+    "usb_reverse_repair_verified":  true,
+    "windows_login_shortcut_present":  true,
+    "url":  "http://127.0.0.1:8000",
+    "previous_backend_pid":  14864,
+    "current_backend_pid":  7152
+}

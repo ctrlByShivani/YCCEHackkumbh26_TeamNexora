@@ -1,0 +1,32 @@
+{
+  "scope": "debug APK, emulator, process-cold starts; ART/system caches retained, not voice TTFA",
+  "device": "sdk_gphone64_x86_64",
+  "android": "16",
+  "starts": [
+    {
+      "run": 1,
+      "raw": "Starting: Intent { cmp=ai.anuvad.app/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: ai.anuvad.app/.MainActivity\r\nTotalTime: 2677\r\nWaitTime: 2680\r\nComplete\r\n",
+      "total_ms": 2677
+    },
+    {
+      "run": 2,
+      "raw": "Starting: Intent { cmp=ai.anuvad.app/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: ai.anuvad.app/.MainActivity\r\nTotalTime: 2843\r\nWaitTime: 2846\r\nComplete\r\n",
+      "total_ms": 2843
+    },
+    {
+      "run": 3,
+      "raw": "Starting: Intent { cmp=ai.anuvad.app/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: ai.anuvad.app/.MainActivity\r\nTotalTime: 2939\r\nWaitTime: 2941\r\nComplete\r\n",
+      "total_ms": 2939
+    },
+    {
+      "run": 4,
+      "raw": "Starting: Intent { cmp=ai.anuvad.app/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: ai.anuvad.app/.MainActivity\r\nTotalTime: 2586\r\nWaitTime: 2598\r\nComplete\r\n",
+      "total_ms": 2586
+    },
+    {
+      "run": 5,
+      "raw": "Starting: Intent { cmp=ai.anuvad.app/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: ai.anuvad.app/.MainActivity\r\nTotalTime: 2413\r\nWaitTime: 2418\r\nComplete\r\n",
+      "total_ms": 2413
+    }
+  ]
+}

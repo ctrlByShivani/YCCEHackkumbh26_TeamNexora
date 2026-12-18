@@ -1,0 +1,876 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "pipeline": {
+   "utterances": 20,
+   "answered": 6,
+   "ttfa_p50_ms": 3948.6,
+   "ttfa_p95_ms": 11251.4,
+   "ttfa_max_ms": 11251.4,
+   "ttfa_all_turns_p50_ms": 3515.6,
+   "ttfa_all_turns_p95_ms": 11251.4,
+   "server_ttfa_p50_ms": 3965.6,
+   "true_speech_end_to_vad_end_p50_ms": 414.5,
+   "preemptive_share": 0.0,
+   "barge_tests": 4,
+   "barge_detected": 4,
+   "barge_cutoff_p50_ms": 26.2,
+   "barge_cutoff_max_ms": 41.9,
+   "barge_onset_to_speech_start_p50_ms": 239.4,
+   "stale_samples_played_total": 5760,
+   "pipeline_term_recall_raw": 0.28,
+   "pipeline_term_recall_corrected": 0.28,
+   "idle_noise": {
+    "seconds": 5.0,
+    "speech_starts": 0,
+    "answers": 0
+   },
+   "false_speech_starts_during_session": 0,
+   "false_barge_pauses": 0,
+   "keyterm_injection": {
+    "terms": 50,
+    "provider_acks": 1
+   },
+   "providers": {
+    "stt": "gemini gemini-3.1-flash-lite",
+    "llm": "groq qwen/qwen3.8-27b",
+    "tts": "edge neural (free)"
+   },
+   "languages_detected": [
+    "hi-IN",
+    "mr-IN"
+   ]
+  },
+  "recall": {
+   "total_terms": 25,
+   "recall_none": 0.68,
+   "recall_keyterms": 0.92
+  }
+ },
+ "pipeline": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "reference": "इस matrix का eigenvalue क्या बताता है?",
+    "turn": 2,
+    "transcript": "इस matrix सर, Kirchhoff's law और Dijkstra algorithm में क्या difference है? Eigenvalue और eigenvector का use करके हम matrix का determinant कैसे find करते हैं? क्या Big-O notation recursion और polymorphism के time complexity को define करने के लिए use होता है? Thermodynamics में entropy और enthalpy का क्या relation है? Semiconductor में electron flow और oxidation process कैसे work करता है? Differentiation और integration का use करके हम velocity, acceleration, momentum, और kinetic energy कैसे calculate करते हैं? Electromagnetic induction में Faraday's law और Lenz's law का क्या role है? क्या binary search और iteration का use करके हम graph, priority queue, stack, queue, inheritance, linked list, dynamic programming, और hash table को optimize कर सकते हैं? Force, Newton's law, Ohm's law, voltage, current, और resistance का relationship क्या है? Vector, quadratic equation, और calculus का use करके हम probability और catalyst के equilibrium को कैसे understand करें? Eigenvalue क्या बताता है?",
+    "raw_transcript": "इस matrix सर, Kirchhoff's law और Dijkstra algorithm में क्या difference है? Eigenvalue और eigenvector का use करके हम matrix का determinant कैसे find करते हैं? क्या Big-O notation recursion और polymorphism के time complexity को define करने के लिए use होता है? Thermodynamics में entropy और enthalpy का क्या relation है? Semiconductor में electron flow और oxidation process कैसे work करता है? Differentiation और integration का use करके हम velocity, acceleration, momentum, और kinetic energy कैसे calculate करते हैं? Electromagnetic induction में Faraday's law और Lenz's law का क्या role है? क्या binary search और iteration का use करके हम graph, priority queue, stack, queue, inheritance, linked list, dynamic programming, और hash table को optimize कर सकते हैं? Force, Newton's law, Ohm's law, voltage, current, और resistance का relationship क्या है? Vector, quadratic equation, और calculus का use करके हम probability और catalyst के equilibrium को कैसे understand करें? Eigenvalue क्या बताता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.55,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 444.0,
+    "ttfa_ms": 4036.0,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797605309218.137,
+     "turn": 2,
+     "preemptive": false,
+     "hedged": false,
+     "model": "openai/gpt-oss-20b",
+     "provider": "groq",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797605305215.515,
+     "stt_final_after_soft_end_ms": 2329.1,
+     "stt_final_after_speech_end_ms": 2069.6,
+     "llm_first_token_ms": 731.3,
+     "tts_first_audio_after_text_ms": 1197.0,
+     "server_ttfa_ms": 4002.6,
+     "lang": "hi-IN",
+     "code_mix": 0.55,
+     "recv": 1797605309.218688
+    },
+    "raw_hits": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "hits": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "reference": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u04",
+    "language": "hi-IN",
+    "terms": [
+     "Big-O"
+    ],
+    "reference": "इस algorithm की Big-O complexity समझाओ.",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u05",
+    "language": "mr-IN",
+    "terms": [
+     "recursion"
+    ],
+    "reference": "recursion आणि iteration यात काय फरक आहे?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u06",
+    "language": "hi-IN",
+    "terms": [
+     "acceleration",
+     "velocity"
+    ],
+    "reference": "acceleration और velocity का फर्क उदाहरण से बताओ.",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u07",
+    "language": "mr-IN",
+    "terms": [
+     "entropy",
+     "enthalpy"
+    ],
+    "reference": "entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u08",
+    "language": "hi-IN",
+    "terms": [
+     "derivative"
+    ],
+    "reference": "derivative से curve की slope कैसे मिलती है?",
+    "turn": 9,
+    "transcript": "Derivative से curve की Slope कैसे मिलती है?",
+    "raw_transcript": "Derivative से curve की Slope कैसे मिलती है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.38,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 560.5,
+    "ttfa_ms": 4069.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797605444176.464,
+     "turn": 9,
+     "preemptive": false,
+     "hedged": false,
+     "model": "openai/gpt-oss-20b",
+     "provider": "groq",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797605440121.555,
+     "stt_final_after_soft_end_ms": 1710.8,
+     "stt_final_after_speech_end_ms": 1449.6,
+     "llm_first_token_ms": 685.9,
+     "tts_first_audio_after_text_ms": 1894.9,
+     "server_ttfa_ms": 4054.9,
+     "lang": "hi-IN",
+     "code_mix": 0.38,
+     "recv": 1797605444.1770475
+    },
+    "raw_hits": [
+     "derivative"
+    ],
+    "hits": [
+     "derivative"
+    ]
+   },
+   {
+    "id": "u09",
+    "language": "mr-IN",
+    "terms": [
+     "integral"
+    ],
+    "reference": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u10",
+    "language": "hi-IN",
+    "terms": [
+     "probability"
+    ],
+    "reference": "इस घटना की probability कैसे निकालेंगे?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u11",
+    "language": "mr-IN",
+    "terms": [
+     "vector"
+    ],
+    "reference": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+    "turn": 13,
+    "transcript": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+    "raw_transcript": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.29,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 414.5,
+    "ttfa_ms": 2796.0,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797605518243.7485,
+     "turn": 13,
+     "preemptive": false,
+     "hedged": false,
+     "model": "openai/gpt-oss-20b",
+     "provider": "groq",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797605515433.4893,
+     "stt_final_after_soft_end_ms": 1821.2,
+     "stt_final_after_speech_end_ms": 1561.2,
+     "llm_first_token_ms": 328.7,
+     "tts_first_audio_after_text_ms": 892.6,
+     "server_ttfa_ms": 2810.3,
+     "lang": "mr-IN",
+     "code_mix": 0.29,
+     "recv": 1797605518.244344
+    },
+    "raw_hits": [
+     "vector"
+    ],
+    "hits": [
+     "vector"
+    ]
+   },
+   {
+    "id": "u12",
+    "language": "hi-IN",
+    "terms": [
+     "momentum"
+    ],
+    "reference": "टक्कर में momentum क्यों conserve होता है?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u13",
+    "language": "mr-IN",
+    "terms": [
+     "resistance"
+    ],
+    "reference": "resistance वाढल्यावर current कसा बदलतो?",
+    "turn": 15,
+    "transcript": "Resistance वाढल्यावर current कसा बदलतो?",
+    "raw_transcript": "Resistance वाढल्यावर current कसा बदलतो?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.4,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 369.0,
+    "ttfa_ms": 3948.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797605559936.2063,
+     "turn": 15,
+     "preemptive": false,
+     "hedged": false,
+     "model": "openai/gpt-oss-20b",
+     "provider": "groq",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797605555970.6147,
+     "stt_final_after_soft_end_ms": 2371.9,
+     "stt_final_after_speech_end_ms": 2111.7,
+     "llm_first_token_ms": 564.5,
+     "tts_first_audio_after_text_ms": 1266.1,
+     "server_ttfa_ms": 3965.6,
+     "lang": "mr-IN",
+     "code_mix": 0.4,
+     "recv": 1797605559.936818
+    },
+    "raw_hits": [
+     "resistance"
+    ],
+    "hits": [
+     "resistance"
+    ]
+   },
+   {
+    "id": "u14",
+    "language": "hi-IN",
+    "terms": [
+     "voltage",
+     "force"
+    ],
+    "reference": "voltage और force में क्या संबंध है?",
+    "turn": 16,
+    "transcript": "Voltage और force में क्या संबंध है?",
+    "raw_transcript": "Voltage और force में क्या संबंध है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 1489.0,
+    "ttfa_ms": 3382.0,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797605577989.577,
+     "turn": 16,
+     "preemptive": false,
+     "hedged": false,
+     "model": "openai/gpt-oss-20b",
+     "provider": "groq",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797605574589.9475,
+     "stt_final_after_soft_end_ms": 1682.7,
+     "stt_final_after_speech_end_ms": 975.1,
+     "llm_first_token_ms": 614.6,
+     "tts_first_audio_after_text_ms": 1778.5,
+     "server_ttfa_ms": 3399.6,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797605577.990613
+    },
+    "raw_hits": [
+     "voltage",
+     "force"
+    ],
+    "hits": [
+     "voltage",
+     "force"
+    ]
+   },
+   {
+    "id": "u15",
+    "language": "mr-IN",
+    "terms": [
+     "molecule"
+    ],
+    "reference": "molecule आणि atom यात फरक काय आहे?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u16",
+    "language": "hi-IN",
+    "terms": [
+     "catalyst"
+    ],
+    "reference": "catalyst reaction की गति कैसे बदलता है?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u17",
+    "language": "mr-IN",
+    "terms": [
+     "equilibrium"
+    ],
+    "reference": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u18",
+    "language": "hi-IN",
+    "terms": [
+     "oxidation",
+     "electron"
+    ],
+    "reference": "oxidation में electron क्यों निकलता है?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u19",
+    "language": "mr-IN",
+    "terms": [
+     "binary search"
+    ],
+    "reference": "binary search ला sorted array का लागतो?",
+    "error": "no answer audio"
+   },
+   {
+    "id": "u20",
+    "language": "hi-IN",
+    "terms": [
+     "polymorphism"
+    ],
+    "reference": "polymorphism का एक छोटा code example समझाओ.",
+    "turn": 23,
+    "transcript": "अलीमोर्फिसम का एक विद्यार्त, अग, विद्यार्थी है, में आपना जो तुत ब",
+    "raw_transcript": "अलीमोर्फिसम का एक विद्यार्त, अग, विद्यार्थी है, में आपना जो तुत ब",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.0,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 365.5,
+    "ttfa_ms": 11251.4,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797605712542.2874,
+     "turn": 23,
+     "preemptive": false,
+     "hedged": false,
+     "model": "openai/gpt-oss-20b",
+     "provider": "groq",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797605701264.854,
+     "stt_final_after_soft_end_ms": 9165.9,
+     "stt_final_after_speech_end_ms": 8906.1,
+     "llm_first_token_ms": 709.3,
+     "tts_first_audio_after_text_ms": 1557.6,
+     "server_ttfa_ms": 11277.4,
+     "lang": "hi-IN",
+     "code_mix": 0.0,
+     "recv": 1797605712.5428991
+    },
+    "raw_hits": [],
+    "hits": []
+   }
+  ],
+  "barges": [
+   {
+    "turn": 2,
+    "interrupt": "int00",
+    "onset_to_speech_start_ms": 278.8,
+    "cutoff_ms": 41.9,
+    "confirmed": true,
+    "confirm_ms": 152.8,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 4,
+    "followup_text": "रुको Big-O notation फिर से सिंपल तरीके से बताओ।",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 3074.1
+   },
+   {
+    "turn": 9,
+    "interrupt": "int01",
+    "onset_to_speech_start_ms": 239.4,
+    "cutoff_ms": 34.3,
+    "confirmed": true,
+    "confirm_ms": 123.6,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 124,
+    "followup_text": "खंबा Recursion चा base case म्हणजे काय?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 3515.6
+   },
+   {
+    "turn": 16,
+    "interrupt": "int02",
+    "onset_to_speech_start_ms": 418.9,
+    "cutoff_ms": 26.2,
+    "confirmed": false,
+    "confirm_ms": null,
+    "stale_samples_after_cut": 5760,
+    "stale_frames_dropped": 124
+   },
+   {
+    "turn": 23,
+    "interrupt": "int03",
+    "onset_to_speech_start_ms": 227.0,
+    "cutoff_ms": -5.8,
+    "confirmed": true,
+    "confirm_ms": 119.8,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 254
+   }
+  ],
+  "idle_noise": {
+   "seconds": 5.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "providers": {
+   "stt": "gemini gemini-3.1-flash-lite",
+   "llm": "groq qwen/qwen3.8-27b",
+   "tts": "edge neural (free)"
+  },
+  "gpu": true,
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "stale_samples_played_total": 5760,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  }
+ },
+ "recall": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "none": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "keyterms": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "hits_none": [
+     "Dijkstra"
+    ],
+    "hits_keyterms": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "none": "इस matrix का eigen value क्या बताता है?",
+    "keyterms": "इस matrix का eigenvalue क्या बताता है?",
+    "hits_none": [
+     "matrix"
+    ],
+    "hits_keyterms": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "none": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+    "keyterms": "Kirchhoff चा नियम सर्किट मध्ये कसा वापरायचा?",
+    "hits_none": [
+     "Kirchhoff"
+    ],
+    "hits_keyterms": [
+     "Kirchhoff"
+    ]
+   },
+   {
+    "id": "u04",
+    "language": "hi-IN",
+    "terms": [
+     "Big-O"
+    ],
+    "none": "इस algorithm की big O complexity समझाओ।",
+    "keyterms": "इस algorithm की Big-O complexity समझाओ।",
+    "hits_none": [
+     "Big-O"
+    ],
+    "hits_keyterms": [
+     "Big-O"
+    ]
+   },
+   {
+    "id": "u05",
+    "language": "mr-IN",
+    "terms": [
+     "recursion"
+    ],
+    "none": "Recursion आणि iteration यात काय फरक आहे?",
+    "keyterms": "Recursion आणि iteration यात काय फरक आहे?",
+    "hits_none": [
+     "recursion"
+    ],
+    "hits_keyterms": [
+     "recursion"
+    ]
+   },
+   {
+    "id": "u06",
+    "language": "hi-IN",
+    "terms": [
+     "acceleration",
+     "velocity"
+    ],
+    "none": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+    "keyterms": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+    "hits_none": [
+     "acceleration",
+     "velocity"
+    ],
+    "hits_keyterms": [
+     "acceleration",
+     "velocity"
+    ]
+   },
+   {
+    "id": "u07",
+    "language": "mr-IN",
+    "terms": [
+     "entropy",
+     "enthalpy"
+    ],
+    "none": "Entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+    "keyterms": "Entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+    "hits_none": [
+     "entropy",
+     "enthalpy"
+    ],
+    "hits_keyterms": [
+     "entropy",
+     "enthalpy"
+    ]
+   },
+   {
+    "id": "u08",
+    "language": "hi-IN",
+    "terms": [
+     "derivative"
+    ],
+    "none": "Derivative से curve की slope कैसे मिलती है?",
+    "keyterms": "Derivative से curve की slope कैसे मिलती है?",
+    "hits_none": [
+     "derivative"
+    ],
+    "hits_keyterms": [
+     "derivative"
+    ]
+   },
+   {
+    "id": "u09",
+    "language": "mr-IN",
+    "terms": [
+     "integral"
+    ],
+    "none": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "keyterms": "Integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "hits_none": [
+     "integral"
+    ],
+    "hits_keyterms": [
+     "integral"
+    ]
+   },
+   {
+    "id": "u10",
+    "language": "hi-IN",
+    "terms": [
+     "probability"
+    ],
+    "none": "इस घटना की probability कैसे निकालेंगे?",
+    "keyterms": "इस घटना की probability कैसे निकालेंगे?",
+    "hits_none": [
+     "probability"
+    ],
+    "hits_keyterms": [
+     "probability"
+    ]
+   },
+   {
+    "id": "u11",
+    "language": "mr-IN",
+    "terms": [
+     "vector"
+    ],
+    "none": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+    "keyterms": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+    "hits_none": [
+     "vector"
+    ],
+    "hits_keyterms": [
+     "vector"
+    ]
+   },
+   {
+    "id": "u12",
+    "language": "hi-IN",
+    "terms": [
+     "momentum"
+    ],
+    "none": "टक्कर में momentum क्यों conserve होता है?",
+    "keyterms": "टक्कर में momentum क्यों conserve होता है?",
+    "hits_none": [
+     "momentum"
+    ],
+    "hits_keyterms": [
+     "momentum"
+    ]
+   },
+   {
+    "id": "u13",
+    "language": "mr-IN",
+    "terms": [
+     "resistance"
+    ],
+    "none": "Resistance वाढल्यावर current कसा बदलतो?",
+    "keyterms": "Resistance वाढल्यावर current कसा बदलतो?",
+    "hits_none": [
+     "resistance"
+    ],
+    "hits_keyterms": [
+     "resistance"
+    ]
+   },
+   {
+    "id": "u14",
+    "language": "hi-IN",
+    "terms": [
+     "voltage",
+     "force"
+    ],
+    "none": "voltage और course में क्या संबंध है?",
+    "keyterms": "Voltage और force में क्या संबंध है?",
+    "hits_none": [
+     "voltage"
+    ],
+    "hits_keyterms": [
+     "voltage",
+     "force"
+    ]
+   },
+   {
+    "id": "u15",
+    "language": "mr-IN",
+    "terms": [
+     "molecule"
+    ],
+    "none": "मौलिक्योल लगनी आतम जास परद का है",
+    "keyterms": "molecule आणि atom यात फरक काय आहे?",
+    "hits_none": [],
+    "hits_keyterms": [
+     "molecule"
+    ]
+   },
+   {
+    "id": "u16",
+    "language": "hi-IN",
+    "terms": [
+     "catalyst"
+    ],
+    "none": "कातलिस्ट रीक्यन्गे कहती कै से मदलता है?",
+    "keyterms": "catalyst reaction की गति कैसे बदलता है?",
+    "hits_none": [],
+    "hits_keyterms": [
+     "catalyst"
+    ]
+   },
+   {
+    "id": "u17",
+    "language": "mr-IN",
+    "terms": [
+     "equilibrium"
+    ],
+    "none": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+    "keyterms": "इक्विलेबरीम बदल्या वर रहाक्तन को निता दिशने जाती.",
+    "hits_none": [
+     "equilibrium"
+    ],
+    "hits_keyterms": []
+   },
+   {
+    "id": "u18",
+    "language": "hi-IN",
+    "terms": [
+     "oxidation",
+     "electron"
+    ],
+    "none": "अख्सी देशन में एलक्रोन कियो निकलता है?",
+    "keyterms": "Oxidation में, electron क्यो निकलता है?",
+    "hits_none": [],
+    "hits_keyterms": [
+     "oxidation",
+     "electron"
+    ]
+   },
+   {
+    "id": "u19",
+    "language": "mr-IN",
+    "terms": [
+     "binary search"
+    ],
+    "none": "पाईनरी स्यचला सोतेड अरेका लक्तो",
+    "keyterms": "binary search ला । sorted एरे का लक्तो",
+    "hits_none": [],
+    "hits_keyterms": [
+     "binary search"
+    ]
+   },
+   {
+    "id": "u20",
+    "language": "hi-IN",
+    "terms": [
+     "polymorphism"
+    ],
+    "none": "वाली मर्फिसम का एक चोता कोड अजंपन समजा।",
+    "keyterms": "अली मर्फिसम का एक चोता कोड अजंपन समजा।",
+    "hits_none": [],
+    "hits_keyterms": []
+   }
+  ],
+  "total_terms": 25,
+  "recall_none": 0.68,
+  "recall_keyterms": 0.92
+ },
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": null,
+  "stt": null,
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 5.0,
+  "barge_after": 1.2,
+  "barge": true,
+  "human": false,
+  "limit": 0
+ }
+}

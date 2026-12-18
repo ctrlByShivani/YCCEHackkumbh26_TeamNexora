@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Anuvad · ED-02 vernacular voice STEM tutor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">अ</div>
+    <div>
+      <b>Anuvad</b>
+      <span>ED-02 · full-duplex vernacular voice STEM tutor</span>
+    </div>
+  </div>
+  <div class="chips" aria-label="Active providers">
+    <span class="chip" id="chip_stt" title="Speech-to-text provider"><i>STT</i><em id="prov_stt">—</em></span>
+    <span class="chip" id="chip_llm" title="Language model provider"><i>LLM</i><em id="prov_llm">—</em></span>
+    <span class="chip" id="chip_tts" title="Text-to-speech provider"><i>TTS</i><em id="prov_tts">—</em></span>
+    <span class="chip gpu" id="chip_gpu" title="Local GPU available" hidden><i>GPU</i><em id="prov_gpu">—</em></span>
+    <span class="chip conn" id="chip_conn" title="WebSocket connection"><span class="dot"></span><em id="connstate">offline</em></span>
+  </div>
+</header>
+
+<main>
+  <!-- Column 1: conversation -->
+  <section class="panel talk" aria-label="Conversation">
+    <h2>Conversation <span class="muted" id="turncount"></span></h2>
+    <div id="log" class="log" aria-live="polite">
+      <div class="empty-log" id="emptylog">
+        <p>Press <b>Start talking</b> and ask a STEM question in Hindi, Marathi, Tamil, Telugu, Kannada or English, mixed however you like.</p>
+        <p class="eg">“Dijkstra algorithm ka time complexity kya hai?”</p>
+      </div>
+    </div>
+    <div class="partial" id="partialbox"><span class="tag" id="partialtag">live</span><span id="partial">—</span></div>
+  </section>
+
+  <!-- Column 2: voice orb + companion + keyterms -->
+  <div class="col mid">
+    <section class="panel stage" aria-label="Voice session">
+      <div class="orbwrap">
+        <div id="orb" class="orb idle" aria-hidden="true">
+          <div class="ring r1"></div><div class="ring r2"></div>
+          <div class="core"></div>
+        </div>
+      </div>
+      <div class="stagebody">
+        <div id="orbstate" class="orbstate idle" role="status">Idle</div>
+        <div id="orbhint" class="orbhint">Press Start or the Space bar</div>
+        <div class="controls">
+          <label class="sel">Language
+            <select id="lang">
+              <option value="hi-IN">Hindi / Hinglish</option>
+              <option value="mr-IN">Marathi</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="te-IN">Telugu</option>
+              <option value="kn-IN">Kannada</option>
+              <option value="en-IN">English</option>
+            </select>
+          </label>
+          <button id="start" class="btn primary">● Start talking</button>
+          <button id="stop" class="btn danger" disabled>■ End</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel companion" aria-label="Visual companion">
+      <h2>Companion <span id="cardkind" class="kind"></span></h2>
+      <div id="card" class="card empty">Ask a STEM question. A formula, code or steps card appears here, highlighted line by line in sync with the voice.</div>
+    </section>
+
+    <section class="panel keyterms" aria-label="Keyterms">
+      <h2>Keyterms <span class="ktstatus" id="ktstatus">not injected</span></h2>
+      <div class="presets">
+        <button class="pillbtn" data-p="Dijkstra, Big-O, priority queue, BFS, DFS, binary search, recursion, hash table, linked list, dynamic programming, time complexity, adjacency matrix">Algorithms</button>
+        <button class="pillbtn" data-p="eigenvalue, eigenvector, determinant, matrix, characteristic polynomial, diagonalization, vector space, rank, derivative, integral">Linear algebra</button>
+        <button class="pillbtn" data-p="Kirchhoff, KCL, KVL, Ohm, resistance, voltage, current, capacitor, Thevenin, Norton, impedance, Faraday, Lenz">Circuits</button>
+        <button class="pillbtn" data-p="entropy, enthalpy, Gibbs free energy, catalyst, equilibrium, oxidation, reduction, molarity, activation energy, electron">Chemistry</button>
+      </div>
+      <textarea id="terms" rows="2" placeholder="Comma-separated, up to 50 terms (e.g. Dijkstra, eigenvalue, Kirchhoff, Big-O)"></textarea>
+      <div class="ktrow">
+        <button id="inject" class="btn">Inject mid-session</button>
+        <button id="export" class="btn ghost" title="Download this session's measured telemetry as JSON">Export metrics</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Column 3: telemetry HUD -->
+  <section class="panel hud" aria-label="Telemetry HUD">
+    <h2>Telemetry HUD <span class="muted">measured, not estimated</span></h2>
+    <div class="tiles">
+      <div class="tile hero" id="t_ttfa">
+        <label>TTFA (last)</label><b id="ttfa">—</b>
+        <small>speech end → first audible sample · target &lt; 900 ms</small>
+      </div>
+      <div class="tile" id="t_ttfa50">
+        <label>TTFA p50 / p95 <span id="ttfan">n=0</span></label>
+        <b><span id="ttfa50">—</span><span class="sep">/</span><span id="ttfa95">—</span><span class="unit">ms</span></b>
+      </div>
+      <div class="tile" id="t_cut">
+        <label>Barge-in cutoff (last)</label><b id="cut">—</b>
+        <small>speech start → output silent · &lt; 300 ms</small>
+      </div>
+      <div class="tile" id="t_cut50">
+        <label>Cutoff p50 / max <span id="cutn">n=0</span></label><b id="cut50">—</b>
+      </div>
+      <div class="tile" id="t_stale">
+        <label>Stale audio played</label><b id="stale">0</b>
+        <small id="staledrop">0 stale packets dropped by fence</small>
+      </div>
+    </div>
+
+    <div class="spark">
+      <div class="sparkhead"><span>TTFA history</span><span class="legend"><i class="lt"></i>900 ms target</span></div>
+      <canvas id="spark" aria-label="TTFA history"></canvas>
+    </div>
+
+    <div class="block">
+      <div class="row"><label>VAD</label><span id="vadstate" class="pill idle">idle</span><span class="muted small" id="vadinfo"></span></div>
+      <div class="bar"><div id="prob"></div></div>
+      <canvas id="vadline" aria-label="VAD timeline"></canvas>
+      <div class="row small spread"><span id="level">level —</span><span id="floor">background —</span><span id="echo">echo —</span></div>
+    </div>
+
+    <div class="block kv">
+      <div class="row"><label>Active language</label><b id="alang" class="lang">—</b><span class="muted small" id="mix"></span></div>
+      <div class="row"><label>Tutor</label><span id="tstate" class="pill idle">idle</span></div>
+    </div>
+
+    <h3>Last turn breakdown</h3>
+    <table class="breakdown">
+      <tr><td>STT final vs speech end</td><td id="b_stt">—</td></tr>
+      <tr><td>LLM first token</td><td id="b_llm">—</td></tr>
+      <tr><td>TTS first audio (after text)</td><td id="b_tts">—</td></tr>
+      <tr><td>Server first audio vs speech end</td><td id="b_srv">—</td></tr>
+      <tr><td>Network + output latency</td><td id="b_net">—</td></tr>
+      <tr><td>Early generation / hedged</td><td id="b_pre">—</td></tr>
+    </table>
+    <div class="row small spread muted"><span id="clock">clock —</span><span id="outlat">output —</span></div>
+    <div class="row small muted"><span id="counters"></span></div>
+  </section>
+</main>
+
+<footer>
+  <span id="status" class="status">Ready.</span>
+  <span class="hints">Chrome or Edge · headphones give the cleanest barge-in · <kbd>Space</kbd> start / end</span>
+</footer>
+<div id="toast" class="toast" role="alert" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

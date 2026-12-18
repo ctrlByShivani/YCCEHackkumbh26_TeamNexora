@@ -1,0 +1,12 @@
+{
+  "google_signed_in": true,
+  "actual_local_backend": true,
+  "classroom_joined": true,
+  "status": "listening",
+  "handset": "Motorola Edge 60 Pro",
+  "spoken_response": "tutor captions and speaking state observed",
+  "student_caption_received": true,
+  "tutor_caption_received": true,
+  "microphone_released_after_foreground_session": true,
+  "acoustic_output_latency": "NOT MEASURED"
+}

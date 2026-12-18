@@ -1,0 +1,7 @@
+{
+  "kind": "real RTC decoded audio; text-injected calculation, not STT/acoustic benchmark",
+  "status": "PASS",
+  "actual_answer": "The verified result is 350.",
+  "non_silent_decoded_frames": 204,
+  "answer_llm_called": false
+}

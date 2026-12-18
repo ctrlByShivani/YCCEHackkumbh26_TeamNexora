@@ -1,0 +1,7 @@
+{
+  "kind": "real RTC decoded audio; text-injected calculation, not STT/acoustic benchmark",
+  "status": "PASS",
+  "actual_answer": "Net force equals mass multiplied by acceleration. Force and acceleration share the same direction, while mass resists the change. The SI unit of force is the newton, derived from kg\u00b7m/s\u00b2, where acceleration is measured in m/s\u00b2 and mass in kg.",
+  "non_silent_decoded_frames": 1547,
+  "answer_llm_called": true
+}

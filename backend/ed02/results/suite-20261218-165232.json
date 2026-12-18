@@ -1,0 +1,248 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "pipeline": {
+   "utterances": 3,
+   "answered": 3,
+   "ttfa_p50_ms": 582.6,
+   "ttfa_p95_ms": 696.1,
+   "ttfa_max_ms": 696.1,
+   "ttfa_all_turns_p50_ms": 582.6,
+   "ttfa_all_turns_p95_ms": 696.1,
+   "server_ttfa_p50_ms": 557.2,
+   "true_speech_end_to_vad_end_p50_ms": 492.4,
+   "preemptive_share": 0.67,
+   "barge_tests": 0,
+   "barge_detected": 0,
+   "barge_cutoff_p50_ms": null,
+   "barge_cutoff_max_ms": null,
+   "barge_onset_to_speech_start_p50_ms": null,
+   "stale_samples_played_total": 0,
+   "pipeline_term_recall_raw": 1.0,
+   "pipeline_term_recall_corrected": 1.0,
+   "idle_noise": {
+    "seconds": 3.0,
+    "speech_starts": 0,
+    "answers": 0
+   },
+   "false_speech_starts_during_session": 0,
+   "false_barge_pauses": 0,
+   "keyterm_injection": {
+    "terms": 50,
+    "provider_acks": 1
+   },
+   "languages_detected": [
+    "hi-IN",
+    "mr-IN"
+   ]
+  }
+ },
+ "pipeline": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "turn": 1,
+    "transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "raw_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.62,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 658.7,
+    "ttfa_ms": 696.1,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592940317.421,
+     "turn": 1,
+     "preemptive": false,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797592939622.2188,
+     "stt_final_after_soft_end_ms": 289.1,
+     "stt_final_after_speech_end_ms": 11.0,
+     "llm_first_token_ms": 424.4,
+     "tts_first_audio_after_text_ms": 192.4,
+     "server_ttfa_ms": 695.2,
+     "lang": "mr-IN",
+     "code_mix": 0.62,
+     "recv": 1797592940.318602
+    },
+    "raw_hits": [
+     "Dijkstra"
+    ],
+    "hits": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "reference": "इस matrix का eigenvalue क्या बताता है?",
+    "turn": 2,
+    "transcript": "इस matrix का। eigenvalue क्या बताता है?",
+    "raw_transcript": "इस matrix का। eigenvalue क्या बताता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 492.4,
+    "ttfa_ms": 337.5,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592945434.832,
+     "turn": 2,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592945124.831,
+     "stt_final_after_soft_end_ms": 131.0,
+     "stt_final_after_speech_end_ms": -126.3,
+     "llm_first_token_ms": 164.3,
+     "tts_first_audio_after_text_ms": 194.5,
+     "server_ttfa_ms": 310.0,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797592945.4353883
+    },
+    "raw_hits": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "hits": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "reference": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+    "turn": 3,
+    "transcript": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "raw_transcript": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 356.8,
+    "ttfa_ms": 582.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592951181.8008,
+     "turn": 3,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592950624.6013,
+     "stt_final_after_soft_end_ms": 226.8,
+     "stt_final_after_speech_end_ms": -43.6,
+     "llm_first_token_ms": 377.5,
+     "tts_first_audio_after_text_ms": 151.5,
+     "server_ttfa_ms": 557.2,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797592951.1823695
+    },
+    "raw_hits": [
+     "Kirchhoff"
+    ],
+    "hits": [
+     "Kirchhoff"
+    ]
+   }
+  ],
+  "barges": [],
+  "idle_noise": {
+   "seconds": 3.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "stale_samples_played_total": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  }
+ },
+ "recall": null,
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": "pipeline",
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 3.0,
+  "barge_after": 1.2,
+  "barge": false,
+  "human": false,
+  "limit": 3
+ }
+}

@@ -1,0 +1,14 @@
+[versions]
+agp = "8.13.2"
+kotlin = "2.1.20"
+compose = "2025.04.01"
+livekit = "2.20.2"
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version = "2.1.20-1.0.32" }
+[libraries]
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
+livekit = { module = "io.livekit:livekit-android", version.ref = "livekit" }

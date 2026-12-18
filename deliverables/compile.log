@@ -1,0 +1,1315 @@
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugResources
+> Task :app:processDebugResources
+> Task :app:kspDebugKotlin
+
+> Task :app:compileDebugKotlin FAILED
+.\gradlew.bat : e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:29:141 None of the 
+following candidates is applicable:
+At line:2 char:1
++ .\gradlew.bat :app:compileDebugKotlin *> '..\deliverables\compile.log ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (e: file:///D:/A... is applicable::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:29:143 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:16 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:23 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:25 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:44 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:46 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:65 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:44:67 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:16 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:23 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:25 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:49 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:51 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:75 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:45:77 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:47:151 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:47:153 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:59:37 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:59:39 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:59:63 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:59:65 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:60:17 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:60:19 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:67:17 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:67:19 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:68:17 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:68:19 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:69:189 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:69:191 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:69:254 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:69:256 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:69:303 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:69:305 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:70:26 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:70:28 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:72:63 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:72:65 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:73:63 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:73:65 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:18 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:18 Not enough information to infer 
+type argument for 'T'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:33 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:33 Not enough information to infer 
+type argument for 'B'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:36 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:38 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:61 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:61 Not enough information to infer 
+type argument for 'B'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:64 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:66 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:93 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:93 Not enough information to infer 
+type argument for 'B'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:96 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:98 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:134 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:134 Not enough information to infer 
+type argument for 'B'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:137 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:79:139 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:81:166 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:81:168 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:81:263 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:81:265 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:82:82 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:82:84 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:82:194 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:82:196 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:84:97 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:84:99 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:85:29 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:85:31 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:86:129 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:86:129 Not enough information to infer 
+type argument for 'T'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:86:139 Cannot infer type for this 
+parameter. Specify it explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:86:139 Function 'component1()' is 
+ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun FloatArray.component1(): Float
+fun DoubleArray.component1(): Double
+fun BooleanArray.component1(): Boolean
+fun CharArray.component1(): Char
+fun <T> List<T>.component1(): T
+fun <K, V> Map.Entry<K, V>.component1(): K
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UByteArray.component1(): UByte
+fun UShortArray.component1(): UShort.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:86:139 Function 'component2()' is 
+ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun FloatArray.component2(): Float
+fun DoubleArray.component2(): Double
+fun BooleanArray.component2(): Boolean
+fun CharArray.component2(): Char
+fun <T> List<T>.component2(): T
+fun <K, V> Map.Entry<K, V>.component2(): V
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UByteArray.component2(): UByte
+fun UShortArray.component2(): UShort.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:87:103 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:87:105 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:88:30 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:88:32 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:90:32 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:90:34 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:90:52 None of the following candidates 
+is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:90:54 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:96:220 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:96:222 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:96:324 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:96:326 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:109:22 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:109:24 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:110:89 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:110:91 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:111:199 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:111:201 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:127:24 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:127:26 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:159 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:161 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:189 Argument type mismatch: actual 
+type is 'Any', but 'Function0<Unit>' was expected.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:242 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:244 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:266 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:128:268 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:129:31 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:129:31 Argument type mismatch: actual 
+type is 'DataStore<Preferences>', but 'Int' was expected.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:129:33 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:130:54 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:130:56 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:55 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:57 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:102 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:104 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:125 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:127 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:146 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:131:148 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:132:54 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:132:56 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:132:98 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:132:100 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:132:120 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:132:122 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:133:53 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:133:55 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:133:79 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:133:81 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:134:50 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:134:52 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:135:56 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:135:58 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:136:59 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:136:61 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:137:31 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:137:33 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:138:56 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:138:58 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:139:50 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:139:52 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:141:58 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:141:60 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:142:57 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:142:59 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:144:50 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:144:52 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:145:92 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:145:94 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:41 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:43 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:79 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:81 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:110 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:112 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:139 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:147:141 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:148:44 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:148:46 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:121 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:123 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:149 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:151 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:202 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:204 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:227 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:229 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:381 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:383 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:402 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:404 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:470 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:149:472 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:152:255 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:152:257 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:164:22 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:164:24 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:174:124 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:174:126 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:174:148 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:174:150 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:180:107 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:180:109 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:180:184 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:180:186 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:188:161 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:188:163 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:188:257 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:188:259 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:195:167 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:195:169 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:195:321 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:195:323 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:197:98 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:197:100 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:197:119 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:197:121 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:198:54 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:198:56 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:199:34 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:199:36 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:201:54 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:201:56 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:201:74 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:201:76 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:75 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:77 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:113 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:115 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:225 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:227 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:300 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:203:302 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:204:32 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:204:34 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:5 Return type 'Nothing' needs to 
+be specified explicitly.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:48 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:50 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:81 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:83 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:112 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:114 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:142 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:144 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:175 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:177 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:205 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:207 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:236 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:238 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:274 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:276 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:305 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:307 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:326 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:207:328 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:213:45 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:213:47 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:214:144 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:214:146 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:214:162 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:214:164 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:219:44 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:219:46 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:236:22 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:236:24 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:237:17 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:237:19 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:239:189 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:239:191 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:242:85 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:242:87 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:242:251 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:242:253 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:243:24 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:243:26 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:78 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:80 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:111 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:113 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:203 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:205 Unresolved reference 'string'.
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:275 None of the following 
+candidates is applicable:
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+class R : Any
+e: file:///D:/ANUVAD%20AI/android/app/src/main/java/ai/anuvad/app/ui/Screens.kt:245:277 Unresolved reference 'string'.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing 
+org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 28s
+18 actionable tasks: 9 executed, 9 up-to-date

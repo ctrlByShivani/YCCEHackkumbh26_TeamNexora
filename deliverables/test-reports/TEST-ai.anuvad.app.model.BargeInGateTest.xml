@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ai.anuvad.app.model.BargeInGateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T12:41:07.048Z" hostname="VINAY" time="0.088">
+  <properties/>
+  <testcase name="uncertainCandidateHasBoundedMuteAndDoesNotAdvanceGeneration" classname="ai.anuvad.app.model.BargeInGateTest" time="0.011"/>
+  <testcase name="lockedSpeakerCanMuteImmediatelyAndLateSpeakingCannotUndoIt" classname="ai.anuvad.app.model.BargeInGateTest" time="0.074"/>
+  <testcase name="rejectCannotUndoConfirmedCancellationAndOldAudioCannotResume" classname="ai.anuvad.app.model.BargeInGateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

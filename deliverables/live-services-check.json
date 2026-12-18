@@ -1,0 +1,67 @@
+{
+  "kind": "actual provider connectivity and synthetic streaming smoke; not acoustic evaluation",
+  "checks": {
+    "sarvam_llm": {
+      "status": "PASS",
+      "check_elapsed_ms": 484,
+      "model": "sarvam-105b",
+      "text_chunks": 1,
+      "nonempty_response": true
+    },
+    "livekit_control": {
+      "status": "PASS",
+      "check_elapsed_ms": 922,
+      "real_room_api_authenticated": true,
+      "visible_room_count": 0
+    },
+    "firebase": {
+      "status": "PASS",
+      "check_elapsed_ms": 1125,
+      "admin_credentials_authenticated": true,
+      "google_provider_enabled": true,
+      "student_sign_in": "requires actual user account selection"
+    },
+    "sarvam_tts_hi-IN": {
+      "status": "PASS",
+      "check_elapsed_ms": 687,
+      "model": "bulbul:v4-flash",
+      "language": "hi-IN",
+      "pcm_bytes": 79200,
+      "sample_rate": 16000,
+      "synthetic_audio": true,
+      "audio_retained_on_disk": false
+    },
+    "sarvam_stt_hi-IN": {
+      "status": "PASS",
+      "check_elapsed_ms": 3688,
+      "model": "saaras:v4",
+      "language": "hi-IN",
+      "partial_events": 7,
+      "final_events": 1,
+      "synthetic_test_transcript": "बल और acceleration का संबंध समझाओ।",
+      "keyterms_sent": true
+    },
+    "sarvam_tts_mr-IN": {
+      "status": "PASS",
+      "check_elapsed_ms": 656,
+      "model": "bulbul:v4-flash",
+      "language": "mr-IN",
+      "pcm_bytes": 110000,
+      "sample_rate": 16000,
+      "synthetic_audio": true,
+      "audio_retained_on_disk": false
+    },
+    "sarvam_stt_mr-IN": {
+      "status": "PASS",
+      "check_elapsed_ms": 4515,
+      "model": "saaras:v4",
+      "language": "mr-IN",
+      "partial_events": 9,
+      "final_events": 1,
+      "synthetic_test_transcript": "बल आणि acceleration यांचा संबंध समजावून सांग.",
+      "keyterms_sent": true
+    }
+  },
+  "audible_ttfa": "NOT MEASURED",
+  "audible_cutoff": "NOT MEASURED"
+}

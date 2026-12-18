@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "license": "RECORDINGS NOT SUPPLIED — original prompt scripts by Anuvad AI",
+  "recording_consent": false,
+  "noise_audio": null,
+  "seed": 20261218,
+  "snr_db": 10,
+  "terms": [
+    "Dijkstra",
+    "eigenvalue",
+    "Kirchhoff",
+    "Big-O",
+    "recursion",
+    "acceleration",
+    "entropy",
+    "matrix",
+    "derivative",
+    "integral",
+    "probability",
+    "vector",
+    "momentum",
+    "velocity",
+    "resistance",
+    "voltage",
+    "force",
+    "enthalpy",
+    "molecule",
+    "catalyst",
+    "equilibrium",
+    "oxidation",
+    "electron",
+    "binary search",
+    "polymorphism"
+  ],
+  "utterances": [
+    {
+      "id": "u01",
+      "language": "mr-IN",
+      "subject": "Computer Science",
+      "text": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+      "terms": [
+        "Dijkstra"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u02",
+      "language": "hi-IN",
+      "subject": "Maths",
+      "text": "इस matrix का eigenvalue क्या बताता है?",
+      "terms": [
+        "matrix",
+        "eigenvalue"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u03",
+      "language": "mr-IN",
+      "subject": "Physics",
+      "text": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+      "terms": [
+        "Kirchhoff"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u04",
+      "language": "hi-IN",
+      "subject": "Computer Science",
+      "text": "इस algorithm की Big-O complexity समझाओ.",
+      "terms": [
+        "Big-O"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u05",
+      "language": "mr-IN",
+      "subject": "Computer Science",
+      "text": "recursion आणि iteration यात काय फरक आहे?",
+      "terms": [
+        "recursion"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u06",
+      "language": "hi-IN",
+      "subject": "Physics",
+      "text": "acceleration और velocity का फर्क उदाहरण से बताओ.",
+      "terms": [
+        "acceleration",
+        "velocity"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u07",
+      "language": "mr-IN",
+      "subject": "Chemistry",
+      "text": "entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+      "terms": [
+        "entropy",
+        "enthalpy"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u08",
+      "language": "hi-IN",
+      "subject": "Maths",
+      "text": "derivative से curve की slope कैसे मिलती है?",
+      "terms": [
+        "derivative"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u09",
+      "language": "mr-IN",
+      "subject": "Maths",
+      "text": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+      "terms": [
+        "integral"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u10",
+      "language": "hi-IN",
+      "subject": "Maths",
+      "text": "इस घटना की probability कैसे निकालेंगे?",
+      "terms": [
+        "probability"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u11",
+      "language": "mr-IN",
+      "subject": "Maths",
+      "text": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+      "terms": [
+        "vector"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u12",
+      "language": "hi-IN",
+      "subject": "Physics",
+      "text": "टक्कर में momentum क्यों conserve होता है?",
+      "terms": [
+        "momentum"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u13",
+      "language": "mr-IN",
+      "subject": "Physics",
+      "text": "resistance वाढल्यावर current कसा बदलतो?",
+      "terms": [
+        "resistance"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u14",
+      "language": "hi-IN",
+      "subject": "Physics",
+      "text": "voltage और force में क्या संबंध है?",
+      "terms": [
+        "voltage",
+        "force"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u15",
+      "language": "mr-IN",
+      "subject": "Chemistry",
+      "text": "molecule आणि atom यात फरक काय आहे?",
+      "terms": [
+        "molecule"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u16",
+      "language": "hi-IN",
+      "subject": "Chemistry",
+      "text": "catalyst reaction की गति कैसे बदलता है?",
+      "terms": [
+        "catalyst"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u17",
+      "language": "mr-IN",
+      "subject": "Chemistry",
+      "text": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+      "terms": [
+        "equilibrium"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u18",
+      "language": "hi-IN",
+      "subject": "Chemistry",
+      "text": "oxidation में electron क्यों निकलता है?",
+      "terms": [
+        "oxidation",
+        "electron"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u19",
+      "language": "mr-IN",
+      "subject": "Computer Science",
+      "text": "binary search ला sorted array का लागतो?",
+      "terms": [
+        "binary search"
+      ],
+      "audio": null
+    },
+    {
+      "id": "u20",
+      "language": "hi-IN",
+      "subject": "Computer Science",
+      "text": "polymorphism का एक छोटा code example समझाओ.",
+      "terms": [
+        "polymorphism"
+      ],
+      "audio": null
+    }
+  ]
+}

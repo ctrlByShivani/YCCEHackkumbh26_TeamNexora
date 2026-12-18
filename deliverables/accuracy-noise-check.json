@@ -1,0 +1,41 @@
+{
+  "scope": "four known-answer real-model smoke checks and synthetic noise-only VAD; not broad STEM or classroom evaluation",
+  "accuracy": [
+    {
+      "expected_subject": "Physics",
+      "detected_subject": "Physics",
+      "question": "A body has mass 2 kg and acceleration 3 meters per second squared. What is the force in newtons?",
+      "actual_answer": "The force is 6 newtons. Using Newton's second law, F equals m times a, so 2 kg multiplied by 3 meters per second squared gives 6 newtons. I assumed the acceleration is constant and acts in a straight line.",
+      "status": "PASS"
+    },
+    {
+      "expected_subject": "Maths",
+      "detected_subject": "Maths",
+      "question": "What is the derivative of x squared with respect to x? Answer briefly.",
+      "actual_answer": "The derivative of x squared with respect to x is 2x. This follows from the power rule of differential calculus, where the exponent 2 is brought down as a coefficient and the exponent is reduced by one.",
+      "status": "PASS"
+    },
+    {
+      "expected_subject": "Chemistry",
+      "detected_subject": "Chemistry",
+      "question": "What is the chemical formula of a water molecule?",
+      "actual_answer": "The chemical formula of a water molecule is H₂O. It consists of two hydrogen atoms bonded to one oxygen atom. This is a fundamental concept in chemistry.",
+      "status": "PASS"
+    },
+    {
+      "expected_subject": "Computer Science",
+      "detected_subject": "Computer Science",
+      "question": "What is the Big-O time complexity of binary search?",
+      "actual_answer": "The Big-O time complexity of binary search is O(log n). It works by repeatedly dividing the sorted search interval in half, so the number of comparisons grows logarithmically with the input size. Each step discards half of the remaining elements, which is why it is much faster than linear search for large datasets.",
+      "status": "PASS"
+    }
+  ],
+  "noise_only": {
+    "duration_seconds": 12,
+    "source": "synthetic fan hum, broadband noise and keyboard-like transients",
+    "seed": 20261218,
+    "legacy_silero_starts": 0,
+    "classroom_silero_starts": 0,
+    "real_classroom_noise": "NOT TESTED"
+  }
+}

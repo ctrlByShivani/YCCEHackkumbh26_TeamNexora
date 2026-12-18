@@ -1,0 +1,72 @@
+{
+  "kind": "live WebRTC room with real VoiceLock + Sarvam + SymPy",
+  "checks": {
+    "bg_idle_ignored": true
+  },
+  "status": "FAIL",
+  "error": {
+    "error_type": "RuntimeError",
+    "status_code": null,
+    "message": "The voice stream failed. Check provider connectivity, quota and server configuration, then reconnect."
+  },
+  "engine_error_types": [
+    {
+      "type": "APIConnectionError",
+      "status_code": null,
+      "stack": [
+        {
+          "file": "stt_streaming.py",
+          "function": "_run",
+          "line": 879
+        },
+        {
+          "file": "stt.py",
+          "function": "_run_connection_tasks",
+          "line": 643
+        },
+        {
+          "file": "log.py",
+          "function": "async_fn_logs",
+          "line": 21
+        },
+        {
+          "file": "stt_streaming.py",
+          "function": "_process_audio",
+          "line": 1096
+        },
+        {
+          "file": "stt_streaming.py",
+          "function": "_safe_send_str",
+          "line": 942
+        }
+      ]
+    },
+    {
+      "type": "RuntimeError",
+      "status_code": null,
+      "stack": [
+        {
+          "file": "engine.py",
+          "function": "receive_audio",
+          "line": 340
+        },
+        {
+          "file": "engine.py",
+          "function": "_push_pcm_chunks",
+          "line": 251
+        },
+        {
+          "file": "stt.py",
+          "function": "push_frame",
+          "line": 799
+        },
+        {
+          "file": "stt.py",
+          "function": "_check_not_closed",
+          "line": 884
+        }
+      ]
+    }
+  ],
+  "synthetic_student_transcripts": []
+}

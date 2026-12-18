@@ -1,0 +1,219 @@
+{
+  "kind": "real WebRTC transport with synthetic input; not handset/acoustic benchmark",
+  "results": [
+    {
+      "language": "hi-IN",
+      "synthetic_speech": true,
+      "audio_saved": false,
+      "barge_in_test": false,
+      "synthetic_noise_test": false,
+      "audible_ttfa": "NOT MEASURED",
+      "audible_cutoff": "NOT MEASURED",
+      "status": "PASS",
+      "received_audio_frames": 1996,
+      "non_silent_audio_frames": 1317,
+      "student_final_utterances": 1,
+      "tutor_final_utterances": 1,
+      "visual_events": 1,
+      "interrupt_events": 1,
+      "actual_stage_timings": [
+        {
+          "name": "stt_finalization",
+          "value_ms": 108.99999999674037,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "llm_first_token",
+          "value_ms": 312.9999999946449,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "tts_first_frame",
+          "value_ms": 358.99999999674037,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "server_first_frame",
+          "value_ms": 780.9999999881256,
+          "clock": "server_monotonic"
+        }
+      ],
+      "detected_subjects": [
+        "Auto",
+        "Physics"
+      ]
+    },
+    {
+      "language": "mr-IN",
+      "synthetic_speech": true,
+      "audio_saved": false,
+      "barge_in_test": true,
+      "synthetic_noise_test": false,
+      "audible_ttfa": "NOT MEASURED",
+      "audible_cutoff": "NOT MEASURED",
+      "old_generation_cancelled": true,
+      "status": "PASS",
+      "received_audio_frames": 2212,
+      "non_silent_audio_frames": 1242,
+      "student_final_utterances": 2,
+      "tutor_final_utterances": 1,
+      "visual_events": 2,
+      "interrupt_events": 2,
+      "actual_stage_timings": [
+        {
+          "name": "stt_finalization",
+          "value_ms": 125.0,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "llm_first_token",
+          "value_ms": 266.00000000325963,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "tts_first_frame",
+          "value_ms": 187.0000000053551,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "server_first_frame",
+          "value_ms": 578.0000000086147,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "stt_finalization",
+          "value_ms": 156.00000001722947,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "llm_first_token",
+          "value_ms": 140.9999999741558,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "tts_first_frame",
+          "value_ms": 250.0,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "server_first_frame",
+          "value_ms": 546.9999999913853,
+          "clock": "server_monotonic"
+        }
+      ],
+      "detected_subjects": [
+        "Auto",
+        "Physics"
+      ]
+    },
+    {
+      "language": "en-IN",
+      "synthetic_speech": true,
+      "audio_saved": false,
+      "barge_in_test": false,
+      "synthetic_noise_test": false,
+      "audible_ttfa": "NOT MEASURED",
+      "audible_cutoff": "NOT MEASURED",
+      "status": "PASS",
+      "received_audio_frames": 3457,
+      "non_silent_audio_frames": 1960,
+      "student_final_utterances": 2,
+      "tutor_final_utterances": 2,
+      "visual_events": 2,
+      "interrupt_events": 2,
+      "actual_stage_timings": [
+        {
+          "name": "stt_finalization",
+          "value_ms": 155.99999998812564,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "llm_first_token",
+          "value_ms": 250.0,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "tts_first_frame",
+          "value_ms": 358.99999999674037,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "server_first_frame",
+          "value_ms": 764.999999984866,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "stt_finalization",
+          "value_ms": 125.0,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "llm_first_token",
+          "value_ms": 219.00000001187436,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "tts_first_frame",
+          "value_ms": 250.0,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "server_first_frame",
+          "value_ms": 594.0000000118744,
+          "clock": "server_monotonic"
+        }
+      ],
+      "detected_subjects": [
+        "Auto",
+        "Physics",
+        "Computer Science"
+      ],
+      "english_response_language_check": "PASS",
+      "automatic_subject_switch_check": "PASS"
+    },
+    {
+      "language": "hi-IN",
+      "synthetic_speech": true,
+      "audio_saved": false,
+      "barge_in_test": false,
+      "synthetic_noise_test": true,
+      "audible_ttfa": "NOT MEASURED",
+      "audible_cutoff": "NOT MEASURED",
+      "noise_provenance": "synthetic broadband noise, not recorded classroom noise",
+      "snr_db_measured": 10.0,
+      "status": "PASS",
+      "received_audio_frames": 1635,
+      "non_silent_audio_frames": 986,
+      "student_final_utterances": 1,
+      "tutor_final_utterances": 1,
+      "visual_events": 1,
+      "interrupt_events": 1,
+      "actual_stage_timings": [
+        {
+          "name": "stt_finalization",
+          "value_ms": 217.99999999348074,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "llm_first_token",
+          "value_ms": 266.00000000325963,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "tts_first_frame",
+          "value_ms": 312.9999999946449,
+          "clock": "server_monotonic"
+        },
+        {
+          "name": "server_first_frame",
+          "value_ms": 796.9999999913853,
+          "clock": "server_monotonic"
+        }
+      ],
+      "detected_subjects": [
+        "Auto",
+        "Physics"
+      ]
+    }
+  ]
+}

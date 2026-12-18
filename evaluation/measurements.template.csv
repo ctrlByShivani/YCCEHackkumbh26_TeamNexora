@@ -1,0 +1,1 @@
+run_id,utterance_id,speech_end_ns,first_audible_ns,speech_start_ns,silence_ns,stale_audio_frames,status,clock_domain,provenance

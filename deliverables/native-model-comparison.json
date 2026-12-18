@@ -1,0 +1,327 @@
+{
+  "scope": "16 authored development keys applied to actual spoken text and verified board formulas. Formula-only keys do not score spoken number wording. Not STT, physical TTFA or held-out human accuracy.",
+  "models": [
+    {
+      "model": "sarvam-105b",
+      "passed": 16,
+      "total": 16,
+      "llm_first_token_p50_ms": 749.5000000053551,
+      "llm_first_token_p95_ms": 1785.9499999613033,
+      "rows": [
+        {
+          "question": "A body has mass 4 kg and acceleration 3.5 m/s^2. What is the net force in newtons?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 14 newtons.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "14 N"
+        },
+        {
+          "question": "Calculate voltage if current is 3 A and resistance is 8 ohm.",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 24 volts.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "24 V"
+        },
+        {
+          "question": "What is the kinetic energy of a 2 kg mass moving at 5 m/s?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 25 joules.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "25 J"
+        },
+        {
+          "question": "Kirchhoff चा Current Law कोणत्या संवर्धन नियमावर आधारित आहे?",
+          "language": "mr-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 1905.9999999590218,
+          "answer": "Kirchhoff चा Current Law charge conservation वर आधारित आहे. \n\nया नियमानुसार, junction वर येणाऱ्या currents ची algebraic sum शून्य असते, म्हणजेच Sum(I_in) = Sum(I_out). येथे I चे unit amperes (A) आहे.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Electromagnetic induction में Faraday law क्या बताता है?",
+          "language": "hi-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 170.99999997299165,
+          "answer": "Faraday law बताता है कि magnetic flux में बदलाव से emf उत्पन्न होता है। \n\nemf = -N * (dPhi_B / dt) में emf का unit V है और magnetic flux Phi_B का unit Wb (T*m^2) है। यह law बताता है कि जब किसी circuit से गुजरने वाला magnetic flux समय के साथ बदलता है, तो एक induced electromotive force पैदा होता है।",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "What is the derivative of x^3 + 2*x with respect to x?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 3 times x squared  plus  2.",
+          "spoken_text_key_match": false,
+          "verified_board_result": "3*x**2 + 2"
+        },
+        {
+          "question": "Find the integral of 3*x^2 dx.",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is x cubed  plus  C.",
+          "spoken_text_key_match": false,
+          "verified_board_result": "x**3 + C"
+        },
+        {
+          "question": "Find the eigenvalues of [[2, 1], [1, 2]].",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 3, 1.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "3, 1"
+        },
+        {
+          "question": "What is (125 * 16 + 48) / 4?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 512.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "512"
+        },
+        {
+          "question": "Solve x^2 - 5*x + 6 = 0.",
+          "language": "hi-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "गणना के अनुसार उत्तर 2, 3 है।",
+          "spoken_text_key_match": true,
+          "verified_board_result": "2, 3"
+        },
+        {
+          "question": "In oxidation, does an atom gain or lose electrons?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 686.9999999762513,
+          "answer": "In oxidation, an atom loses electrons. This loss increases its oxidation number. Reduction is the gain of electrons instead.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Does a catalyst change the equilibrium constant of a reversible reaction?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 343.99999998277053,
+          "answer": "No, a catalyst does not change the equilibrium constant. It speeds up both the forward and reverse reactions equally by lowering the activation energy. Therefore, the equilibrium position and K remain unchanged.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Gibbs free energy समीकरण Delta G = Delta H - T Delta S मध्ये spontaneous reaction साठी Delta G कसे असावे?",
+          "language": "mr-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 1078.0000000377186,
+          "answer": "Spontaneous reaction साठी Delta G negative असावे. या समीकरणात Delta H आणि T Delta S या दोन्ही terms समान energy units मध्ये असाव्यात. T Kelvin मध्ये आणि Delta S J/(mol*K) मध्ये घेतल्यास Delta G चे units J/mol मिळतात.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "What is the worst-case Big-O time complexity of binary search on a sorted array of n elements?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 594.0000000409782,
+          "answer": "The worst-case Big-O time complexity is O(log₂ n). It halves the search interval with each comparison on a sorted random-access sequence. The space complexity is O(1) for the iterative version.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Can Dijkstra algorithm fail if a graph has negative edge weights?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 1562.999999965541,
+          "answer": "Yes, Dijkstra's algorithm fails with negative edge weights. It assumes all edge weights are non-negative. Once a node is finalized, it never revisits it, so a negative edge later could yield a shorter path. Use Bellman-Ford instead.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Recursion में infinite loop रोकने के लिए क्या ज़रूरी होता है?",
+          "language": "hi-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 812.0000000344589,
+          "answer": "Recursion में infinite loop रोकने के लिए base case ज़रूरी होता है। \n\nयह base case एक ऐसी condition है जो अंततः true हो जाती है, जिससे function खुद को call करना बंद कर देता है। अगर base case नहीं होगा, तो call stack depth बढ़ती जाएगी और अंततः program crash हो जाएगा।",
+          "spoken_text_key_match": true
+        }
+      ]
+    },
+    {
+      "model": "gemma4",
+      "passed": 16,
+      "total": 16,
+      "llm_first_token_p50_ms": 656.5000000118744,
+      "llm_first_token_p95_ms": 1281.2499999999995,
+      "rows": [
+        {
+          "question": "A body has mass 4 kg and acceleration 3.5 m/s^2. What is the net force in newtons?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 14 newtons.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "14 N"
+        },
+        {
+          "question": "Calculate voltage if current is 3 A and resistance is 8 ohm.",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 24 volts.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "24 V"
+        },
+        {
+          "question": "What is the kinetic energy of a 2 kg mass moving at 5 m/s?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 25 joules.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "25 J"
+        },
+        {
+          "question": "Kirchhoff चा Current Law कोणत्या संवर्धन नियमावर आधारित आहे?",
+          "language": "mr-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 1500.0,
+          "answer": "Kirchhoff's Current Law हा Charge conservation (विद्युत प्रभाराचे संवर्धन) नियमावर आधारित आहे. याचा अर्थ असा की कोणत्याही junction वरून वाहणारी एकूण current शून्य असते.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Electromagnetic induction में Faraday law क्या बताता है?",
+          "language": "hi-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 532.0000000065193,
+          "answer": "Faraday's law बताता है कि जब किसी circuit से गुजरने वाले magnetic flux में बदलाव होता है, तो उसमें electromotive force (emf) induce होता है। यह emf, magnetic flux के बदलने की दर (rate of change) के proportional होता है।\n\nइसका formula है: $\\text{emf} = -N \\frac{d\\Phi_B}{dt}$\n\nयहाँ:\n- $\\text{emf}$: Induced voltage, जिसे Volts (V) में मापते हैं।\n- $N$: Coil में turns की संख्या।\n- $\\Phi_B$: Magnetic flux, जिसकी SI unit Weber (Wb) है।\n- $t$: समय, जिसे seconds (s) में मापते हैं।",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "What is the derivative of x^3 + 2*x with respect to x?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 3 times x squared  plus  2.",
+          "spoken_text_key_match": false,
+          "verified_board_result": "3*x**2 + 2"
+        },
+        {
+          "question": "Find the integral of 3*x^2 dx.",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is x cubed  plus  C.",
+          "spoken_text_key_match": false,
+          "verified_board_result": "x**3 + C"
+        },
+        {
+          "question": "Find the eigenvalues of [[2, 1], [1, 2]].",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 3, 1.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "3, 1"
+        },
+        {
+          "question": "What is (125 * 16 + 48) / 4?",
+          "language": "en-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "The verified result is 512.",
+          "spoken_text_key_match": true,
+          "verified_board_result": "512"
+        },
+        {
+          "question": "Solve x^2 - 5*x + 6 = 0.",
+          "language": "hi-IN",
+          "kind": "deterministic calculator",
+          "pass": true,
+          "first_token_ms": null,
+          "answer": "गणना के अनुसार उत्तर 2, 3 है।",
+          "spoken_text_key_match": true,
+          "verified_board_result": "2, 3"
+        },
+        {
+          "question": "In oxidation, does an atom gain or lose electrons?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 186.99999997625127,
+          "answer": "An atom loses electrons during oxidation. This process increases the atom's oxidation state.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Does a catalyst change the equilibrium constant of a reversible reaction?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 311.9999999762513,
+          "answer": "No, a catalyst does not change the equilibrium constant. It only increases the rate at which equilibrium is reached by lowering the activation energy. It accelerates both the forward and reverse reactions equally.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Gibbs free energy समीकरण Delta G = Delta H - T Delta S मध्ये spontaneous reaction साठी Delta G कसे असावे?",
+          "language": "mr-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 657.0000000065193,
+          "answer": "Spontaneous reaction साठी $\\Delta G$ ची किंमत negative (ऋणात्मक) असावी लागते. जेव्हा $\\Delta G < 0$ असते, तेव्हा ती reaction आपोआप घडते.\n\nयेथे:\n- $\\Delta G$ म्हणजे Gibbs free energy change (एकक: $\\text{J/mol}$)\n- $\\Delta H$ म्हणजे Enthalpy change (एकक: $\\text{J/mol}$)\n- $T$ म्हणजे Temperature (एकक: $\\text{Kelvin}$)\n- $\\Delta S$ म्हणजे Entropy change (एकक: $\\text{J/mol}\\cdot\\text{K}$)",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "What is the worst-case Big-O time complexity of binary search on a sorted array of n elements?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 656.0000000172295,
+          "answer": "The worst-case time complexity is O(log n). This occurs because the search interval is halved during each comparison. Here, n represents the number of input elements.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Can Dijkstra algorithm fail if a graph has negative edge weights?",
+          "language": "en-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 875.0,
+          "answer": "Yes, Dijkstra's algorithm can fail with negative edge weights. It assumes that once a node is visited, its shortest path is finalized, which is untrue if a negative edge can further reduce the cost. This leads to incorrect distance calculations because the greedy approach cannot \"undo\" a previous decision.",
+          "spoken_text_key_match": true
+        },
+        {
+          "question": "Recursion में infinite loop रोकने के लिए क्या ज़रूरी होता है?",
+          "language": "hi-IN",
+          "kind": "LLM with retrieved notes",
+          "pass": true,
+          "first_token_ms": 827.9999999795109,
+          "answer": "Recursion में infinite loop रोकने के लिए एक Base Case होना ज़रूरी है। यह वह condition है जहाँ function खुद को call करना बंद कर देता है। बिना base case के, function call stack भर जाएगा और Stack Overflow error आएगा।",
+          "spoken_text_key_match": true
+        }
+      ]
+    }
+  ]
+}

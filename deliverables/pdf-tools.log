@@ -1,0 +1,36 @@
+Collecting pypdf
+  Downloading pypdf-7.4.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting pymupdf
+  Downloading pymupdf-2.3-cp311-abi3-win_amd64.whl.metadata (26 kB)
+Collecting networkx (from pymupdf)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Requirement already satisfied: numpy in d:\anuvad ai\backend\.venv\lib\site-packages (from pymupdf) (2.5.5)
+Requirement already satisfied: onnxruntime in d:\anuvad ai\backend\.venv\lib\site-packages (from pymupdf) (1.32.0)
+Requirement already satisfied: pyyaml in d:\anuvad ai\backend\.venv\lib\site-packages (from pymupdf) (6.0.5)
+Collecting pymupdf-layout==2.3 (from pymupdf)
+  Downloading pymupdf_layout-2.3-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: psutil in d:\anuvad ai\backend\.venv\lib\site-packages (from pymupdf) (7.2.2)
+Requirement already satisfied: tabulate in d:\anuvad ai\backend\.venv\lib\site-packages (from pymupdf) (0.10.0)
+Collecting pymupdf4llm==2.3 (from pymupdf)
+  Downloading pymupdf4llm-2.3-py3-none-any.whl.metadata (648 bytes)
+Requirement already satisfied: flatbuffers in d:\anuvad ai\backend\.venv\lib\site-packages (from onnxruntime->pymupdf) (26.12.11)
+Requirement already satisfied: packaging in d:\anuvad ai\backend\.venv\lib\site-packages (from onnxruntime->pymupdf) (26.4)
+Requirement already satisfied: protobuf>=4.25.8 in d:\anuvad ai\backend\.venv\lib\site-packages (from onnxruntime->pymupdf) (7.37.0)
+Downloading pypdf-7.4.1-py3-none-any.whl (440 kB)
+Downloading pymupdf-2.3-cp311-abi3-win_amd64.whl (63.1 MB)
+   ---------------------------------------- 63.1/63.1 MB 4.2 MB/s eta 0:00:00
+Downloading pymupdf_layout-2.3-py3-none-any.whl (1.5 kB)
+Downloading pymupdf4llm-2.3-py3-none-any.whl (1.0 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 2.3 MB/s eta 0:00:00
+Installing collected packages: pypdf, networkx, pymupdf4llm, pymupdf-layout, pymupdf
+Successfully installed networkx-3.7 pymupdf-2.3 pymupdf-layout-2.3 pymupdf4llm-2.3 pypdf-7.4.1
+python.exe : 
+At line:2 char:1
++ & backend\.venv\Scripts\python.exe -m pip install pypdf pymupdf *> de ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\ANUVAD AI\backend\.venv\Scripts\python.exe -m pip install --upgrade pip

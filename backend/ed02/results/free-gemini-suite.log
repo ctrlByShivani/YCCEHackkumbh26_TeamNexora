@@ -1,0 +1,108 @@
+glossary: 50 terms; target terms not in glossary: ['molecule']
+idle noise: {'seconds': 5.0, 'speech_starts': 0, 'answers': 0}
+u01 ERROR no answer audio
+u02 hi-IN ttfa=4036.0ms pre=False hits=2/2 :: इस matrix सर, Kirchhoff's law और Dijkstra algorithm में क्या difference है? Eigenvalue और eigenvector का use करके हम matrix का determinant कैसे find करते हैं? क्या Big-O notation recursion और polymorphism के time complexity को define करने के लिए use होता है? Thermodynamics में entropy और enthalpy का क्या relation है? Semiconductor में electron flow और oxidation process कैसे work करता है? Differentiation और integration का use करके हम velocity, acceleration, momentum, और kinetic energy कैसे calculate करते हैं? Electromagnetic induction में Faraday's law और Lenz's law का क्या role है? क्या binary search और iteration का use करके हम graph, priority queue, stack, queue, inheritance, linked list, dynamic programming, और hash table को optimize कर सकते हैं? Force, Newton's law, Ohm's law, voltage, current, और resistance का relationship क्या है? Vector, quadratic equation, और calculus का use करके हम probability और catalyst के equilibrium को कैसे understand करें? Eigenvalue क्या बताता है?
+  BARGE cutoff=41.9ms detect=278.8ms confirmed=True stale=0 followup_ttfa=3074.1
+u03 ERROR no answer audio
+u04 ERROR no answer audio
+u05 ERROR no answer audio
+u06 ERROR no answer audio
+u07 ERROR no answer audio
+u08 hi-IN ttfa=4069.6ms pre=False hits=1/1 :: Derivative से curve की Slope कैसे मिलती है?
+  BARGE cutoff=34.3ms detect=239.4ms confirmed=True stale=0 followup_ttfa=3515.6
+u09 ERROR no answer audio
+u10 ERROR no answer audio
+u11 mr-IN ttfa=2796.0ms pre=False hits=1/1 :: vector ची दिशा आणि magnitude कशी ठरवतात?
+u12 ERROR no answer audio
+u13 mr-IN ttfa=3948.6ms pre=False hits=1/1 :: Resistance वाढल्यावर current कसा बदलतो?
+u14 hi-IN ttfa=3382.0ms pre=False hits=2/2 :: Voltage और force में क्या संबंध है?
+  BARGE cutoff=26.2ms detect=418.9ms confirmed=False stale=5760 followup_ttfa=None
+u15 ERROR no answer audio
+u16 ERROR no answer audio
+u17 ERROR no answer audio
+u18 ERROR no answer audio
+u19 ERROR no answer audio
+u20 hi-IN ttfa=11251.4ms pre=False hits=0/1 :: अलीमोर्फिसम का एक विद्यार्त, अग, विद्यार्थी है, में आपना जो तुत ब
+  BARGE cutoff=-5.8ms detect=227.0ms confirmed=True stale=0 followup_ttfa=None
+recall u01: none 1/1 keyterms 1/1 | Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?
+recall u02: none 1/2 keyterms 2/2 | इस matrix का eigenvalue क्या बताता है?
+recall u03: none 1/1 keyterms 1/1 | Kirchhoff चा नियम सर्किट मध्ये कसा वापरायचा?
+recall u04: none 1/1 keyterms 1/1 | इस algorithm की Big-O complexity समझाओ।
+recall u05: none 1/1 keyterms 1/1 | Recursion आणि iteration यात काय फरक आहे?
+recall u06: none 2/2 keyterms 2/2 | acceleration और velocity का फर्क उदाहरण से बताओ।
+recall u07: none 2/2 keyterms 2/2 | Entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.
+recall u08: none 1/1 keyterms 1/1 | Derivative से curve की slope कैसे मिलती है?
+recall u09: none 1/1 keyterms 1/1 | Integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?
+recall u10: none 1/1 keyterms 1/1 | इस घटना की probability कैसे निकालेंगे?
+recall u11: none 1/1 keyterms 1/1 | vector ची दिशा आणि magnitude कशी ठरवतात?
+recall u12: none 1/1 keyterms 1/1 | टक्कर में momentum क्यों conserve होता है?
+recall u13: none 1/1 keyterms 1/1 | Resistance वाढल्यावर current कसा बदलतो?
+recall u14: none 1/2 keyterms 2/2 | Voltage और force में क्या संबंध है?
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+recall u15: none 0/1 keyterms 1/1 | molecule आणि atom यात फरक काय आहे?
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+recall u16: none 0/1 keyterms 1/1 | catalyst reaction की गति कैसे बदलता है?
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+recall u17: none 1/1 keyterms 0/1 | इक्विलेबरीम बदल्या वर रहाक्तन को निता दिशने जाती.
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+recall u18: none 0/2 keyterms 2/2 | Oxidation में, electron क्यो निकलता है?
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+recall u19: none 0/1 keyterms 1/1 | binary search ला । sorted एरे का लक्तो
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+groq stt failed (1): RuntimeError('gemini stt HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,')
+recall u20: none 0/1 keyterms 0/1 | अली मर्फिसम का एक चोता कोड अजंपन समजा।
+{
+ "snr_db": 10.0,
+ "echo_db": -25.0,
+ "language_code": "hi-IN",
+ "source": "synthetic (Bulbul learner voices, not tutor voice)",
+ "pipeline": {
+  "utterances": 20,
+  "answered": 6,
+  "ttfa_p50_ms": 3948.6,
+  "ttfa_p95_ms": 11251.4,
+  "ttfa_max_ms": 11251.4,
+  "ttfa_all_turns_p50_ms": 3515.6,
+  "ttfa_all_turns_p95_ms": 11251.4,
+  "server_ttfa_p50_ms": 3965.6,
+  "true_speech_end_to_vad_end_p50_ms": 414.5,
+  "preemptive_share": 0.0,
+  "barge_tests": 4,
+  "barge_detected": 4,
+  "barge_cutoff_p50_ms": 26.2,
+  "barge_cutoff_max_ms": 41.9,
+  "barge_onset_to_speech_start_p50_ms": 239.4,
+  "stale_samples_played_total": 5760,
+  "pipeline_term_recall_raw": 0.28,
+  "pipeline_term_recall_corrected": 0.28,
+  "idle_noise": {
+   "seconds": 5.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  },
+  "providers": {
+   "stt": "gemini gemini-3.1-flash-lite",
+   "llm": "groq qwen/qwen3.8-27b",
+   "tts": "edge neural (free)"
+  },
+  "languages_detected": [
+   "hi-IN",
+   "mr-IN"
+  ]
+ },
+ "recall": {
+  "total_terms": 25,
+  "recall_none": 0.68,
+  "recall_keyterms": 0.92
+ }
+}
+results: D:\ANUVAD AI\backend\ed02\results\suite-20261218-202728.json
+exit=0

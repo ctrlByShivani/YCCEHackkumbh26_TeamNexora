@@ -1,0 +1,276 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "pipeline": {
+   "utterances": 3,
+   "answered": 3,
+   "ttfa_p50_ms": 3477.7,
+   "ttfa_p95_ms": 3794.2,
+   "ttfa_max_ms": 3794.2,
+   "ttfa_all_turns_p50_ms": 3477.7,
+   "ttfa_all_turns_p95_ms": 3794.2,
+   "server_ttfa_p50_ms": 3454.1,
+   "true_speech_end_to_vad_end_p50_ms": 639.0,
+   "preemptive_share": 0.33,
+   "barge_tests": 1,
+   "barge_detected": 1,
+   "barge_cutoff_p50_ms": 40.2,
+   "barge_cutoff_max_ms": 40.2,
+   "barge_onset_to_speech_start_p50_ms": 294.3,
+   "stale_samples_played_total": 0,
+   "pipeline_term_recall_raw": 0.75,
+   "pipeline_term_recall_corrected": 0.75,
+   "idle_noise": {
+    "seconds": 2.0,
+    "speech_starts": 0,
+    "answers": 0
+   },
+   "false_speech_starts_during_session": 0,
+   "false_barge_pauses": 0,
+   "keyterm_injection": {
+    "terms": 50,
+    "provider_acks": 1
+   },
+   "providers": {
+    "stt": "sarvam saaras:v4",
+    "llm": "sarvam sarvam-105b",
+    "tts": "sarvam bulbul:v4-flash"
+   },
+   "languages_detected": [
+    "hi-IN",
+    "mr-IN"
+   ]
+  }
+ },
+ "pipeline": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "turn": 1,
+    "transcript": "Dijkstra algorithm graph मदे shortest path कसा शोत्तू.",
+    "raw_transcript": "Dijkstra algorithm graph मदे shortest path कसा शोत्तू.",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.62,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 639.0,
+    "ttfa_ms": 2801.1,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797606020194.9792,
+     "turn": 1,
+     "preemptive": true,
+     "hedged": false,
+     "model": "gemini-3.1-flash-lite",
+     "provider": "gemini",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797606017423.5583,
+     "stt_final_after_soft_end_ms": 478.5,
+     "stt_final_after_speech_end_ms": -224.1,
+     "llm_first_token_ms": 1329.5,
+     "tts_first_audio_after_text_ms": 1412.1,
+     "server_ttfa_ms": 2771.4,
+     "lang": "mr-IN",
+     "code_mix": 0.62,
+     "recv": 1797606020.1956465
+    },
+    "raw_hits": [
+     "Dijkstra"
+    ],
+    "hits": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "reference": "इस matrix का eigenvalue क्या बताता है?",
+    "turn": 2,
+    "transcript": "इस matrix का eigenvalue क्या बताता है?",
+    "raw_transcript": "इस matrix का eigenvalue क्या बताता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 972.1,
+    "ttfa_ms": 3794.2,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797606089439.7856,
+     "turn": 2,
+     "preemptive": false,
+     "hedged": false,
+     "model": "gemini-3.1-flash-lite",
+     "provider": "gemini",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797606085649.49,
+     "stt_final_after_soft_end_ms": 452.0,
+     "stt_final_after_speech_end_ms": 172.3,
+     "llm_first_token_ms": 1586.1,
+     "tts_first_audio_after_text_ms": 1880.7,
+     "server_ttfa_ms": 3790.3,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797606089.4397857
+    },
+    "raw_hits": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "hits": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "reference": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+    "turn": 4,
+    "transcript": "इर्चावचा नियम सर्किट मधे कसाव आपरायचा,",
+    "raw_transcript": "इर्चावचा नियम सर्किट मधे कसाव आपरायचा,",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.0,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 400.4,
+    "ttfa_ms": 3477.7,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797606163656.3503,
+     "turn": 4,
+     "preemptive": false,
+     "hedged": false,
+     "model": "gemini-3.1-flash-lite",
+     "provider": "gemini",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797606160202.2092,
+     "stt_final_after_soft_end_ms": 380.7,
+     "stt_final_after_speech_end_ms": 120.9,
+     "llm_first_token_ms": 1930.4,
+     "tts_first_audio_after_text_ms": 1287.5,
+     "server_ttfa_ms": 3454.1,
+     "lang": "mr-IN",
+     "code_mix": 0.0,
+     "recv": 1797606163.6569107
+    },
+    "raw_hits": [],
+    "hits": []
+   }
+  ],
+  "barges": [
+   {
+    "turn": 2,
+    "interrupt": "int00",
+    "onset_to_speech_start_ms": 294.3,
+    "cutoff_ms": 40.2,
+    "confirmed": true,
+    "confirm_ms": 137.8,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 106,
+    "followup_text": "तरको Big-O notation फिर से simple तरीके से बताओ,",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 3485.2
+   }
+  ],
+  "idle_noise": {
+   "seconds": 2.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "providers": {
+   "stt": "sarvam saaras:v4",
+   "llm": "sarvam sarvam-105b",
+   "tts": "sarvam bulbul:v4-flash"
+  },
+  "gpu": true,
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "stale_samples_played_total": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  }
+ },
+ "recall": null,
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": "pipeline",
+  "stt": null,
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 2.0,
+  "barge_after": 1.2,
+  "barge": true,
+  "human": false,
+  "limit": 3
+ }
+}

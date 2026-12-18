@@ -1,0 +1,32 @@
+{
+  "generated_utc": "2026-12-18T12:55:07.419711+00:00",
+  "backend": {
+    "tests": 85,
+    "failures": 0
+  },
+  "android_unit": {
+    "tests": 17,
+    "failures": 0
+  },
+  "android_build_and_lint": true,
+  "emulator_ui_tests": {
+    "tests": 6,
+    "passed": true
+  },
+  "real_rtc_synthetic_smoke": "PASS",
+  "local_automatic_restart": true,
+  "local_usb_repair": true,
+  "physical_audible_ttfa": "NOT MEASURED",
+  "physical_cutoff": "NOT MEASURED",
+  "human_heldout_accuracy": "NOT RUN",
+  "scope": "Native APK validation. Supplemental browser experiments are not APK measurements.",
+  "verified_math_rtc_speech": {
+    "kind": "real RTC decoded audio; text-injected calculation, not STT/acoustic benchmark",
+    "status": "PASS",
+    "actual_answer": "The verified result is 350.",
+    "non_silent_decoded_frames": 204,
+    "answer_llm_called": false
+  },
+  "release_r8_compilation": true,
+  "human_regression_report": "1.1.0 speed/accuracy/barge-in regression reported by user; 1.1.1 handset retest pending"
+}
