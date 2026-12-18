@@ -1,7 +1,8 @@
 import { create, all } from 'mathjs';
 
 // Restricted mathjs instance — no eval/import/createUnit overrides from arbitrary code
-const math = create(all, {});
+// BigNumber arithmetic avoids silently rounding integer answers through IEEE-754.
+const math = create(all, { number: 'BigNumber', precision: 64 });
 
 // Disable arbitrary module/unit mutators on mathjs scope (keep internal AST helpers like resolve)
 math.import(
@@ -95,6 +96,12 @@ export function evaluateMathExpression(
       }
       numericValue = evaluated;
       formatted = math.format(evaluated, { precision: 12 });
+    } else if (math.isBigNumber(evaluated)) {
+      formatted = evaluated.toFixed();
+      const asNumber = evaluated.toNumber();
+      if (Number.isFinite(asNumber) && (!Number.isInteger(asNumber) || Number.isSafeInteger(asNumber))) {
+        numericValue = asNumber;
+      }
     } else if (typeof evaluated === 'bigint' || typeof evaluated === 'boolean') {
       formatted = String(evaluated);
     } else if (evaluated && typeof evaluated.toString === 'function') {

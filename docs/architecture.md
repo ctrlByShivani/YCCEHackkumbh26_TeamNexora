@@ -23,14 +23,16 @@ Silero VAD v5 ONNX Web Worker (frontend/src/workers/vad.worker.ts)
   |        -> Stops AudioPlayback AudioBufferSourceNodes
   |        -> Cancels Kokoro worker & speechSynthesis.cancel()
   |        -> Bumps generationId & invalidates active responseId
-  |        -> Sends control { type: "interrupt" } + streams student pre-roll
+  |        -> Sends control { type: "interrupt" }; local mode retains speech pre-roll in browser
   |
   +---> [Optional Voice Lock]: voiceLock.worker.ts (ECAPA-TDNN ONNX)
   |        -> Computes 80-bin CMVN log-Fbank + 192-dim embedding after ~1.25s
   |        -> Cosine similarity check; rejects unrelated speaker gracefully
   |
   +---> AdaptiveEndpointDetector (300ms / 500ms / 900ms / 1500ms)
-           -> Emits { type: "audio_stream_end" } at natural utterance end
+           -> Ollama Local: Whisper tiny ONNX transcribes the utterance in a browser worker
+           -> Sends only the recognized text as { type: "text_turn" }
+           -> Legacy voice providers: emits { type: "audio_stream_end" }
   |
   v
 Binary WebSocket Transport (/ws/tutor, 5-byte client header + 16 kHz PCM16LE)
@@ -43,11 +45,12 @@ Backend SessionManager + ProviderRouter
   |        - System instruction + ConversationService history
   |        - NDJSON streaming -> transcript + tts_chunk events
   |        - AbortController cancellation with responseId/generationId guards
-  |        - Text turns only; STT and native tool calling are not integrated
+  |        - Browser Whisper tiny transcribes speech locally; only recognized text enters this provider
+  |        - Local calculator and curriculum retrieval run through Ollama tool calls
   |
   +---> Legacy explicit modes: GeminiLiveProvider / GroqProvider
            - Existing hosted-provider behavior remains available outside Ollama-only mode
-           - Groq Whisper/audio-to-text handoff is a separate, not-yet-integrated stage
+           - Groq Whisper remains an optional hosted STT path for Groq mode
   |
   v
 Existing tts_chunk text events -> Kokoro 82M ONNX (EN) / SpeechSynthesis (HI/MR/Hinglish)

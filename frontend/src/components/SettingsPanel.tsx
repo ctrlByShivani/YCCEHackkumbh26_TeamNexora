@@ -134,8 +134,9 @@ export function SettingsPanel({
                 ))}
               </select>
               <span className="mt-1.5 block text-[11px] leading-relaxed opacity-65">
-                Auto follows backend configuration. Ollama Local is text-only in the current
-                backend; choose Gemini Live or Groq for microphone input.
+                Ollama Local is selected by default. It streams responses from your local model and
+                uses local speech output and on-device Whisper transcription. Whisper weights
+                download on first use; audio stays in your browser.
               </span>
             </label>
 
@@ -278,8 +279,10 @@ export function SettingsPanel({
 
           <p className="text-[11px] leading-relaxed opacity-65">
             Privacy notice: Gemini Live and Groq use their configured cloud services. Ollama Local
-            generates text on your machine, but microphone input is not supported in Ollama-only
-            mode by the current backend. Avoid sharing sensitive personal identifiers.
+            generates text on your machine. In Ollama-only mode, Whisper transcribes audio in your
+            browser and only the resulting text is sent to the local Ollama server. The Whisper
+            model downloads on first use. Avoid sharing sensitive personal identifiers with any
+            provider.
           </p>
         </div>
       </div>

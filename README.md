@@ -1,9 +1,9 @@
 # Tutor AI — Real-Time Full-Duplex Voice AI Tutor
 
-A conversational AI Tutor using local **Ollama** (`lfm3:1.7b`) as its default text-generation engine, **Groq Whisper** as the planned STT integration, and local **Kokoro 82M ONNX** / browser `speechSynthesis` for speech output. The current Ollama provider accepts text turns only; microphone/STT integration is not part of this backend stage. Gemini Live and Groq chat remain legacy explicit provider modes.
+A conversational AI Tutor using local **Ollama** (`lfm3:1.7b`) as its default text-generation engine, browser **Whisper tiny ONNX** for on-device speech recognition, and local **Kokoro 82M ONNX** / browser `speechSynthesis` for speech output. Ollama streams text responses; the browser transcribes microphone audio locally and sends only the resulting text to the backend. Gemini Live and Groq chat remain optional legacy cloud provider modes.
 
 > **Important Privacy & Cloud Processing Disclosure:**
-> Ollama text prompts are sent to the configured Ollama server (default `http://127.0.0.1:11434`). Selecting a legacy Gemini or Groq mode sends requests to that hosted provider. Groq Whisper is a hosted STT service when integrated. Do not send sensitive personal information to a hosted provider.
+> In Ollama Local mode, prompts are sent to the configured Ollama server (default `http://127.0.0.1:11434`). Microphone audio is processed in the browser by Whisper and is not uploaded; the Whisper model files download from Hugging Face on first use and are cached by the browser. Selecting Gemini or Groq sends requests to those hosted providers. Avoid sending sensitive personal information to a hosted provider.
 
 ---
 
@@ -14,8 +14,9 @@ Ollama checks local availability and model installation through `/api/tags`. Nat
 | Role | Provider | Model ID | Notes |
 |---|---|---|---|
 | Default text generation | Local Ollama `/api/chat` | `lfm3:1.7b` (configurable via `OLLAMA_MODEL`) | Streaming text; model must be installed in the local Ollama server |
+| Local speech recognition | Browser ONNX Worker | `onnx-community/whisper-tiny` (`q8`) | Runs in the browser; downloads and caches model files on first use; sends recognized text to the local backend |
 | Legacy native audio provider | Google Gemini Live API | `gemini-live-1` | Available only through the legacy provider mode |
-| STT integration target | Groq | `whisper-large-v3-turbo` | Hosted Whisper; audio-to-text handoff to Ollama is not implemented in this stage |
+| Optional hosted STT | Groq | `whisper-large-v3-turbo` | Used only by legacy Groq mode; Ollama Local uses browser Whisper instead |
 | Legacy hosted LLM | Groq | `openai/gpt-oss-120b` / `openai/gpt-oss-20b` | Retained for the legacy Groq provider; not used by Ollama mode |
 | Local speech output | Local ONNX (Browser WASM Worker) | `onnx-community/Kokoro-82M-v1.0-ONNX` (`q8`) | English local CPU synthesis via `kokoro-js` |
 | Secondary Multilingual TTS | Browser Web Speech API | System `speechSynthesis` voices | English, Hindi (`hi-IN`), Marathi (`mr-IN`), Hinglish (`en-IN`/`hi-IN`); displays clear text-only notice if a requested Indic voice is not installed |
@@ -31,6 +32,7 @@ Ollama checks local availability and model installation through `/api/tags`. Nat
 - **Node.js 20+** (verified on Node.js v24.7.0, npm 10.8.1)
 - **Windows 10/11** (16 GB RAM recommended; no GPU required)
 - **Ollama** running locally with the configured model installed (for example, `ollama pull lfm3:1.7b`)
+- Internet access on first browser launch to download the Whisper tiny and Kokoro model files; inference and microphone processing run locally after download
 - Free-tier API keys:
   - Groq key (`GROQ_API_KEY`) only for the separate STT integration or legacy Groq mode
   - Gemini key only if using the legacy Gemini mode
@@ -85,8 +87,8 @@ Expected URLs:
 4. **Educational Accuracy Engine (`Calculator.ts`, `KnowledgeRetrieval.ts`)**:
    - Safe `mathjs` expression, percentage, formula, unit conversion, simplification, and derivative evaluator (`eval`/`import`/`createUnit` disabled).
    - Local curriculum retrieval (`backend/data/knowledge-base/curriculum.json`) with prompt-injection sanitization, BM25 + optional `@huggingface/transformers` local embeddings, and explicit grounding metadata.
-5. **Local Text Provider (`OllamaProvider.ts`)**:
-   - Ollama is the default text-generation provider. It streams text through existing transcript and `tts_chunk` events, reuses `ConversationService`, and aborts active HTTP streams on interruption. Native tool calling is not assumed; calculator and retrieval are not connected in this stage.
+5. **Local Tutor (`OllamaProvider.ts`)**:
+   - Ollama is the default text-generation provider. It streams text through transcript and `tts_chunk` events, reuses `ConversationService`, and aborts active HTTP streams on interruption. The local calculator and curriculum retrieval tools are available through Ollama tool calls.
    - Gemini Live and Groq chat remain explicit legacy modes. Ollama-only mode does not fall back to either hosted LLM.
 6. **Optional Voice Lock (`SpeakerVerification.ts`, `voiceLock.worker.ts`)**:
    - Lazy-loaded ECAPA-TDNN ONNX verification using two-stage interruption (fast VAD onset followed by 1.25 s speaker verification) storing only a 192-float embedding in `localStorage`.

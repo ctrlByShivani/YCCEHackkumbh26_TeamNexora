@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AudioCaptureManager } from '../audio/AudioCapture';
 import { AudioPlaybackManager } from '../audio/AudioPlayback';
 import { LocalTTSManager } from '../audio/LocalTTS';
+import { LocalSpeechToText } from '../audio/LocalSpeechToText';
 import { SpeakerVerificationManager } from '../audio/SpeakerVerification';
 import { VoiceActivityDetector, type VadFrameResult } from '../audio/VoiceActivityDetector';
 import { ConversationStateMachine } from '../engines/ConversationState';
@@ -24,7 +25,7 @@ const DEFAULT_SETTINGS: SessionSettings = {
   language: 'auto',
   level: 'general',
   subject: '',
-  providerMode: 'auto',
+  providerMode: 'ollama-only',
   noiseCancellation: true,
   noiseStrength: 'standard',
   autoGainControl: true,
@@ -47,6 +48,30 @@ function computePercentiles(samples: number[]): LatencyPercentileStats {
     p95Ms: Math.round(pick(0.95)),
     maxMs: Math.round(sorted[sorted.length - 1]),
   };
+}
+
+function pcm16ChunksToFloat32(chunks: Int16Array[]): Float32Array {
+  const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
+  const samples = new Float32Array(sampleCount);
+  let offset = 0;
+  for (const chunk of chunks) {
+    for (let index = 0; index < chunk.length; index += 1) {
+      samples[offset + index] = chunk[index]! / 32768;
+    }
+    offset += chunk.length;
+  }
+  return samples;
+}
+
+function mergeFloat32Chunks(chunks: Float32Array[]): Float32Array {
+  const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
+  const samples = new Float32Array(sampleCount);
+  let offset = 0;
+  for (const chunk of chunks) {
+    samples.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return samples;
 }
 
 export function useTutorSession() {
@@ -103,6 +128,7 @@ export function useTutorSession() {
   const vadRef = useRef(new VoiceActivityDetector());
   const endpointRef = useRef(new AdaptiveEndpointDetector());
   const localTtsRef = useRef<LocalTTSManager | null>(null);
+  const localSttRef = useRef(new LocalSpeechToText());
   const interruptionRef = useRef<InterruptionEngine | null>(null);
   const voiceLockRef = useRef(new SpeakerVerificationManager());
   const responsePlaybackTrackerRef = useRef(new ResponsePlaybackTracker());
@@ -752,8 +778,11 @@ export function useTutorSession() {
 
           // Flush pre-roll + speech frames immediately
           const genId = interruptionRef.current?.getGenerationId() ?? 0;
-          for (const pre of res.preRollInt16Chunks) {
-            wsRef.current.sendAudioFrame(genId, pre);
+          utteranceSamplesRef.current = res.preRollInt16Chunks.length > 0
+            ? res.preRollInt16Chunks.map((chunk) => pcm16ChunksToFloat32([chunk]))
+            : [res.frameFloat32];
+          if (settingsRef.current.providerMode !== 'ollama-only') {
+            for (const pre of res.preRollInt16Chunks) wsRef.current.sendAudioFrame(genId, pre);
           }
           return;
         }
@@ -762,20 +791,24 @@ export function useTutorSession() {
       // 2. Normal speech segment capture & intelligent endpointing
       if (res.onsetJustConfirmed) {
         endpointRef.current.beginUtterance();
-        utteranceSamplesRef.current = [res.frameFloat32];
+        utteranceSamplesRef.current = res.preRollInt16Chunks.length > 0
+          ? res.preRollInt16Chunks.map((chunk) => pcm16ChunksToFloat32([chunk]))
+          : [res.frameFloat32];
         utteranceVerifiedRef.current = null;
         utteranceVerifyingRef.current = false;
 
         const genId = interruptionRef.current?.getGenerationId() ?? 0;
-        for (const pre of res.preRollInt16Chunks) {
-          wsRef.current.sendAudioFrame(genId, pre);
+        if (settingsRef.current.providerMode !== 'ollama-only') {
+          for (const pre of res.preRollInt16Chunks) wsRef.current.sendAudioFrame(genId, pre);
         }
         return;
       }
 
       if (res.inSpeechSegment) {
         const genId = interruptionRef.current?.getGenerationId() ?? 0;
-        wsRef.current.sendAudioFrame(genId, res.frameInt16);
+        if (settingsRef.current.providerMode !== 'ollama-only') {
+          wsRef.current.sendAudioFrame(genId, res.frameInt16);
+        }
         utteranceSamplesRef.current.push(res.frameFloat32);
 
         // Secondary Voice Lock speaker verification once ~1.25s (40 frames) collected
@@ -830,14 +863,42 @@ export function useTutorSession() {
             return;
           }
 
+          const completedUtterance = utteranceSamplesRef.current;
           utteranceSamplesRef.current = [];
           clientEouStartedMsRef.current = performance.now();
           firstChunkMeasuredForTurnRef.current = false;
           stateMachineRef.current.transition('PROCESSING');
-          wsRef.current.sendJson({
-            type: 'audio_stream_end',
-            generationId: genId,
-          });
+          if (settingsRef.current.providerMode === 'ollama-only') {
+            const utterance = mergeFloat32Chunks(completedUtterance);
+            const language = settingsRef.current.language;
+            void localSttRef.current.transcribe(utterance, language).then((result) => {
+              setDiagnostics((prev) => ({
+                ...prev,
+                sttLatencyMs: result.latencyMs,
+                sttProvider: null,
+                sttModel: 'Whisper tiny (on-device)',
+              }));
+              if (result.text.trim()) {
+                wsRef.current.sendJson({ type: 'text_turn', text: result.text.trim() });
+              } else {
+                setDiagnostics((prev) => ({
+                  ...prev,
+                  providerErrors: [...prev.providerErrors.slice(-9), 'Local speech recognition did not detect words. Please try again or type your question.'],
+                }));
+              }
+            }).catch((error: unknown) => {
+              const message = error instanceof Error ? error.message : 'Local speech recognition failed.';
+              setDiagnostics((prev) => ({
+                ...prev,
+                providerErrors: [...prev.providerErrors.slice(-9), `Local speech recognition: ${message}`],
+              }));
+            });
+          } else {
+            wsRef.current.sendJson({
+              type: 'audio_stream_end',
+              generationId: genId,
+            });
+          }
         }
       }
     },
@@ -927,13 +988,33 @@ export function useTutorSession() {
 
     try {
       await playbackRef.current.ensureContext();
-      await vadRef.current.init();
+      let applied: DiagnosticsSnapshot['appliedAudioSettings'] = null;
 
-      const applied = await captureRef.current.start({
-        noiseCancellation: settingsRef.current.noiseCancellation,
-        noiseStrength: settingsRef.current.noiseStrength,
-        autoGainControl: settingsRef.current.autoGainControl,
-      });
+      try {
+        await vadRef.current.init();
+        applied = await captureRef.current.start({
+          noiseCancellation: settingsRef.current.noiseCancellation,
+          noiseStrength: settingsRef.current.noiseStrength,
+          autoGainControl: settingsRef.current.autoGainControl,
+        });
+      } catch (error) {
+        if (settingsRef.current.providerMode !== 'ollama-only') throw error;
+        const message = error instanceof Error ? error.message : 'Microphone unavailable.';
+        setDiagnostics((prev) => ({
+          ...prev,
+          providerErrors: [...prev.providerErrors.slice(-9), `Microphone unavailable; type questions instead. ${message}`],
+        }));
+      }
+
+      if (settingsRef.current.providerMode === 'ollama-only') {
+        void localSttRef.current.preload().catch((error: unknown) => {
+          const message = error instanceof Error ? error.message : 'Could not load Whisper tiny.';
+          setDiagnostics((prev) => ({
+            ...prev,
+            providerErrors: [...prev.providerErrors.slice(-9), `Local speech model: ${message}`],
+          }));
+        });
+      }
 
       setDiagnostics((prev) => ({
         ...prev,

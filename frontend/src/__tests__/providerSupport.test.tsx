@@ -173,7 +173,7 @@ describe('Ollama frontend provider support', () => {
       providerSelect!.dispatchEvent(new Event('change', { bubbles: true }));
     });
     expect(onUpdate).toHaveBeenCalledWith({ providerMode: 'ollama-only' });
-    expect(view.textContent).toContain('Ollama Local is text-only');
+    expect(view.textContent).toContain('on-device Whisper transcription');
   });
 
   it('sends Ollama-only selection in start-session and settings-update WebSocket messages', async () => {

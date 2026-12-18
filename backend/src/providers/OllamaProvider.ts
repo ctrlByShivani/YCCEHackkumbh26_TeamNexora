@@ -6,6 +6,7 @@ import {
 } from '../prompts/tutorSystemPrompt.js';
 import type { ConversationService } from '../services/ConversationService.js';
 import type { QuotaManager } from '../services/QuotaManager.js';
+import type { TutorToolExecutor } from '../tools/toolExecutor.js';
 import { SentenceChunker } from '../utils/sentenceChunker.js';
 import type {
   ProviderConnectionState,
@@ -26,8 +27,16 @@ interface OllamaTagsResponse {
 }
 
 interface OllamaChatChunk {
-  message?: { content?: string };
+  message?: { content?: string; tool_calls?: OllamaToolCall[] };
   error?: string;
+}
+
+interface OllamaToolCall {
+  index?: number;
+  function: {
+    name: string;
+    arguments: Record<string, unknown> | string;
+  };
 }
 
 export class OllamaProvider implements TutorProvider {
@@ -45,6 +54,7 @@ export class OllamaProvider implements TutorProvider {
     private readonly cfg: AppConfig,
     private readonly conversation: ConversationService,
     private readonly quota: QuotaManager,
+    private readonly tools: TutorToolExecutor,
     initialSettings: SessionSettings
   ) {
     this.settings = { ...initialSettings };
@@ -139,7 +149,7 @@ export class OllamaProvider implements TutorProvider {
         retryable: false,
         shouldFallback: false,
         retryAfterMs: null,
-        message: 'Audio input is not available in OllamaProvider until STT is integrated.',
+        message: 'OllamaProvider accepts text only. Transcribe microphone audio locally in the browser before sending a text turn.',
       },
       recoverable: false,
     });
@@ -193,9 +203,9 @@ export class OllamaProvider implements TutorProvider {
         subject: this.settings.subject,
         lastInterruptedPoint: this.conversation.getLastInterruptedPoint(),
       }),
-      'No calculator or knowledge-retrieval tool is connected to this provider. Do not claim that calculations or facts were independently verified.',
+      'Use the calculator tool for arithmetic, unit conversions, derivatives, and symbolic calculations. Use the local curriculum retrieval tool when answering curriculum-specific factual questions. Wait for tool results before stating verified values or curriculum facts. If a tool reports an error or no grounded match, say so clearly.',
     ].join('\n\n');
-    const messages = [
+    const messages: Array<Record<string, unknown>> = [
       { role: 'system', content: systemInstruction },
       ...this.conversation.toChatMessages(),
     ];
@@ -205,108 +215,143 @@ export class OllamaProvider implements TutorProvider {
     let firstTtsRecorded = false;
 
     try {
-      const response = await fetch(`${this.getBaseUrl()}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: this.cfg.OLLAMA_MODEL,
-          messages,
-          stream: true,
-        }),
-        signal,
-      });
-
-      if (!response.ok) {
-        const detail = await response.text();
-        throw new Error(
-          `Ollama chat request failed with HTTP ${response.status}${detail ? `: ${detail}` : ''}.`
-        );
-      }
-      if (!response.body) {
-        throw new Error('Ollama chat response did not contain a stream.');
-      }
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let pending = '';
-
-      const processLine = (line: string) => {
-        if (signal.aborted || myGenerationId !== this.generationId || !line.trim()) return;
-
-        let chunk: OllamaChatChunk;
-        try {
-          chunk = JSON.parse(line) as OllamaChatChunk;
-        } catch {
-          throw new Error('Ollama returned an invalid streaming response.');
-        }
-        if (chunk.error) throw new Error(`Ollama chat error: ${chunk.error}`);
-
-        const token = chunk.message?.content ?? '';
-        if (!token) return;
-
-        if (!firstTokenRecorded) {
-          firstTokenRecorded = true;
-          this.emit({
-            type: 'metrics',
-            provider: 'ollama',
+      let toolRound = 0;
+      while (true) {
+        const response = await fetch(`${this.getBaseUrl()}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             model: this.cfg.OLLAMA_MODEL,
-            ttftMs: Math.round(performance.now() - llmStartMs),
-          });
-        }
-
-        fullResponse += token;
-        this.emit({
-          type: 'transcript',
-          role: 'tutor',
-          text: fullResponse,
-          delta: token,
-          isFinal: false,
-          responseId,
-          generationId: myGenerationId,
+            messages,
+            tools: this.tools.getOpenAITools(),
+            stream: true,
+          }),
+          signal,
         });
 
-        for (const phrase of chunker.push(token)) {
-          if (!firstTtsRecorded) {
-            firstTtsRecorded = true;
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(
+            `Ollama chat request failed with HTTP ${response.status}${detail ? `: ${detail}` : ''}.`
+          );
+        }
+        if (!response.body) {
+          throw new Error('Ollama chat response did not contain a stream.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        const toolCalls = new Map<number, OllamaToolCall>();
+        let pending = '';
+
+        const processLine = (line: string) => {
+          if (signal.aborted || myGenerationId !== this.generationId || !line.trim()) return;
+
+          let chunk: OllamaChatChunk;
+          try {
+            chunk = JSON.parse(line) as OllamaChatChunk;
+          } catch {
+            throw new Error('Ollama returned an invalid streaming response.');
+          }
+          if (chunk.error) throw new Error(`Ollama chat error: ${chunk.error}`);
+
+          for (const call of chunk.message?.tool_calls ?? []) {
+            const index = call.index ?? toolCalls.size;
+            toolCalls.set(index, call);
+          }
+
+          const token = chunk.message?.content ?? '';
+          if (!token) return;
+
+          if (!firstTokenRecorded) {
+            firstTokenRecorded = true;
             this.emit({
               type: 'metrics',
               provider: 'ollama',
               model: this.cfg.OLLAMA_MODEL,
-              eouToFirstAudioMs: Math.round(performance.now() - eouStartMs),
+              ttftMs: Math.round(performance.now() - llmStartMs),
             });
           }
+
+          fullResponse += token;
           this.emit({
-            type: 'tts_chunk',
-            provider: 'ollama',
+            type: 'transcript',
+            role: 'tutor',
+            text: fullResponse,
+            delta: token,
+            isFinal: false,
             responseId,
             generationId: myGenerationId,
-            text: phrase,
-            language: this.detectLanguageHint(phrase),
-            isFinalChunk: false,
+          });
+
+          for (const phrase of chunker.push(token)) {
+            if (!firstTtsRecorded) {
+              firstTtsRecorded = true;
+              this.emit({
+                type: 'metrics',
+                provider: 'ollama',
+                model: this.cfg.OLLAMA_MODEL,
+                eouToFirstAudioMs: Math.round(performance.now() - eouStartMs),
+              });
+            }
+            this.emit({
+              type: 'tts_chunk',
+              provider: 'ollama',
+              responseId,
+              generationId: myGenerationId,
+              text: phrase,
+              language: this.detectLanguageHint(phrase),
+              isFinalChunk: false,
+            });
+          }
+        };
+
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (signal.aborted || myGenerationId !== this.generationId) return;
+            pending += decoder.decode(value, { stream: !done });
+
+            let newlineIndex = pending.indexOf('\n');
+            while (newlineIndex !== -1) {
+              processLine(pending.slice(0, newlineIndex));
+              pending = pending.slice(newlineIndex + 1);
+              newlineIndex = pending.indexOf('\n');
+            }
+
+            if (done) {
+              if (pending.trim()) processLine(pending);
+              break;
+            }
+          }
+        } finally {
+          reader.releaseLock();
+        }
+
+        if (signal.aborted || myGenerationId !== this.generationId) return;
+        const calls = [...toolCalls.values()];
+        if (calls.length === 0) break;
+        if (toolRound >= 3) {
+          throw new Error('Ollama exceeded the local tool-call limit for one turn.');
+        }
+
+        messages.push({ role: 'assistant', content: '', tool_calls: calls });
+        for (const call of calls) {
+          const result = await this.tools.execute(call.function.name, call.function.arguments);
+          this.emit({
+            type: 'tool_activity',
+            toolName: result.toolName,
+            inputSummary: result.inputSummary,
+            outputSummary: result.outputSummary,
+            grounded: result.grounded,
+          });
+          messages.push({
+            role: 'tool',
+            tool_name: call.function.name,
+            content: JSON.stringify(result.payload),
           });
         }
-      };
-
-      try {
-        while (true) {
-          const { value, done } = await reader.read();
-          if (signal.aborted || myGenerationId !== this.generationId) return;
-          pending += decoder.decode(value, { stream: !done });
-
-          let newlineIndex = pending.indexOf('\n');
-          while (newlineIndex !== -1) {
-            processLine(pending.slice(0, newlineIndex));
-            pending = pending.slice(newlineIndex + 1);
-            newlineIndex = pending.indexOf('\n');
-          }
-
-          if (done) {
-            if (pending.trim()) processLine(pending);
-            break;
-          }
-        }
-      } finally {
-        reader.releaseLock();
+        toolRound += 1;
       }
 
       if (signal.aborted || myGenerationId !== this.generationId) return;

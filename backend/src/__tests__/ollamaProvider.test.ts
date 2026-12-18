@@ -3,6 +3,8 @@ import { loadConfig } from '../config/env.js';
 import { OllamaProvider } from '../providers/OllamaProvider.js';
 import { ConversationService } from '../services/ConversationService.js';
 import { QuotaManager } from '../services/QuotaManager.js';
+import { KnowledgeRetrievalService } from '../tools/KnowledgeRetrieval.js';
+import { TutorToolExecutor } from '../tools/toolExecutor.js';
 import type { SessionSettings, TutorEvent } from '../providers/types.js';
 
 const settings: SessionSettings = {
@@ -23,6 +25,7 @@ function createProvider() {
     loadConfig({ OLLAMA_BASE_URL: 'http://127.0.0.1:11434', OLLAMA_MODEL: 'lfm3:1.7b' }),
     conversation,
     quota,
+    new TutorToolExecutor(new KnowledgeRetrievalService()),
     settings
   );
   const events: TutorEvent[] = [];

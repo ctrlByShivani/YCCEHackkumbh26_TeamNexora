@@ -53,7 +53,7 @@ export class ProviderRouter {
     this.settings = { ...initialSettings };
     this.gemini = new GeminiLiveProvider(cfg, conversation, quota, tools, this.settings);
     this.groq = new GroqProvider(cfg, conversation, quota, tools, this.settings);
-    this.ollama = new OllamaProvider(cfg, conversation, quota, this.settings);
+    this.ollama = new OllamaProvider(cfg, conversation, quota, tools, this.settings);
 
     this.unsubscribers.push(
       this.gemini.onEvent((ev) => this.handleProviderEvent('gemini', ev)),

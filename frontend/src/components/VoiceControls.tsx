@@ -51,6 +51,7 @@ export function VoiceControls({
 
   const canInterrupt =
     isSessionActive && (state === 'SPEAKING' || state === 'PROCESSING');
+  const localTextOnly = settings.providerMode === 'ollama-only';
 
   const handleSubmitText = (e: FormEvent) => {
     e.preventDefault();
@@ -175,13 +176,19 @@ export function VoiceControls({
         </button>
       </div>
 
-      {/* Quick text fallback input (works seamlessly alongside voice) */}
+      {localTextOnly && (
+        <p className="text-center text-xs text-amber-300/80">
+          Local voice mode transcribes on this device with Whisper tiny. Its model downloads on first use; microphone audio stays in your browser.
+        </p>
+      )}
+
+      {/* Typed turns are supported by every provider. */}
       <form onSubmit={handleSubmitText} className="flex w-full items-center gap-2">
         <input
           type="text"
           value={textInput}
           onChange={(e) => setTextInput(e.target.value)}
-          placeholder="Or type a question / math problem anytime (e.g., What is photosynthesis?)..."
+          placeholder="Type a question (e.g., What is photosynthesis?)..."
           className={`flex-1 rounded-xl border px-3.5 py-2.5 text-sm outline-none transition ${
             isDark
               ? 'border-zinc-800 bg-zinc-900/90 text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500'
