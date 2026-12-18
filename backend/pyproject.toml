@@ -1,0 +1,31 @@
+[project]
+name = "anuvad-ai-backend"
+version = "1.0.0"
+description = "Anuvad AI real-time voice STEM tutor backend and LiveKit agent worker"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.168.3",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "python-dotenv",
+    "livekit-agents==1.9.5",
+    "livekit-plugins-google==1.9.5",
+    "livekit-plugins-sarvam==1.9.5",
+    "livekit-plugins-silero==1.9.5",
+    "livekit-api==2.0.1",
+    "sarvamai==0.1.50",
+    "firebase-admin==7.8.0",
+    "httpx",
+    "websockets",
+    "numpy",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

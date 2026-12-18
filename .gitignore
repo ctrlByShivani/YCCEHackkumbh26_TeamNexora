@@ -1,5 +1,40 @@
+# Dependencies
+node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.local
+
+# Environment & secrets (never commit credentials)
 .env
 .env.*
 !.env.example
-__pycache__/
-*.py[cod]
+backend/.env
+backend/.env.*
+!backend/.env.example
+*firebase-adminsdk*.json
+service-account*.json
+google-services*.json
+*.pem
+*.key
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs & temporary benchmark captures
+*.log
+coverage/
+tmp/

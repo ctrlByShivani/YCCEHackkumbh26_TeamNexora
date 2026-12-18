@@ -1,131 +1,123 @@
-# VaaniSTEM
+# Anuvad AI (अनुवाद AI)
 
-### Sub-second Vernacular Voice STEM Engine · HackKumbh 2026
+> **Beyond Translation. Towards Understanding.**
+> Sub-Second Vernacular Voice STEM Tutor built for **HackKumbh ED-02**.
 
-**Team Nexora** · **Problem statement: ED-02**
-
-VaaniSTEM is a proposed real-time, multilingual AI voice tutor for Indian STEM students. It is designed to make it easier to ask questions, explore concepts, and learn in Hindi, Marathi, English, and code-mixed speech—using a natural, interruptible voice conversation.
-
-> **Project status:** This repository is at its initial setup stage. The capabilities, architecture, and metrics described below are plans and targets, not implemented features or achieved results.
+Anuvad AI is a full-duplex conversational STEM tutor where Indian secondary-school and college students speak naturally in **Marathi (`mr-IN`)**, **Hindi (`hi-IN`)**, or **Indian English (`en-IN`)** mixed with English technical terminology, receive streamed spoken explanations, interrupt the tutor mid-sentence, and view synchronized KaTeX equations, code snippets, definitions, and safe SVG diagrams.
 
 ---
 
-## The problem
+## Architecture Overview
 
-Voice-based STEM learning needs to work the way students actually speak and learn. A useful tutor must handle:
-
-- **Hinglish and regional-language speech:** Students naturally switch between Hindi, Marathi, and English, sometimes within a single sentence.
-- **English STEM terminology:** A Hindi or Marathi explanation may include English terms such as *photosynthesis*, *acceleration*, or *quadratic equation*. These terms need to be recognized accurately and in context.
-- **Classroom background noise:** Nearby conversations and other ambient sounds can make speech harder to understand.
-- **Slow voice responses:** Long pauses between a question and the tutor’s first spoken response can make conversation feel unnatural.
-- **No way to interrupt:** Students should be able to speak up, correct themselves, or ask a follow-up without waiting for the AI to finish speaking.
-
-## Our solution
-
-VaaniSTEM aims to provide **interactive, full-duplex, voice-based STEM education**. The planned experience streams microphone audio to speech recognition while the student speaks, generates an AI tutor response, and begins streaming speech playback without waiting for a complete response.
-
-Voice activity detection (VAD) is intended to let the student interrupt playback mid-sentence. A visual companion is planned to display relevant formulas, code, or other supporting material alongside the conversation.
-
-## Planned capabilities
-
-All items below are **planned**; none are represented as implemented in this initial repository.
-
-| Area | Planned capability |
-|---|---|
-| Audio input | Live microphone audio streaming |
-| Languages | Hindi, Marathi, and English |
-| Speech understanding | Code-mixed speech and English STEM terminology |
-| Tutoring | AI-powered STEM explanations |
-| Audio output | Streaming text-to-speech |
-| Conversation control | Mid-sentence voice interruption (barge-in) |
-| Recognition guidance | Dynamic injection of up to 50 STEM keyterms |
-| Learning support | Formula and code visual companion |
-| Observability | Live telemetry HUD |
-
-## Proposed technology stack
-
-These are proposed components, not dependencies or integrations already present in the repository.
-
-| Layer | Proposed technology |
-|---|---|
-| Frontend | React / Next.js |
-| Backend | Python / FastAPI |
-| Real-time communication | WebSocket / WebRTC |
-| Speech recognition | Sarvam AI streaming speech-to-text (STT) |
-| AI tutor | Selected LLM API |
-| Voice generation | Sarvam Bulbul streaming text-to-speech (TTS) |
-| Voice activity detection | Silero VAD or an approved alternative |
-
-## Proposed system architecture
-
-The diagram shows the intended flow; it does not indicate that these components are currently connected.
-
-```mermaid
-flowchart LR
-    M[Student microphone] -->|Live audio| STT[Streaming STT]
-    STT -->|Recognized, code-mixed text| T[AI STEM tutor]
-    T -->|Response text and learning context| TTS[Streaming TTS]
-    TTS -->|Audio chunks| P[Student audio playback]
-    T -->|Formula, code, or supporting material| V[Visual companion]
-
-    M -.->|Audio activity| VAD[VAD monitors for student speech]
-    VAD -.->|Barge-in detected: stop playback and cancel or revise response| P
-    VAD -.->|Interrupt signal| T
+```text
++-------------------------------------------------------------------------+
+| React 19 + Vite + TypeScript + Tailwind + LiveKit Client SDK (Vercel)   |
+|  - / (Warm editorial landing, localized EN / मराठी / हिन्दी)              |
+|  - /signin (Firebase Google OAuth + operator-controlled Guest Demo)      |
+|  - /classroom (WebRTC audio, Canvas RMS orb, KaTeX Smartboard, Transcript)|
+|  - /engineering (Server vs Browser monotonic telemetry; "Not measured") |
+|  - /evaluation (20-utterance 10 dB SNR STEM suite + CSV/JSON/MD export)  |
++------------------------------------+------------------------------------+
+                                     |
+          HTTPS REST (Firebase JWT)  |  Full-Duplex WebRTC + DataChannels
+          /api/livekit/token         |  (anuvad.transcript / smartboard /
+          /api/session/keyterms      |   control / telemetry)
+                                     v
++------------------------------------+------------------------------------+
+| FastAPI Control Plane & LiveKit Agents Worker (Azure VM / Docker)       |
+|  - Firebase Admin SDK token check  - Silero VAD (livekit-plugins-silero)|
+|  - Room-scoped LiveKit JWT minting - Sarvam Saaras v4 STT (codemix)     |
+|  - Dynamic 50-term STEM keyterms   - Sarvam 105B Conversations LLM      |
+|  - In-memory RAM TelemetryRegistry - Sarvam Bulbul v4 Flash Linear16 TTS|
+|  - Monotonic TurnCoordinator       - Zero raw audio storage by default  |
++-------------------------------------------------------------------------+
 ```
 
-## Performance targets
+---
 
-> **Targets only — these are goals for evaluation, not achieved measurements.**
+## Verified SDKs & Model Versions
 
-| Metric | Target |
-|---|---:|
-| Time to first audio (TTFA), p50 | **< 900 ms** |
-| Time to first audio (TTFA), p95 | **< 1,500 ms** |
-| Barge-in playback cutoff | **< 300 ms** |
-| Embedded English STEM-term recall | **Accurate recall of 25 terms** |
+All SDK versions and model identifiers were verified against installed packages and official docs:
 
-Measurements will need to be collected under documented test conditions before any target can be reported as achieved.
+| Component | Package / Version | Configured Model / Mode |
+|---|---|---|
+| Frontend LiveKit | `livekit-client ^2.9.9`, `@livekit/components-react ^2.9.9` | Full-duplex WebRTC + AEC/NS |
+| Python Agent Core | `livekit-agents == 1.9.5`, `livekit-api == 2.0.1` | `AgentSession` + `preemptive_generation` |
+| VAD | `livekit-plugins-silero == 1.9.5` | Local ONNX Silero VAD (`0.08s` min speech) |
+| Streaming STT | `livekit-plugins-sarvam == 1.9.5` (`STTRealtime`) | `saaras:v4`, `mode="codemix"`, `stream_type="fast"`, up to 50 dynamic `keyterms` |
+| Reasoning LLM | `livekit-plugins-google == 1.9.5` / `livekit-plugins-sarvam == 1.9.5` | `gemini-3.5-flash-lite` (low-cost fast default) or `sarvam-105b-conversations` |
+| Streaming TTS | `livekit-plugins-sarvam == 1.9.5` (`TTS`) | `bulbul:v4-flash`, `linear16` 24 kHz (`ishita_mr_conversational`, `ishita_hi_edtech`, `aparna_en_edtech`) |
+| Auth & Control API | `fastapi == 0.168.3`, `firebase-admin == 7.8.0` | Firebase Google OAuth + Admin ID token check |
 
-## Testing and evaluation plan
+---
 
-The planned evaluation will include:
+## Local Development Setup
 
-1. **20-utterance code-mixed STEM stress suite:** Test Hindi, Marathi, and English utterances containing code-switching and embedded English STEM vocabulary. Track recognition quality, keyterm recall, response behavior, and latency.
-2. **Classroom-noise evaluation at 10 dB SNR:** Test the audio pipeline with speech mixed with classroom-like background noise at a signal-to-noise ratio of 10 dB.
-3. **Latency and interruption checks:** Measure TTFA percentiles and the time from detected student speech to playback cutoff.
-4. **Visual companion checks:** Confirm that relevant formula or code content can accompany tutor explanations when available.
+### 1. Frontend
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
 
-These are planned tests; no evaluation results are available yet.
+### 2. Backend & LiveKit Agent Worker
+```bash
+cd backend
+cp .env.example .env
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+pip install -r requirements.txt
 
-## Development roadmap
+# Terminal 1 — FastAPI control plane & telemetry API:
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
-- [ ] Set up the repository and agree on the application architecture.
-- [ ] Integrate streaming speech recognition and evaluate multilingual, code-mixed input.
-- [ ] Build the AI STEM tutor response flow.
-- [ ] Add streaming speech generation.
-- [ ] Implement VAD-driven barge-in and measure playback cutoff.
-- [ ] Integrate the web experience, visual companion, and live telemetry HUD.
-- [ ] Run the code-mixed stress suite and 10 dB SNR evaluation; report measured results against targets.
-- [ ] Explore Android support as a future platform.
+# Terminal 2 — Persistent LiveKit voice agent worker:
+python -m agent.worker dev
+```
 
-## Team
+---
 
-**Team Nexora** — HackKumbh 2026
+## Verification, Tests & Reproducible Evaluation
 
-## References
+```bash
+# Frontend strict check, lint, unit tests, and production bundle
+npm run typecheck
+npm run lint
+npm run test
+npm run build
 
-Official documentation for the proposed technologies:
+# Backend lint and unit/security tests
+cd backend
+.\.venv\Scripts\ruff check app agent eval tests
+.\.venv\Scripts\pytest -v
 
-- [Sarvam AI Developer Documentation](https://docs.sarvam.ai/) — speech, text, and language APIs.
-- [React Documentation](https://react.dev/learn) — React concepts and application development.
-- [FastAPI Documentation](https://fastapi.tiangolo.com/) — Python API framework.
-- [WebRTC](https://webrtc.org/) — real-time communication for the web.
-- [LiveKit Documentation](https://docs.livekit.io/) — real-time voice, video, and agent platform.
+# Reproducible 20-utterance 10 dB SNR STEM suite
+.\.venv\Scripts\python -m eval.suite --seed 2026 --snr-db 10.0 --mode dry-run --out ..\EVAL_REPORT.md
+# With live SARVAM_API_KEY configured:
+.\.venv\Scripts\python -m eval.suite --seed 2026 --snr-db 10.0 --mode live-sarvam --out ..\EVAL_REPORT.md
+```
 
-These links are references only; they do not imply that any of these technologies has been selected for implementation or integrated.
+---
 
-## Our vision
+## Assets & Provenance
 
-We envision a STEM tutor students can talk to naturally—in the languages and mix of languages they use every day. By combining responsive voice interaction with clear visual explanations, VaaniSTEM aims to make asking questions feel easy, immediate, and accessible.
+All hero and feature portraits under [`public/images/`](public/images/manifest.json) are original AI-generated portraits processed locally into metadata-stripped WebP (`40–46 KB` hero cutouts, `24–38 KB` feature portraits) with `480w` responsive variants. All STEM doodles and brand marks are inline accessible SVGs.
 
-**VaaniSTEM: learn STEM by speaking your language.**
+---
+
+## Deployment & Operations
+
+See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for:
+- Static frontend deployment on Vercel (`vercel.json` SPA rewrites & security headers)
+- Azure VM Docker Compose (`docker-compose.yml` + `deploy/Caddyfile` TLS reverse proxy)
+- LiveKit Cloud region benchmarking, Firebase OAuth setup, Sarvam configuration, and smoke tests.
+
+---
+
+## Implementation Status & Honest Blockers
+
+- **Implemented & Verified:** Complete landing page (`/`), auth flow (`/signin`), protected voice classroom UI (`/classroom`), KaTeX/code/SVG smartboard, monotonic turn-ID coordinator, live telemetry dashboard (`/engineering`), 20-utterance 10 dB SNR STEM evaluation lab (`/evaluation`), Docker/Vercel deployment templates, frontend tests, and backend pytest/ruff checks.
+- **Live Cloud Providers:** Configured for LiveKit Cloud, Firebase Auth (`anuvad-aii`), Sarvam AI (`saaras:v4`, `bulbul:v4-flash`), and low-cost Gemini (`gemini-3.5-flash-lite`). See [`EVAL_REPORT.md`](EVAL_REPORT.md) for measured results from the latest live benchmark run.

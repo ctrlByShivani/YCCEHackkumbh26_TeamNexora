@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+@theme {
+  --color-canvas: #F5F2E9;
+  --color-surface: #FFFCF5;
+  --color-ink: #302218;
+  --color-muted: #695D52;
+  --color-border: #DED7C9;
+  --color-orange: #F36B32;
+  --color-orange-dark: #B43E16;
+  --color-green: #19794B;
+  --color-yellow: #F8CF35;
+  --color-sky: #3999D1;
+  --color-brown: #33251D;
+
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  :focus-visible {
+    outline: 3px solid #B43E16;
+    outline-offset: 2px;
+  }
+}
+
+.sr-only-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.sr-only-skip:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  background: #33251D;
+  color: #FFFCF5;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-doodle-float {
+  animation: gentleFloat 5.2s ease-in-out infinite;
+}
+
+.reveal-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-card[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-rise,
+  .animate-doodle-float {
+    animation: none !important;
+  }
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+# Replace api.anuvad.example.com with your Azure VM domain for automatic Let's Encrypt TLS
+{$API_DOMAIN:localhost} {
+	encode gzip zstd
+	reverse_proxy api:8000
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

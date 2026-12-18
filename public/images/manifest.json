@@ -1,0 +1,133 @@
+{
+  "generated_by": "Anuvad AI build asset pipeline",
+  "metadata_stripped": true,
+  "format": "image/webp",
+  "assets": [
+    {
+      "id": "hero-student-left",
+      "origin": "Original AI-generated portrait (Nano Banana), metadata stripped, resized and WebP-encoded",
+      "cutout_alpha": true,
+      "usage": "Landing hero left organic green panel",
+      "alt": "Cheerful Indian teenage student wearing a teal shirt and backpack straps",
+      "src": "/images/hero-student-left.webp",
+      "src_480w": "/images/hero-student-left-480w.webp",
+      "width": 640,
+      "height": 853,
+      "bytes": 40920,
+      "bytes_480w": 20736,
+      "quality_used": 84
+    },
+    {
+      "id": "hero-student-right",
+      "origin": "Original AI-generated portrait (Nano Banana), metadata stripped, resized and WebP-encoded",
+      "cutout_alpha": true,
+      "usage": "Landing hero right organic yellow panel",
+      "alt": "Curious Indian teenage student holding notebooks with headphones around neck",
+      "src": "/images/hero-student-right.webp",
+      "src_480w": "/images/hero-student-right-480w.webp",
+      "width": 640,
+      "height": 853,
+      "bytes": 45710,
+      "bytes_480w": 24102,
+      "quality_used": 84
+    },
+    {
+      "id": "feature-voice",
+      "origin": "Original AI-generated portrait (Nano Banana), metadata stripped, resized and WebP-encoded",
+      "cutout_alpha": false,
+      "usage": "Feature card 1 \u2014 Speak naturally",
+      "alt": "Indian student speaking naturally into a headset microphone while studying",
+      "src": "/images/feature-voice.webp",
+      "src_480w": "/images/feature-voice-480w.webp",
+      "width": 720,
+      "height": 540,
+      "bytes": 24316,
+      "bytes_480w": 11320,
+      "quality_used": 82
+    },
+    {
+      "id": "feature-understand",
+      "origin": "Original AI-generated portrait (Nano Banana), metadata stripped, resized and WebP-encoded",
+      "cutout_alpha": false,
+      "usage": "Feature card 2 \u2014 Understand deeply",
+      "alt": "Indian college student working through physics and mathematics notes in a notebook",
+      "src": "/images/feature-understand.webp",
+      "src_480w": "/images/feature-understand-480w.webp",
+      "width": 720,
+      "height": 540,
+      "bytes": 29066,
+      "bytes_480w": 13474,
+      "quality_used": 82
+    },
+    {
+      "id": "feature-visual",
+      "origin": "Original AI-generated portrait (Nano Banana), metadata stripped, resized and WebP-encoded",
+      "cutout_alpha": false,
+      "usage": "Feature card 3 \u2014 See concepts come alive",
+      "alt": "Indian college learner examining colorful geometric curves and vector diagrams on a laptop",
+      "src": "/images/feature-visual.webp",
+      "src_480w": "/images/feature-visual-480w.webp",
+      "width": 720,
+      "height": 540,
+      "bytes": 37294,
+      "bytes_480w": 19028,
+      "quality_used": 82
+    },
+    {
+      "id": "cta-student",
+      "origin": "Original AI-generated portrait (Nano Banana), metadata stripped, resized and WebP-encoded",
+      "cutout_alpha": false,
+      "usage": "Final editorial CTA banner",
+      "alt": "Confident young Indian learner holding hardcover STEM textbooks",
+      "src": "/images/cta-student.webp",
+      "src_480w": "/images/cta-student-480w.webp",
+      "width": 640,
+      "height": 853,
+      "bytes": 32286,
+      "bytes_480w": 16584,
+      "quality_used": 82
+    }
+  ],
+  "svg_doodles": [
+    {
+      "id": "logo-mark",
+      "component": "src/components/brand/AnuvadLogo.tsx",
+      "decorative": false
+    },
+    {
+      "id": "doodle-atom",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    },
+    {
+      "id": "doodle-orbit",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    },
+    {
+      "id": "doodle-waveform",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    },
+    {
+      "id": "doodle-paper-plane",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    },
+    {
+      "id": "doodle-circuit",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    },
+    {
+      "id": "doodle-equation",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    },
+    {
+      "id": "doodle-stars",
+      "component": "src/components/brand/StemDoodles.tsx",
+      "decorative": true
+    }
+  ]
+}
