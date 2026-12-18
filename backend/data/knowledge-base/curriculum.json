@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bio-photosynthesis-1",
+    "subject": "Biology",
+    "level": "school",
+    "title": "Photosynthesis Overview and Equation",
+    "source": "Verified Core Science Notes (NCERT Class 7 & 10)",
+    "content": "Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy stored as glucose. Chlorophyll in chloroplasts absorbs sunlight. Carbon dioxide enters through stomata and water enters through roots. Balanced equation: 6 CO2 + 6 H2O + light energy -> C6H12O6 + 6 O2."
+  },
+  {
+    "id": "phys-newton-2-1",
+    "subject": "Physics",
+    "level": "school",
+    "title": "Newton's Second Law of Motion",
+    "source": "Verified Core Physics Notes (Classical Mechanics)",
+    "content": "Newton's second law states that the rate of change of momentum of an object is directly proportional to the net external force applied and occurs in the direction of that force. For constant mass, F = m * a, where F is net force in Newtons (N), m is mass in kilograms (kg), and a is acceleration in meters per second squared (m/s^2)."
+  },
+  {
+    "id": "phys-kinematics-1",
+    "subject": "Physics",
+    "level": "college",
+    "title": "Kinematic Equations for Constant Acceleration",
+    "source": "Verified Core Physics Notes (Kinematics)",
+    "content": "Under constant linear acceleration a: v = u + a*t; s = u*t + 0.5*a*t^2; v^2 = u^2 + 2*a*s, where u is initial velocity, v is final velocity, s is displacement, and t is elapsed time."
+  },
+  {
+    "id": "chem-ideal-gas-1",
+    "subject": "Chemistry",
+    "level": "college",
+    "title": "Ideal Gas Law and Mole Concept",
+    "source": "Verified Core Chemistry Notes",
+    "content": "The ideal gas law relates pressure P, volume V, amount in moles n, and absolute temperature T in Kelvin: P * V = n * R * T, where R = 8.314 J/(mol*K) or 0.082057 L*atm/(mol*K). One mole contains Avogadro's number of entities, approximately 6.02214076e23."
+  },
+  {
+    "id": "chem-ph-scale-1",
+    "subject": "Chemistry",
+    "level": "school",
+    "title": "Acids, Bases, and pH Scale",
+    "source": "Verified Core Chemistry Notes",
+    "content": "pH measures hydrogen ion concentration: pH = -log10([H+]). At 25 degrees Celsius, pure water has pH 7 (neutral), acidic solutions have pH below 7, and basic (alkaline) solutions have pH above 7."
+  },
+  {
+    "id": "math-quadratic-1",
+    "subject": "Mathematics",
+    "level": "school",
+    "title": "Quadratic Formula and Discriminant",
+    "source": "Verified Core Mathematics Notes",
+    "content": "For a quadratic equation a*x^2 + b*x + c = 0 with a != 0, the roots are x = (-b +/- sqrt(b^2 - 4*a*c)) / (2*a). The discriminant D = b^2 - 4*a*c determines root nature: D > 0 gives two distinct real roots, D = 0 gives one repeated real root, and D < 0 gives two complex conjugate roots."
+  },
+  {
+    "id": "cs-big-o-1",
+    "subject": "Computer Science",
+    "level": "college",
+    "title": "Time Complexity and Binary Search",
+    "source": "Verified Core CS Algorithms Notes",
+    "content": "Binary search operates on a sorted array of n elements by halving the search interval each step, giving worst-case time complexity O(log n) and iterative space complexity O(1). Linear scan has worst-case time O(n). Hash table average lookup is O(1)."
+  },
+  {
+    "id": "cs-http-ws-1",
+    "subject": "Computer Science",
+    "level": "college",
+    "title": "WebSockets vs HTTP Request-Response",
+    "source": "Verified Core Networking Notes",
+    "content": "HTTP uses a stateless request-response cycle initiated by the client, whereas WebSocket upgrades an HTTP connection (status 101) into a persistent, full-duplex TCP channel allowing both client and server to push frames concurrently with minimal header overhead."
+  },
+  {
+    "id": "eng-grammar-1",
+    "subject": "English Grammar",
+    "level": "general",
+    "title": "Active vs Passive Voice and Subject-Verb Agreement",
+    "source": "Verified Core Grammar Reference",
+    "content": "In active voice, the subject performs the action (e.g., 'The student solved the problem'). In passive voice, the object becomes the grammatical subject (e.g., 'The problem was solved by the student'). Singular subjects require singular verbs; collective nouns usually take singular verbs when acting as one unit."
+  }
+]

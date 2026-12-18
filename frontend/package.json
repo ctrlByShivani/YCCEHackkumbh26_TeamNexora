@@ -1,0 +1,36 @@
+{
+  "name": "tutor-ai-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "dev": "npm run sync-assets && vite",
+    "build": "npm run sync-assets && tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@ricky0123/vad-web": "^0.0.31",
+    "@timephy/rnnoise-wasm": "^1.0.0",
+    "framer-motion": "^12.18.1",
+    "kokoro-js": "^1.2.1",
+    "lucide-react": "^0.515.0",
+    "onnxruntime-web": "^1.22.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tutor-ai": "file:.."
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.1",
+    "@vitejs/plugin-react": "^4.5.2",
+    "jsdom": "^26.1.0",
+    "tailwindcss": "^4.1.10",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
