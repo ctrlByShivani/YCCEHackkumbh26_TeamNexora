@@ -1,4 +1,4 @@
-export type ProviderId = 'gemini' | 'groq';
+export type ProviderId = 'gemini' | 'groq' | 'ollama';
 
 export interface ProviderQuotaInfo {
   provider: ProviderId;
@@ -171,10 +171,15 @@ export function classifyProviderError(err: unknown): ClassifiedError {
 export class QuotaManager {
   private state: Record<ProviderId, ProviderQuotaInfo>;
 
-  constructor(configured: { geminiConfigured: boolean; groqConfigured: boolean }) {
+  constructor(configured: {
+    geminiConfigured: boolean;
+    groqConfigured: boolean;
+    ollamaConfigured?: boolean;
+  }) {
     this.state = {
       gemini: this.createInitial('gemini', configured.geminiConfigured),
       groq: this.createInitial('groq', configured.groqConfigured),
+      ollama: this.createInitial('ollama', configured.ollamaConfigured ?? true),
     };
   }
 
@@ -295,6 +300,7 @@ export class QuotaManager {
     return {
       gemini: { ...this.state.gemini },
       groq: { ...this.state.groq },
+      ollama: { ...this.state.ollama },
     };
   }
 }

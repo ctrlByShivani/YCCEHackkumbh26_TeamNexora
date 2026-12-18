@@ -1,8 +1,9 @@
 export type LanguagePreference = 'auto' | 'en' | 'hi' | 'mr' | 'hinglish';
 export type EducationLevel = 'school' | 'college' | 'general';
-export type ProviderMode = 'auto' | 'gemini-only' | 'groq-only';
+export type ProviderMode = 'auto' | 'gemini-only' | 'groq-only' | 'ollama-only';
 export type NoiseSuppressionStrength = 'off' | 'standard' | 'aggressive';
-export type ProviderId = 'gemini' | 'groq';
+export const PROVIDER_IDS = ['gemini', 'groq', 'ollama'] as const;
+export type ProviderId = (typeof PROVIDER_IDS)[number];
 
 export type TutorState =
   | 'IDLE'
@@ -80,6 +81,8 @@ export interface DiagnosticsSnapshot {
   gateOpen: boolean;
   playbackBufferMs: number;
   sttLatencyMs: number | null;
+  sttProvider: ProviderId | null;
+  sttModel: string | null;
   ttftMs: number | null;
   firstAudioLatencyMs: number | null;
   eouToFirstAudioMs: number | null;

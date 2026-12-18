@@ -6,6 +6,7 @@ import { SettingsPanel } from './components/SettingsPanel';
 import { VoiceControls } from './components/VoiceControls';
 import { VoiceOrb } from './components/VoiceOrb';
 import { useTutorSession } from './hooks/useTutorSession';
+import { getProviderLabel } from './utils/providerDisplay';
 
 export function App() {
   const {
@@ -85,9 +86,7 @@ export function App() {
               <Cpu className="h-3.5 w-3.5 text-indigo-400" />
               <span>
                 {diagnostics.activeProvider
-                  ? diagnostics.activeProvider === 'gemini'
-                    ? 'Gemini Live'
-                    : 'Groq Fallback'
+                  ? getProviderLabel(diagnostics.activeProvider)
                   : 'Ready'}
               </span>
             </div>
@@ -204,8 +203,8 @@ export function App() {
           isDark ? 'border-zinc-900 text-zinc-500' : 'border-zinc-200 text-zinc-500'
         }`}
       >
-        Tutor AI uses free-tier Gemini Live API and Groq API. Microphone audio is processed in
-        real time by cloud AI providers when a session is active.
+        Tutor AI supports Gemini Live, Groq, and Ollama Local. Ollama handles text generation
+        locally; use Gemini Live or Groq for microphone input with the current backend.
       </footer>
 
       <SettingsPanel

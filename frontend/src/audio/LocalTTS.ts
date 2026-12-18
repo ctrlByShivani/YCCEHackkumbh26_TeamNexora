@@ -16,7 +16,27 @@ export interface TtsStatusInfo {
 }
 
 interface PendingJob {
-  resolve: () => void;
+  resolve: (played: boolean) => void;
+  generationId: number;
+  engine: 'kokoro' | 'browser';
+  audioScheduled: boolean;
+}
+
+interface ResponseSpeechState {
+  responseId: string;
+  generationId: number;
+  pendingChunks: number;
+  generationComplete: boolean;
+}
+
+export interface TtsChunkPlaybackCompleteEvent {
+  responseId: string;
+  generationId: number;
+  text: string;
+}
+
+export interface TtsResponsePlaybackCompleteEvent {
+  responseId: string;
   generationId: number;
 }
 
@@ -24,14 +44,19 @@ export class LocalTTSManager {
   private kokoroWorker: Worker | null = null;
   private kokoroStatus: 'idle' | 'loading' | 'ready' | 'unavailable' = 'idle';
   private generationFloor = 0;
+  private cancellationEpoch = 0;
   private pendingJobs = new Map<string, PendingJob>();
+  private responseStates = new Map<string, ResponseSpeechState>();
+  private cancelledResponseIds = new Set<string>();
   private queue: Promise<void> = Promise.resolve();
   private lastNotice: string | null = null;
-  private lastEngine = 'None (Gemini Native Audio)';
+  private lastEngine = 'Local / Browser TTS';
   private activeCount = 0;
 
   private statusListeners = new Set<(info: TtsStatusInfo) => void>();
   private speakingListeners = new Set<(speaking: boolean) => void>();
+  private chunkPlaybackListeners = new Set<(event: TtsChunkPlaybackCompleteEvent) => void>();
+  private responsePlaybackListeners = new Set<(event: TtsResponsePlaybackCompleteEvent) => void>();
 
   constructor(private readonly playback: AudioPlaybackManager) {}
 
@@ -43,6 +68,20 @@ export class LocalTTSManager {
   public onSpeakingChange(listener: (speaking: boolean) => void): () => void {
     this.speakingListeners.add(listener);
     return () => this.speakingListeners.delete(listener);
+  }
+
+  public onChunkPlaybackComplete(
+    listener: (event: TtsChunkPlaybackCompleteEvent) => void
+  ): () => void {
+    this.chunkPlaybackListeners.add(listener);
+    return () => this.chunkPlaybackListeners.delete(listener);
+  }
+
+  public onResponsePlaybackComplete(
+    listener: (event: TtsResponsePlaybackCompleteEvent) => void
+  ): () => void {
+    this.responsePlaybackListeners.add(listener);
+    return () => this.responsePlaybackListeners.delete(listener);
   }
 
   public isSpeaking(): boolean {
@@ -80,8 +119,19 @@ export class LocalTTSManager {
     if (this.kokoroStatus === 'ready' || this.kokoroStatus === 'loading' || this.kokoroStatus === 'unavailable') {
       return;
     }
-    this.ensureKokoroWorker();
-    this.kokoroWorker?.postMessage({ type: 'preload' });
+    try {
+      this.ensureKokoroWorker();
+      this.kokoroWorker?.postMessage({ type: 'preload' });
+    } catch (err) {
+      this.markKokoroUnavailable(err);
+    }
+  }
+
+  private markKokoroUnavailable(err: unknown): void {
+    this.kokoroStatus = 'unavailable';
+    const message = err instanceof Error ? err.message : String(err);
+    this.lastNotice = `Kokoro 82M local TTS unavailable (${message}); using browser speechSynthesis.`;
+    this.emitStatus();
   }
 
   private ensureKokoroWorker(): void {
@@ -98,42 +148,56 @@ export class LocalTTSManager {
         if (msg.status === 'loading') this.kokoroStatus = 'loading';
         else if (msg.status === 'ready') this.kokoroStatus = 'ready';
         else if (msg.status === 'error') {
-          this.kokoroStatus = 'unavailable';
-          this.lastNotice = `Kokoro 82M local TTS unavailable (${msg.message}); using browser speechSynthesis.`;
+          this.markKokoroUnavailable(msg.message ?? 'Kokoro worker failed.');
+          return;
         }
         this.emitStatus();
         return;
       }
 
       if (msg.type === 'audio') {
-        const job = this.pendingJobs.get(msg.jobId);
-        this.pendingJobs.delete(msg.jobId);
+        const jobId = String(msg.jobId);
+        const job = this.pendingJobs.get(jobId);
+        if (!job) return;
 
         if (
           msg.generationId >= this.generationFloor &&
           !this.playback.isResponseCancelled(msg.responseId, msg.generationId)
         ) {
-          this.playback.enqueueFloat32({
-            samples: msg.samples as Float32Array,
-            sampleRate: Number(msg.sampleRate ?? 24000),
-            responseId: String(msg.responseId),
-            generationId: Number(msg.generationId),
-          });
+          try {
+            job.audioScheduled = true;
+            const accepted = this.playback.enqueueFloat32({
+              samples: msg.samples as Float32Array,
+              sampleRate: Number(msg.sampleRate ?? 24000),
+              responseId: String(msg.responseId),
+              generationId: Number(msg.generationId),
+            }, {
+              onPlaybackComplete: () => this.resolvePendingJob(jobId, true),
+            });
+            if (!accepted) this.resolvePendingJob(jobId, false);
+          } catch (err) {
+            this.lastNotice = `Kokoro audio playback failed (${err instanceof Error ? err.message : String(err)}).`;
+            this.emitStatus();
+            this.resolvePendingJob(jobId, false);
+          }
+        } else {
+          this.resolvePendingJob(jobId, false);
         }
-        job?.resolve();
         return;
       }
 
       if (msg.type === 'synth_error') {
-        const job = this.pendingJobs.get(msg.jobId);
-        this.pendingJobs.delete(msg.jobId);
-        job?.resolve();
+        this.resolvePendingJob(String(msg.jobId), false);
       }
     };
 
     worker.onerror = () => {
-      this.kokoroStatus = 'unavailable';
-      this.emitStatus();
+      this.markKokoroUnavailable('Kokoro worker failed.');
+      for (const [jobId, job] of this.pendingJobs) {
+        if (job.engine === 'kokoro' && !job.audioScheduled) {
+          this.resolvePendingJob(jobId, false);
+        }
+      }
     };
 
     this.kokoroWorker = worker;
@@ -146,20 +210,19 @@ export class LocalTTSManager {
     if (req.generationId < this.generationFloor) return;
     const cleanText = this.sanitizeForSpeech(req.text);
     if (!cleanText) return;
+    const responseState = this.getOrCreateResponseState(req.responseId, req.generationId);
+    if (!responseState) return;
 
+    const cancellationEpoch = this.cancellationEpoch;
+    responseState.pendingChunks += 1;
     this.setActiveDelta(1);
     this.queue = this.queue.then(async () => {
+      let played = false;
       try {
-        if (
-          req.generationId < this.generationFloor ||
-          this.playback.isResponseCancelled(req.responseId, req.generationId)
-        ) {
-          return;
-        }
+        if (!this.canPlay(req)) return;
 
         const detectedLang = this.resolveLanguageForText(cleanText, req.language);
 
-        // 1. Primary fallback TTS: Kokoro 82M ONNX for English when ready (preload triggered automatically)
         if (detectedLang === 'en' && this.kokoroStatus !== 'unavailable') {
           if (this.kokoroStatus === 'idle') {
             this.preloadKokoro();
@@ -168,17 +231,88 @@ export class LocalTTSManager {
             this.lastEngine = 'Kokoro 82M ONNX (Local CPU WASM)';
             this.lastNotice = null;
             this.emitStatus();
-            await this.speakWithKokoro({ ...req, text: cleanText });
-            return;
+            played = await this.speakWithKokoro({ ...req, text: cleanText });
           }
         }
 
-        // 2. Secondary fallback TTS: Browser Speech Synthesis API with strict language voice matching
-        await this.speakWithBrowserSpeech(cleanText, detectedLang, req);
+        if (!played && this.canPlay(req)) {
+          played = await this.speakWithBrowserSpeech(cleanText, detectedLang, req);
+        }
+
+        if (played && this.canPlay(req)) {
+          for (const listener of this.chunkPlaybackListeners) {
+            listener({
+              responseId: req.responseId,
+              generationId: req.generationId,
+              text: cleanText,
+            });
+          }
+        }
+      } catch (err) {
+        this.lastNotice = `Speech playback failed (${err instanceof Error ? err.message : String(err)}).`;
+        this.emitStatus();
       } finally {
-        this.setActiveDelta(-1);
+        this.completeResponseChunk(responseState);
+        if (cancellationEpoch === this.cancellationEpoch) this.setActiveDelta(-1);
       }
     });
+  }
+
+  private getResponseKey(responseId: string, generationId: number): string {
+    return `${responseId}\u0000${generationId}`;
+  }
+
+  private getOrCreateResponseState(
+    responseId: string,
+    generationId: number
+  ): ResponseSpeechState | null {
+    if (
+      generationId < this.generationFloor ||
+      this.cancelledResponseIds.has(responseId) ||
+      this.playback.isResponseCancelled(responseId, generationId)
+    ) {
+      return null;
+    }
+    const key = this.getResponseKey(responseId, generationId);
+    const existing = this.responseStates.get(key);
+    if (existing) return existing;
+    const state: ResponseSpeechState = {
+      responseId,
+      generationId,
+      pendingChunks: 0,
+      generationComplete: false,
+    };
+    this.responseStates.set(key, state);
+    return state;
+  }
+
+  private completeResponseChunk(state: ResponseSpeechState): void {
+    const key = this.getResponseKey(state.responseId, state.generationId);
+    if (this.responseStates.get(key) !== state) return;
+    state.pendingChunks = Math.max(0, state.pendingChunks - 1);
+    this.notifyResponseCompleteIfReady(state);
+  }
+
+  public markResponseGenerationComplete(responseId: string, generationId: number): void {
+    const state = this.getOrCreateResponseState(responseId, generationId);
+    if (!state) return;
+    state.generationComplete = true;
+    this.notifyResponseCompleteIfReady(state);
+  }
+
+  private notifyResponseCompleteIfReady(state: ResponseSpeechState): void {
+    if (!state.generationComplete || state.pendingChunks > 0) return;
+    this.responseStates.delete(this.getResponseKey(state.responseId, state.generationId));
+    const event = { responseId: state.responseId, generationId: state.generationId };
+    for (const listener of this.responsePlaybackListeners) listener(event);
+  }
+
+  private canPlay(req: TtsSpeakRequest): boolean {
+    return (
+      req.generationId >= this.generationFloor &&
+      !this.cancelledResponseIds.has(req.responseId) &&
+      !this.playback.isResponseCancelled(req.responseId, req.generationId)
+    );
   }
 
   private sanitizeForSpeech(text: string): string {
@@ -205,22 +339,37 @@ export class LocalTTSManager {
     return 'en';
   }
 
-  private speakWithKokoro(req: TtsSpeakRequest): Promise<void> {
-    this.ensureKokoroWorker();
-    if (!this.kokoroWorker) return Promise.resolve();
+  private speakWithKokoro(req: TtsSpeakRequest): Promise<boolean> {
+    try {
+      this.ensureKokoroWorker();
+    } catch (err) {
+      this.markKokoroUnavailable(err);
+      return Promise.resolve(false);
+    }
+    if (!this.kokoroWorker) return Promise.resolve(false);
 
     const jobId = `kok_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    return new Promise<void>((resolve) => {
-      this.pendingJobs.set(jobId, { resolve, generationId: req.generationId });
-      this.kokoroWorker?.postMessage({
-        type: 'synthesize',
-        jobId,
-        text: req.text,
-        responseId: req.responseId,
+    return new Promise<boolean>((resolve) => {
+      this.pendingJobs.set(jobId, {
+        resolve: (played) => resolve(played && this.canPlay(req)),
         generationId: req.generationId,
-        voice: 'af_heart',
-        speed: req.speed ?? 1.0,
+        engine: 'kokoro',
+        audioScheduled: false,
       });
+      try {
+        this.kokoroWorker?.postMessage({
+          type: 'synthesize',
+          jobId,
+          text: req.text,
+          responseId: req.responseId,
+          generationId: req.generationId,
+          voice: 'af_heart',
+          speed: req.speed ?? 1.0,
+        });
+      } catch (err) {
+        this.markKokoroUnavailable(err);
+        this.resolvePendingJob(jobId, false);
+      }
     });
   }
 
@@ -288,45 +437,83 @@ export class LocalTTSManager {
     text: string,
     lang: LanguagePreference,
     req: TtsSpeakRequest
-  ): Promise<void> {
+  ): Promise<boolean> {
     const selection = this.selectVoiceForLanguage(lang);
 
     if (selection.missingReason) {
       this.lastEngine = 'Text-only (Voice missing)';
       this.lastNotice = selection.missingReason;
       this.emitStatus();
-      return Promise.resolve();
+      return Promise.resolve(false);
     }
 
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return Promise.resolve();
+      return Promise.resolve(false);
     }
 
     this.lastEngine = `Browser SpeechSynthesis (${selection.voice?.name ?? selection.langTag})`;
     this.lastNotice = null;
     this.emitStatus();
 
-    return new Promise<void>((resolve) => {
-      if (req.generationId < this.generationFloor) {
-        resolve();
+    const jobId = `speech_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    return new Promise<boolean>((resolve) => {
+      if (!this.canPlay(req)) {
+        resolve(false);
         return;
       }
 
+      this.pendingJobs.set(jobId, {
+        resolve: (played) => resolve(played && this.canPlay(req)),
+        generationId: req.generationId,
+        engine: 'browser',
+        audioScheduled: false,
+      });
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = selection.langTag;
       if (selection.voice) utter.voice = selection.voice;
       utter.rate = req.speed ?? 1.0;
 
-      const finish = () => resolve();
-      utter.onend = finish;
-      utter.onerror = finish;
+      utter.onend = () => this.resolvePendingJob(jobId, true);
+      utter.onerror = (event) => {
+        if (
+          req.generationId >= this.generationFloor &&
+          event.error !== 'canceled' &&
+          event.error !== 'interrupted'
+        ) {
+          this.lastNotice = 'Browser speechSynthesis playback failed.';
+          this.emitStatus();
+        }
+        this.resolvePendingJob(jobId, false);
+      };
 
-      window.speechSynthesis.speak(utter);
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        this.lastNotice = `Browser speechSynthesis failed (${err instanceof Error ? err.message : String(err)}).`;
+        this.emitStatus();
+        this.resolvePendingJob(jobId, false);
+      }
     });
   }
 
+  private resolvePendingJob(jobId: string, played: boolean): void {
+    const job = this.pendingJobs.get(jobId);
+    if (!job) return;
+    this.pendingJobs.delete(jobId);
+    job.resolve(played && job.generationId >= this.generationFloor);
+  }
+
   public cancelAll(): void {
+    this.cancellationEpoch += 1;
     this.generationFloor += 1;
+
+    for (const state of this.responseStates.values()) {
+      this.cancelledResponseIds.add(state.responseId);
+      if (this.cancelledResponseIds.size > 120) {
+        const oldest = this.cancelledResponseIds.values().next().value;
+        if (oldest) this.cancelledResponseIds.delete(oldest);
+      }
+    }
 
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -337,19 +524,28 @@ export class LocalTTSManager {
       generationId: this.generationFloor,
     });
 
-    for (const [, job] of this.pendingJobs) {
-      job.resolve();
+    for (const jobId of Array.from(this.pendingJobs.keys())) {
+      this.resolvePendingJob(jobId, false);
     }
-    this.pendingJobs.clear();
+    this.responseStates.clear();
     if (this.activeCount > 0) {
       this.activeCount = 0;
       for (const l of this.speakingListeners) l(false);
     }
   }
 
+  public resetSession(): void {
+    this.cancelAll();
+    this.generationFloor = 0;
+    this.kokoroWorker?.postMessage({ type: 'reset' });
+  }
+
   public dispose(): void {
     this.cancelAll();
     this.statusListeners.clear();
+    this.speakingListeners.clear();
+    this.chunkPlaybackListeners.clear();
+    this.responsePlaybackListeners.clear();
     if (this.kokoroWorker) {
       this.kokoroWorker.terminate();
       this.kokoroWorker = null;

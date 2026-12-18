@@ -7,7 +7,7 @@ export const sessionSettingsSchema = z.object({
   language: z.enum(['auto', 'en', 'hi', 'mr', 'hinglish']).default('auto'),
   level: z.enum(['school', 'college', 'general']).default('general'),
   subject: z.string().trim().max(120).default(''),
-  providerMode: z.enum(['auto', 'gemini-only', 'groq-only']).default('auto'),
+  providerMode: z.enum(['auto', 'gemini-only', 'groq-only', 'ollama-only']).default('ollama-only'),
   voiceName: z.string().trim().max(64).optional(),
 });
 

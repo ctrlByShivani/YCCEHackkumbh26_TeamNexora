@@ -53,7 +53,7 @@ export class SessionManager {
       language: 'auto',
       level: 'general',
       subject: '',
-      providerMode: 'auto',
+      providerMode: 'ollama-only',
       voiceName: this.cfg.GEMINI_LIVE_VOICE || 'Aoede',
     };
 

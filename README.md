@@ -1,23 +1,23 @@
 # Tutor AI — Real-Time Full-Duplex Voice AI Tutor
 
-A low-latency, voice-first conversational AI Tutor web application using the **Gemini Live API** (`gemini-live-1`, native bidirectional audio streaming) as the primary voice intelligence engine and **Groq API** (`whisper-large-v3-turbo` STT + `openai/gpt-oss-120b` / `openai/gpt-oss-20b` streaming LLM + local **Kokoro 82M ONNX** / browser `speechSynthesis` TTS) as an automatic free-tier fallback.
+A conversational AI Tutor using local **Ollama** (`lfm3:1.7b`) as its default text-generation engine, **Groq Whisper** as the planned STT integration, and local **Kokoro 82M ONNX** / browser `speechSynthesis` for speech output. The current Ollama provider accepts text turns only; microphone/STT integration is not part of this backend stage. Gemini Live and Groq chat remain legacy explicit provider modes.
 
 > **Important Privacy & Cloud Processing Disclosure:**
-> During an active tutoring session, microphone speech audio is streamed to Google Gemini Live API or Groq API via the backend WebSocket server using your configured backend API keys. This application is **not** offline-only. Free-tier APIs may be subject to provider data-use terms; do not share sensitive personal identifiers during free-tier testing.
+> Ollama text prompts are sent to the configured Ollama server (default `http://127.0.0.1:11434`). Selecting a legacy Gemini or Groq mode sends requests to that hosted provider. Groq Whisper is a hosted STT service when integrated. Do not send sensitive personal information to a hosted provider.
 
 ---
 
-## Verified Free-Tier Models
+## Configured Models and Local Components
 
-Checked against official Google AI Studio (`ai.google.dev/gemini-api/docs/live`, `rate-limits`) and Groq (`console.groq.com/docs/models`, `rate-limits`) documentation:
+Ollama checks local availability and model installation through `/api/tags`. Native tool calling is not enabled or assumed.
 
 | Role | Provider | Model ID | Notes |
 |---|---|---|---|
-| Primary Native Audio Live | Google Gemini Live API (`v1beta` `BidiGenerateContent`) | `gemini-live-1` (configurable via `GEMINI_LIVE_MODEL`; alternative `gemini-4-live`) | Free & Paid tiers, 70+ languages (English, Hindi, Marathi, Hinglish), 16 kHz PCM in / 24 kHz PCM out, Hybrid VAD + Session Resumption + Context Window Compression |
-| Fallback Speech-to-Text | Groq | `whisper-large-v3-turbo` | Free tier: 10 RPM, 100 RPD, 1,800 ASH, 7,200 ASD; buffered utterance WAV upload |
-| Fallback Reasoning LLM | Groq | `openai/gpt-oss-120b` | Free tier: 10 RPM, 100 RPD, 8K TPM, 200K TPD; streaming + tool calling |
-| Lightweight Fallback LLM | Groq | `openai/gpt-oss-20b` | Free tier: 10 RPM, 100 RPD, 8K TPM, 200K TPD |
-| Primary Local Fallback TTS | Local ONNX (Browser WASM Worker) | `onnx-community/Kokoro-82M-v1.0-ONNX` (`q8`) | English local CPU synthesis via `kokoro-js` |
+| Default text generation | Local Ollama `/api/chat` | `lfm3:1.7b` (configurable via `OLLAMA_MODEL`) | Streaming text; model must be installed in the local Ollama server |
+| Legacy native audio provider | Google Gemini Live API | `gemini-live-1` | Available only through the legacy provider mode |
+| STT integration target | Groq | `whisper-large-v3-turbo` | Hosted Whisper; audio-to-text handoff to Ollama is not implemented in this stage |
+| Legacy hosted LLM | Groq | `openai/gpt-oss-120b` / `openai/gpt-oss-20b` | Retained for the legacy Groq provider; not used by Ollama mode |
+| Local speech output | Local ONNX (Browser WASM Worker) | `onnx-community/Kokoro-82M-v1.0-ONNX` (`q8`) | English local CPU synthesis via `kokoro-js` |
 | Secondary Multilingual TTS | Browser Web Speech API | System `speechSynthesis` voices | English, Hindi (`hi-IN`), Marathi (`mr-IN`), Hinglish (`en-IN`/`hi-IN`); displays clear text-only notice if a requested Indic voice is not installed |
 | Voice Activity Detection | Local ONNX (Browser WASM Worker) | `silero_vad_v5.onnx` (`@ricky0123/vad-web`) | Runs on cleaned post-RNNoise / post-Noise-Gate 16 kHz 512-sample (32 ms) frames |
 | Noise Suppression | Local WASM (`AudioWorklet`) | `@timephy/rnnoise-wasm` | 48 kHz 480-sample (10 ms) frame denoising |
@@ -30,9 +30,10 @@ Checked against official Google AI Studio (`ai.google.dev/gemini-api/docs/live`,
 ### Prerequisites
 - **Node.js 20+** (verified on Node.js v24.7.0, npm 10.8.1)
 - **Windows 10/11** (16 GB RAM recommended; no GPU required)
+- **Ollama** running locally with the configured model installed (for example, `ollama pull lfm3:1.7b`)
 - Free-tier API keys:
-  - Google AI Studio key (`GEMINI_API_KEY`) from [https://aistudio.google.com/](https://aistudio.google.com/)
-  - Optional Groq free-tier key (`GROQ_API_KEY`) from [https://console.groq.com/](https://console.groq.com/)
+  - Groq key (`GROQ_API_KEY`) only for the separate STT integration or legacy Groq mode
+  - Gemini key only if using the legacy Gemini mode
 
 ### 1. Setup
 Run `setup.bat` (installs dependencies for `backend` and `frontend`, copies local Silero VAD `.onnx` and `onnxruntime-web` `.wasm` assets into `frontend/public/vad/`, and creates `.env` from `.env.example`):
@@ -45,13 +46,16 @@ setup.bat
 Edit `.env` at the repository root:
 
 ```env
-GEMINI_API_KEY=your_gemini_free_tier_key
-GEMINI_LIVE_MODEL=gemini-live-1
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=lfm3:1.7b
 
-GROQ_API_KEY=your_groq_free_tier_key
+GROQ_API_KEY=your_groq_api_key
 GROQ_LLM_MODEL=openai/gpt-oss-120b
 GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
 GROQ_STT_MODEL=whisper-large-v3-turbo
+
+GEMINI_API_KEY=
+GEMINI_LIVE_MODEL=gemini-live-1
 ```
 
 Never commit `.env`. API keys stay strictly on the Node.js backend and are never exposed to the browser bundle.
@@ -81,8 +85,9 @@ Expected URLs:
 4. **Educational Accuracy Engine (`Calculator.ts`, `KnowledgeRetrieval.ts`)**:
    - Safe `mathjs` expression, percentage, formula, unit conversion, simplification, and derivative evaluator (`eval`/`import`/`createUnit` disabled).
    - Local curriculum retrieval (`backend/data/knowledge-base/curriculum.json`) with prompt-injection sanitization, BM25 + optional `@huggingface/transformers` local embeddings, and explicit grounding metadata.
-5. **Smart Provider Router & Quota Protection (`ProviderRouter.ts`, `QuotaManager.ts`)**:
-   - Automatic fallback from Gemini Live to Groq on rate limit, quota exhaustion, auth/model errors, or disconnects, preserving conversation context (`playedText` only when interrupted), respecting `retry-after` and `x-ratelimit-*` headers, and blocking any paid model substitution.
+5. **Local Text Provider (`OllamaProvider.ts`)**:
+   - Ollama is the default text-generation provider. It streams text through existing transcript and `tts_chunk` events, reuses `ConversationService`, and aborts active HTTP streams on interruption. Native tool calling is not assumed; calculator and retrieval are not connected in this stage.
+   - Gemini Live and Groq chat remain explicit legacy modes. Ollama-only mode does not fall back to either hosted LLM.
 6. **Optional Voice Lock (`SpeakerVerification.ts`, `voiceLock.worker.ts`)**:
    - Lazy-loaded ECAPA-TDNN ONNX verification using two-stage interruption (fast VAD onset followed by 1.25 s speaker verification) storing only a 192-float embedding in `localStorage`.
 7. **Collapsible Developer Diagnostics (`DiagnosticsPanel.tsx`)**:

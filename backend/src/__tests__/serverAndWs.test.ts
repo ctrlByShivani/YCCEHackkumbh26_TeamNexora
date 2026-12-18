@@ -29,13 +29,14 @@ describe('HTTP & WebSocket Server Integration', () => {
     expect(healthRes.status).toBe(200);
     const health = (await healthRes.json()) as {
       status: string;
-      models: { geminiLive: string; groqLlm: string; groqStt: string };
+      models: { geminiLive: string; groqLlm: string; groqStt: string; ollama: string };
       knowledgeBaseDocuments: number;
     };
     expect(health.status).toBe('ok');
     expect(health.models.geminiLive).toBe('gemini-live-1');
     expect(health.models.groqLlm).toBe('openai/gpt-oss-120b');
     expect(health.models.groqStt).toBe('whisper-large-v3-turbo');
+    expect(health.models.ollama).toBe('lfm3:1.7b');
     expect(health.knowledgeBaseDocuments).toBeGreaterThan(0);
 
     const calcRes = await fetch(`http://127.0.0.1:${port}/api/tools/calculate`, {

@@ -35,6 +35,7 @@ export function validateModelConfiguration(cfg: AppConfig): string[] {
     ['GROQ_LLM_MODEL', cfg.GROQ_LLM_MODEL],
     ['GROQ_FALLBACK_MODEL', cfg.GROQ_FALLBACK_MODEL],
     ['GROQ_STT_MODEL', cfg.GROQ_STT_MODEL],
+    ['OLLAMA_MODEL', cfg.OLLAMA_MODEL],
   ] as const) {
     if (!modelId) {
       warnings.push(`${label} is empty.`);
@@ -84,6 +85,7 @@ export function createTutorAppServer(cfg: AppConfig = config): AppServerHandle {
   const quota = new QuotaManager({
     geminiConfigured: Boolean(cfg.GEMINI_API_KEY),
     groqConfigured: Boolean(cfg.GROQ_API_KEY),
+    ollamaConfigured: Boolean(cfg.OLLAMA_BASE_URL && cfg.OLLAMA_MODEL),
   });
 
   const knowledge = new KnowledgeRetrievalService();
@@ -101,6 +103,8 @@ export function createTutorAppServer(cfg: AppConfig = config): AppServerHandle {
         groqLlm: cfg.GROQ_LLM_MODEL,
         groqFallbackLlm: cfg.GROQ_FALLBACK_MODEL,
         groqStt: cfg.GROQ_STT_MODEL,
+        ollama: cfg.OLLAMA_MODEL,
+        ollamaBaseUrl: cfg.OLLAMA_BASE_URL,
       },
       routing: {
         primary: cfg.PRIMARY_PROVIDER,
@@ -110,6 +114,7 @@ export function createTutorAppServer(cfg: AppConfig = config): AppServerHandle {
       providersConfigured: {
         gemini: Boolean(cfg.GEMINI_API_KEY),
         groq: Boolean(cfg.GROQ_API_KEY),
+        ollama: Boolean(cfg.OLLAMA_BASE_URL && cfg.OLLAMA_MODEL),
       },
       knowledgeBaseDocuments: knowledge.getDocumentCount(),
       warnings,

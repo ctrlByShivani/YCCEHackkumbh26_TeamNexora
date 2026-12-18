@@ -38,20 +38,20 @@ Binary WebSocket Transport (/ws/tutor, 5-byte client header + 16 kHz PCM16LE)
   v
 Backend SessionManager + ProviderRouter
   |
-  +---> Primary: GeminiLiveProvider (@google/genai v1beta BidiGenerateContent)
-  |        - Native 16 kHz PCM in / 24 kHz PCM out
-  |        - Hybrid VAD (automaticActivityDetection + client audioStreamEnd)
-  |        - Input/output transcription, SlidingWindow compression, sessionResumption
-  |        - Tool calls: calculate_math (Math.js) & retrieve_knowledge (KB)
+  +---> Default text provider: OllamaProvider (/api/chat, lfm3:1.7b)
+  |        - Availability/model check via /api/tags
+  |        - System instruction + ConversationService history
+  |        - NDJSON streaming -> transcript + tts_chunk events
+  |        - AbortController cancellation with responseId/generationId guards
+  |        - Text turns only; STT and native tool calling are not integrated
   |
-  +---> Fallback: GroqProvider (groq-sdk)
-           - Utterance WAV -> whisper-large-v3-turbo STT
-           - Streaming openai/gpt-oss-120b (fallback openai/gpt-oss-20b) + tools
-           - Incremental SentenceChunker -> tts_chunk events
-           - Browser Kokoro 82M ONNX (EN) / SpeechSynthesis (HI/MR/Hinglish)
+  +---> Legacy explicit modes: GeminiLiveProvider / GroqProvider
+           - Existing hosted-provider behavior remains available outside Ollama-only mode
+           - Groq Whisper/audio-to-text handoff is a separate, not-yet-integrated stage
   |
   v
-Binary WebSocket Server Audio (10+N byte header + PCM16LE) -> AudioPlaybackManager -> Speaker
+Existing tts_chunk text events -> Kokoro 82M ONNX (EN) / SpeechSynthesis (HI/MR/Hinglish)
+Binary server-audio frames remain available to legacy native-audio providers.
 ```
 
 ## 2. Binary WebSocket Framing

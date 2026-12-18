@@ -127,4 +127,15 @@ describe('Sub-500ms InterruptionEngine & Cancellable Playback', () => {
     });
     expect(freshAccepted).toBe(true);
   });
+
+  it('accepts generation IDs from a new session without reviving cancelled responses', () => {
+    const playback = new AudioPlaybackManager();
+    playback.advanceGenerationFloor(5);
+    playback.stopAllImmediate({ responseId: 'old-response' });
+
+    playback.resetSession();
+
+    expect(playback.isResponseCancelled('old-response', 1)).toBe(true);
+    expect(playback.isResponseCancelled('new-response', 1)).toBe(false);
+  });
 });

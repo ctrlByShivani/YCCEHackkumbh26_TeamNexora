@@ -7,10 +7,14 @@ import { VoiceActivityDetector, type VadFrameResult } from '../audio/VoiceActivi
 import { ConversationStateMachine } from '../engines/ConversationState';
 import { AdaptiveEndpointDetector } from '../engines/EndpointDetector';
 import { InterruptionEngine } from '../engines/InterruptionEngine';
+import { ResponsePlaybackTracker, type ResponsePlaybackCommit } from '../engines/ResponsePlaybackTracker';
+import { TypedTurnSubmissionQueue } from '../engines/TypedTurnSubmissionQueue';
+import { usesLocalTts } from '../utils/providerDisplay';
 import { TutorWebSocketClient, type ServerControlEvent } from '../services/TutorClient';
 import type {
   DiagnosticsSnapshot,
   LatencyPercentileStats,
+  ProviderId,
   SessionSettings,
   TranscriptEntry,
   TutorState,
@@ -71,6 +75,8 @@ export function useTutorSession() {
     gateOpen: false,
     playbackBufferMs: 0,
     sttLatencyMs: null,
+    sttProvider: null,
+    sttModel: null,
     ttftMs: null,
     firstAudioLatencyMs: null,
     eouToFirstAudioMs: null,
@@ -99,12 +105,15 @@ export function useTutorSession() {
   const localTtsRef = useRef<LocalTTSManager | null>(null);
   const interruptionRef = useRef<InterruptionEngine | null>(null);
   const voiceLockRef = useRef(new SpeakerVerificationManager());
+  const responsePlaybackTrackerRef = useRef(new ResponsePlaybackTracker());
+  const typedTurnQueueRef = useRef(new TypedTurnSubmissionQueue());
 
   // Mutable live tracking refs for zero-stale closures in audio callbacks
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
   const activeResponseIdRef = useRef<string | null>(null);
-  const activeProviderRef = useRef<'gemini' | 'groq' | null>(null);
+  const activeResponseGenerationIdRef = useRef<number | null>(null);
+  const activeProviderRef = useRef<ProviderId | null>(null);
   const activeTutorTextRef = useRef<string>('');
   const activeStudentEntryIdRef = useRef<string | null>(null);
   const activeTutorEntryIdRef = useRef<string | null>(null);
@@ -227,14 +236,109 @@ export function useTutorSession() {
     []
   );
 
+  const sendPlaybackCommit = useCallback((result: ResponsePlaybackCommit | null) => {
+    if (!result?.shouldCommit) return;
+    wsRef.current.sendJson({
+      type: 'playback_commit',
+      responseId: result.responseId,
+      playedText: result.playedText,
+      fullGeneratedText: result.fullGeneratedText,
+      wasInterrupted: false,
+    });
+  }, []);
+
+  const clearActiveResponse = useCallback((responseId: string, generationId: number) => {
+    if (
+      activeResponseIdRef.current !== responseId ||
+      activeResponseGenerationIdRef.current !== generationId
+    ) {
+      return;
+    }
+    activeResponseIdRef.current = null;
+    activeResponseGenerationIdRef.current = null;
+    activeTutorEntryIdRef.current = null;
+    activeTutorTextRef.current = '';
+    if (!playbackRef.current.isPlaying() && !localTtsRef.current?.isSpeaking()) {
+      stateMachineRef.current.transition(isMutedRef.current ? 'MUTED' : 'LISTENING');
+    }
+  }, []);
+
+  const dispatchTextTurn = useCallback((text: string) => {
+    clientEouStartedMsRef.current = performance.now();
+    firstChunkMeasuredForTurnRef.current = false;
+    stateMachineRef.current.transition('PROCESSING');
+    wsRef.current.sendJson({ type: 'text_turn', text });
+  }, []);
+
+  const failPendingInterrupt = useCallback((message: string) => {
+    if (!typedTurnQueueRef.current.isAwaitingInterruptAck()) return;
+
+    typedTurnQueueRef.current.clear();
+    playbackRef.current.stopAllImmediate({ responseId: activeResponseIdRef.current });
+    localTtsRef.current?.cancelAll();
+    responsePlaybackTrackerRef.current.clear();
+    activeResponseIdRef.current = null;
+    activeResponseGenerationIdRef.current = null;
+    activeTutorEntryIdRef.current = null;
+    activeTutorTextRef.current = '';
+    sessionActiveRef.current = false;
+    setIsSessionActive(false);
+    stateMachineRef.current.forceReset();
+    setErrorMessage(message);
+    wsRef.current.disconnect();
+    void captureRef.current.stop().catch((err) => {
+      setErrorMessage(
+        `${message} Audio capture cleanup failed: ${err instanceof Error ? err.message : String(err)}`
+      );
+    });
+  }, []);
+
+  useEffect(() => {
+    const unsubscribeChunk = localTtsRef.current?.onChunkPlaybackComplete((event) => {
+      responsePlaybackTrackerRef.current.recordPlayedChunk(
+        event.responseId,
+        event.generationId,
+        event.text
+      );
+    });
+    const unsubscribeLocalTts = localTtsRef.current?.onResponsePlaybackComplete((event) => {
+      const result = responsePlaybackTrackerRef.current.markPlaybackComplete(
+        event.responseId,
+        event.generationId
+      );
+      sendPlaybackCommit(result);
+      clearActiveResponse(event.responseId, event.generationId);
+    });
+    const unsubscribeAudio = playbackRef.current.onResponsePlaybackComplete((event) => {
+      const result = responsePlaybackTrackerRef.current.markPlaybackComplete(
+        event.responseId,
+        event.generationId,
+        event.playedAudio
+      );
+      sendPlaybackCommit(result);
+      clearActiveResponse(event.responseId, event.generationId);
+    });
+
+    return () => {
+      unsubscribeChunk?.();
+      unsubscribeLocalTts?.();
+      unsubscribeAudio();
+    };
+  }, [clearActiveResponse, sendPlaybackCommit]);
+
   const triggerInterruption = useCallback(
     (reason: 'vad_barge_in' | 'manual' | 'voice_lock_reject', onsetMs?: number) => {
       const engine = interruptionRef.current;
       if (!engine) return;
 
       const respId = activeResponseIdRef.current;
-      const playedText = activeTutorTextRef.current;
+      const generationId = activeResponseGenerationIdRef.current;
+      const interrupted = respId && generationId !== null
+        ? responsePlaybackTrackerRef.current.markInterrupted(respId, generationId)
+        : null;
+      const playedText = interrupted?.playedText ?? '';
       const tutorEntryId = activeTutorEntryIdRef.current;
+      const interruptAlreadyPending = typedTurnQueueRef.current.isInterruptRequestStarted();
 
       const result = engine.executeImmediateCancel(respId, onsetMs ?? performance.now());
 
@@ -247,6 +351,7 @@ export function useTutorSession() {
       }
 
       activeResponseIdRef.current = null;
+      activeResponseGenerationIdRef.current = null;
       activeTutorTextRef.current = '';
       activeTutorEntryIdRef.current = null;
       firstChunkMeasuredForTurnRef.current = false;
@@ -270,14 +375,22 @@ export function useTutorSession() {
         }));
       }
 
-      wsRef.current.sendJson({
-        type: 'interrupt',
-        responseId: respId ?? '',
-        reason,
-        playedText,
-      });
+      if (!interruptAlreadyPending) {
+        typedTurnQueueRef.current.noteInterruptStarted();
+        wsRef.current.sendJson({
+          type: 'interrupt',
+          responseId: respId ?? '',
+          reason,
+          playedText,
+        });
+        typedTurnQueueRef.current.startInterruptAckTimeout(10_000, () => {
+          failPendingInterrupt(
+            'The interruption was not acknowledged. The session was closed safely; please submit your question again.'
+          );
+        });
+      }
     },
-    []
+    [failPendingInterrupt]
   );
 
   const handleServerEvent = useCallback(
@@ -293,7 +406,7 @@ export function useTutorSession() {
           activeProviderRef.current = event.provider;
           const nextState = isMutedRef.current ? 'MUTED' : 'LISTENING';
           stateMachineRef.current.transition(nextState);
-          if (event.provider === 'groq') {
+          if (usesLocalTts(event.provider)) {
             localTtsRef.current?.preloadKokoro();
           }
           setDiagnostics((prev) => ({
@@ -321,8 +434,10 @@ export function useTutorSession() {
           stateMachineRef.current.transition('SWITCHING_PROVIDER');
           interruptionRef.current?.executeImmediateCancel(activeResponseIdRef.current);
           activeResponseIdRef.current = null;
+          activeResponseGenerationIdRef.current = null;
           activeTutorEntryIdRef.current = null;
-          if (event.to === 'groq') {
+          activeTutorTextRef.current = '';
+          if (usesLocalTts(event.to)) {
             localTtsRef.current?.preloadKokoro();
           }
           upsertTranscript({
@@ -355,12 +470,22 @@ export function useTutorSession() {
               activeStudentEntryIdRef.current = null;
             }
           } else {
-            const respId = event.responseId ?? `tut_${Date.now()}`;
+            const respId = event.responseId ?? activeResponseIdRef.current ?? `tut_${Date.now()}`;
             if (playbackRef.current.isResponseCancelled(respId, event.generationId)) {
               return;
             }
+            if (activeResponseIdRef.current !== respId) {
+              activeTutorTextRef.current = '';
+              activeTutorEntryIdRef.current = null;
+            }
             activeResponseIdRef.current = respId;
+            activeResponseGenerationIdRef.current = event.generationId;
             activeTutorTextRef.current = event.text;
+            responsePlaybackTrackerRef.current.setGeneratedText(
+              respId,
+              event.generationId,
+              event.text
+            );
             const entryId = activeTutorEntryIdRef.current ?? `tut_entry_${respId}`;
             activeTutorEntryIdRef.current = entryId;
             upsertTranscript({
@@ -379,7 +504,12 @@ export function useTutorSession() {
           if (playbackRef.current.isResponseCancelled(event.responseId, event.generationId)) {
             return;
           }
+          if (activeResponseIdRef.current !== event.responseId) {
+            activeTutorTextRef.current = '';
+            activeTutorEntryIdRef.current = null;
+          }
           activeResponseIdRef.current = event.responseId;
+          activeResponseGenerationIdRef.current = event.generationId;
           stateMachineRef.current.transition('SPEAKING');
 
           if (!firstChunkMeasuredForTurnRef.current && clientEouStartedMsRef.current !== null) {
@@ -407,18 +537,10 @@ export function useTutorSession() {
         }
 
         case 'turn_complete': {
-          const playedText = activeTutorTextRef.current;
-          if (!event.interrupted && event.responseId && playedText) {
-            wsRef.current.sendJson({
-              type: 'playback_commit',
-              responseId: event.responseId,
-              playedText,
-              fullGeneratedText: playedText,
-              wasInterrupted: false,
-            });
-          }
-
-          if (activeTutorEntryIdRef.current) {
+          const isActiveResponse =
+            activeResponseIdRef.current === event.responseId &&
+            activeResponseGenerationIdRef.current === event.generationId;
+          if (isActiveResponse && activeTutorEntryIdRef.current) {
             const entryId = activeTutorEntryIdRef.current;
             setTranscript((prev) =>
               prev.map((t) =>
@@ -427,10 +549,32 @@ export function useTutorSession() {
             );
           }
 
-          activeResponseIdRef.current = null;
-          activeTutorEntryIdRef.current = null;
-          activeTutorTextRef.current = '';
-          firstChunkMeasuredForTurnRef.current = false;
+          if (event.interrupted) {
+            responsePlaybackTrackerRef.current.markInterrupted(
+              event.responseId,
+              event.generationId
+            );
+          } else {
+            const result = responsePlaybackTrackerRef.current.markGenerationComplete(
+              event.responseId,
+              event.generationId,
+              isActiveResponse ? activeTutorTextRef.current : ''
+            );
+            sendPlaybackCommit(result);
+            if (event.provider === 'gemini') {
+              playbackRef.current.markResponseGenerationComplete(
+                event.responseId,
+                event.generationId
+              );
+            } else {
+              localTtsRef.current?.markResponseGenerationComplete(
+                event.responseId,
+                event.generationId
+              );
+            }
+          }
+
+          if (isActiveResponse) firstChunkMeasuredForTurnRef.current = false;
 
           if (!playbackRef.current.isPlaying() && !localTtsRef.current?.isSpeaking()) {
             stateMachineRef.current.transition(isMutedRef.current ? 'MUTED' : 'LISTENING');
@@ -439,6 +583,15 @@ export function useTutorSession() {
         }
 
         case 'provider_interrupted': {
+          if (event.responseId && event.responseId !== activeResponseIdRef.current) {
+            break;
+          }
+          if (event.responseId) {
+            responsePlaybackTrackerRef.current.markInterrupted(
+              event.responseId,
+              event.generationId
+            );
+          }
           playbackRef.current.stopAllImmediate({ responseId: event.responseId });
           localTtsRef.current?.cancelAll();
           if (activeTutorEntryIdRef.current) {
@@ -450,6 +603,7 @@ export function useTutorSession() {
             );
           }
           activeResponseIdRef.current = null;
+          activeResponseGenerationIdRef.current = null;
           activeTutorEntryIdRef.current = null;
           activeTutorTextRef.current = '';
           break;
@@ -457,6 +611,8 @@ export function useTutorSession() {
 
         case 'interrupt_ack': {
           playbackRef.current.advanceGenerationFloor(event.providerGenerationId);
+          const queuedText = typedTurnQueueRef.current.acknowledgeInterrupt();
+          if (queuedText) dispatchTextTurn(queuedText);
           break;
         }
 
@@ -472,14 +628,18 @@ export function useTutorSession() {
         }
 
         case 'metrics': {
-          setDiagnostics((prev) => ({
-            ...prev,
-            activeProvider: event.provider,
-            activeModel: event.model,
-            sttLatencyMs: event.sttLatencyMs ?? prev.sttLatencyMs,
-            ttftMs: event.ttftMs ?? prev.ttftMs,
-            quota: event.quota ?? prev.quota,
-          }));
+          setDiagnostics((prev) => {
+            const hasSttMetric = event.sttLatencyMs !== undefined;
+            return {
+              ...prev,
+              ...(hasSttMetric
+                ? { sttProvider: event.provider, sttModel: event.model }
+                : {}),
+              sttLatencyMs: event.sttLatencyMs ?? prev.sttLatencyMs,
+              ttftMs: event.ttftMs ?? prev.ttftMs,
+              quota: event.quota ?? prev.quota,
+            };
+          });
           break;
         }
 
@@ -490,6 +650,7 @@ export function useTutorSession() {
         }
 
         case 'provider_error': {
+          failPendingInterrupt(event.classified.message);
           setDiagnostics((prev) => ({
             ...prev,
             providerErrors: [...prev.providerErrors.slice(-9), `${event.provider}: ${event.classified.message}`],
@@ -502,6 +663,7 @@ export function useTutorSession() {
         }
 
         case 'all_providers_exhausted': {
+          failPendingInterrupt(event.message);
           setErrorMessage(event.message);
           stateMachineRef.current.transition('RATE_LIMITED');
           setDiagnostics((prev) => ({
@@ -522,6 +684,7 @@ export function useTutorSession() {
 
         case 'session_limit_reached':
         case 'error': {
+          failPendingInterrupt(event.message);
           setErrorMessage(event.message);
           setDiagnostics((prev) => ({
             ...prev,
@@ -535,7 +698,13 @@ export function useTutorSession() {
         }
       }
     },
-    [upsertTranscript]
+    [
+      clearActiveResponse,
+      dispatchTextTurn,
+      failPendingInterrupt,
+      sendPlaybackCommit,
+      upsertTranscript,
+    ]
   );
 
   const handleVadFrame = useCallback(
@@ -680,8 +849,34 @@ export function useTutorSession() {
     const unsubWsJson = wsRef.current.onEvent(handleServerEvent);
     const unsubWsStatus = wsRef.current.onStatus((wsStatus) => {
       setDiagnostics((prev) => ({ ...prev, wsStatus }));
+      if (wsStatus === 'error' && typedTurnQueueRef.current.isAwaitingInterruptAck()) {
+        failPendingInterrupt(
+          'The connection closed before interruption was confirmed. Please submit your question again.'
+        );
+      }
       if (wsStatus === 'disconnected' && sessionActiveRef.current) {
+        if (typedTurnQueueRef.current.isAwaitingInterruptAck()) {
+          failPendingInterrupt(
+            'The connection closed before interruption was confirmed. Please submit your question again.'
+          );
+          return;
+        }
+        interruptionRef.current?.executeImmediateCancel(activeResponseIdRef.current);
+        typedTurnQueueRef.current.clear();
+        responsePlaybackTrackerRef.current.clear();
+        activeResponseIdRef.current = null;
+        activeResponseGenerationIdRef.current = null;
+        activeTutorEntryIdRef.current = null;
+        activeTutorTextRef.current = '';
+        sessionActiveRef.current = false;
+        setIsSessionActive(false);
         stateMachineRef.current.transition('DISCONNECTED');
+        setErrorMessage('The connection to the tutor was lost. Submit a question to reconnect.');
+        void captureRef.current.stop().catch((err) => {
+          setErrorMessage(
+            `The tutor connection was lost and audio capture cleanup failed: ${err instanceof Error ? err.message : String(err)}`
+          );
+        });
       }
     });
     const unsubWsAudio = wsRef.current.onAudio((frame) => {
@@ -705,6 +900,7 @@ export function useTutorSession() {
       }
 
       activeResponseIdRef.current = frame.responseId;
+      activeResponseGenerationIdRef.current = frame.generationId;
       playbackRef.current.enqueuePcm16(frame);
     });
 
@@ -720,11 +916,14 @@ export function useTutorSession() {
       unsubVad();
       unsubCapture();
     };
-  }, [handleServerEvent, handleVadFrame]);
+  }, [failPendingInterrupt, handleServerEvent, handleVadFrame]);
 
   const startSession = useCallback(async () => {
     setErrorMessage(null);
     stateMachineRef.current.transition('CONNECTING');
+    playbackRef.current.resetSession();
+    localTtsRef.current?.resetSession();
+    responsePlaybackTrackerRef.current.clear();
 
     try {
       await playbackRef.current.ensureContext();
@@ -772,10 +971,14 @@ export function useTutorSession() {
 
   const endSession = useCallback(async () => {
     interruptionRef.current?.executeImmediateCancel(activeResponseIdRef.current);
+    typedTurnQueueRef.current.clear();
+    responsePlaybackTrackerRef.current.clear();
     activeResponseIdRef.current = null;
+    activeResponseGenerationIdRef.current = null;
     activeTutorEntryIdRef.current = null;
     activeStudentEntryIdRef.current = null;
     activeTutorTextRef.current = '';
+    sessionActiveRef.current = false;
     endpointRef.current.reset();
     vadRef.current.reset();
     await captureRef.current.stop();
@@ -813,6 +1016,12 @@ export function useTutorSession() {
 
   const resetConversation = useCallback(() => {
     interruptionRef.current?.executeImmediateCancel(activeResponseIdRef.current);
+    typedTurnQueueRef.current.clear();
+    responsePlaybackTrackerRef.current.clear();
+    activeResponseIdRef.current = null;
+    activeResponseGenerationIdRef.current = null;
+    activeTutorEntryIdRef.current = null;
+    activeTutorTextRef.current = '';
     endpointRef.current.reset();
     vadRef.current.reset();
     setTranscript([]);
@@ -825,13 +1034,27 @@ export function useTutorSession() {
       if (!clean) return;
       if (!sessionActiveRef.current) {
         await startSession();
+        dispatchTextTurn(clean);
+        return;
       }
-      clientEouStartedMsRef.current = performance.now();
-      firstChunkMeasuredForTurnRef.current = false;
-      stateMachineRef.current.transition('PROCESSING');
-      wsRef.current.sendJson({ type: 'text_turn', text: clean });
+
+      const currentState = stateMachineRef.current.getState();
+      const responseNeedsCancellation = Boolean(
+        activeResponseIdRef.current ||
+          activeResponseGenerationIdRef.current !== null ||
+          playbackRef.current.isPlaying() ||
+          localTtsRef.current?.isSpeaking() ||
+          currentState === 'PROCESSING' ||
+          currentState === 'SPEAKING'
+      );
+      const decision = typedTurnQueueRef.current.submit(clean, responseNeedsCancellation);
+      if (decision.type === 'interrupt') {
+        triggerInterruption('manual');
+      } else if (decision.type === 'send') {
+        dispatchTextTurn(decision.text);
+      }
     },
-    [startSession]
+    [dispatchTextTurn, startSession, triggerInterruption]
   );
 
   const updateSettings = useCallback((patch: Partial<SessionSettings>) => {
@@ -941,6 +1164,7 @@ export function useTutorSession() {
   // Cleanup all audio & WS resources on unmount
   useEffect(() => {
     return () => {
+      typedTurnQueueRef.current.clear();
       void captureRef.current.stop();
       void playbackRef.current.dispose();
       void vadRef.current.dispose();

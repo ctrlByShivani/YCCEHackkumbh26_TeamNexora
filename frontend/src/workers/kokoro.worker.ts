@@ -44,6 +44,11 @@ workerScope.onmessage = async (event: MessageEvent) => {
   const msg = event.data;
   if (!msg || typeof msg !== 'object') return;
 
+  if (msg.type === 'reset') {
+    activeGeneration = 0;
+    return;
+  }
+
   if (msg.type === 'cancel') {
     activeGeneration = Math.max(activeGeneration + 1, Number(msg.generationId ?? activeGeneration + 1));
     return;

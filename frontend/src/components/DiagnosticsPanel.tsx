@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Activity, ChevronDown, ChevronUp } from 'lucide-react';
 import type { DiagnosticsSnapshot, LatencyPercentileStats } from '../types/tutor';
+import { getProviderLabel } from '../utils/providerDisplay';
 
 interface DiagnosticsPanelProps {
   diagnostics: DiagnosticsSnapshot;
@@ -40,7 +41,7 @@ export function DiagnosticsPanel({ diagnostics, isDark }: DiagnosticsPanelProps)
         <div className="flex items-center gap-3 text-xs opacity-70">
           <span>
             {diagnostics.activeProvider
-              ? `${diagnostics.activeProvider.toUpperCase()} · ${diagnostics.activeModel}`
+              ? `LLM: ${getProviderLabel(diagnostics.activeProvider)} · ${diagnostics.activeModel}`
               : 'Idle'}
           </span>
           {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -81,6 +82,15 @@ export function DiagnosticsPanel({ diagnostics, isDark }: DiagnosticsPanelProps)
             <MetricCell
               label="STT Latency"
               value={fmtMs(diagnostics.sttLatencyMs)}
+              cellBg={cellBg}
+            />
+            <MetricCell
+              label="Speech Recognition"
+              value={
+                diagnostics.sttProvider
+                  ? `${getProviderLabel(diagnostics.sttProvider)} (${diagnostics.sttProvider === 'ollama' ? 'Local' : 'Cloud'}) · ${diagnostics.sttModel ?? 'model not reported'}`
+                  : 'Not reported by backend'
+              }
               cellBg={cellBg}
             />
             <MetricCell
@@ -147,21 +157,26 @@ export function DiagnosticsPanel({ diagnostics, isDark }: DiagnosticsPanelProps)
           {/* Provider Quota Exposure */}
           {diagnostics.quota && (
             <div className={`rounded-xl border p-3 space-y-1.5 ${cellBg}`}>
-              <div className="font-semibold opacity-80">Free-Tier Provider Quota Status</div>
+              <div className="font-semibold opacity-80">Provider Availability and Quota</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px]">
-                {(['gemini', 'groq'] as const).map((pid) => {
-                  const q = diagnostics.quota![pid];
+                {Object.values(diagnostics.quota).map((q) => {
                   return (
-                    <div key={pid} className="space-y-0.5">
-                      <div className="font-semibold uppercase">{pid}</div>
+                    <div key={q.provider} className="space-y-0.5">
+                      <div className="font-semibold">
+                        {getProviderLabel(q.provider)} ({q.provider === 'ollama' ? 'Local' : 'Cloud'})
+                      </div>
                       <div>
                         Usable={String(q.available && !q.exhausted)} · SessionTokens=
                         {q.sessionTokensUsed}
                       </div>
                       {q.remainingRequests !== null && (
                         <div>
-                          Req={q.remainingRequests}/{q.limitRequests ?? '?'} · Tok=
-                          {q.remainingTokens ?? '?'}/{q.limitTokens ?? '?'}
+                          Requests={q.remainingRequests}/{q.limitRequests ?? '?'}
+                        </div>
+                      )}
+                      {q.remainingTokens !== null && (
+                        <div>
+                          Tokens={q.remainingTokens}/{q.limitTokens ?? '?'}
                         </div>
                       )}
                       {q.lastError && <div className="text-rose-400 truncate">{q.lastError}</div>}

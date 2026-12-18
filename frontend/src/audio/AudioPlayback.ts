@@ -6,6 +6,22 @@ interface ScheduledChunk {
   generationId: number;
   startTime: number;
   endTime: number;
+  onPlaybackComplete?: () => void;
+  tracksResponseCompletion: boolean;
+}
+
+interface ResponsePlaybackState {
+  responseId: string;
+  generationId: number;
+  pendingChunks: number;
+  generationComplete: boolean;
+  playedAudio: boolean;
+}
+
+export interface ResponsePlaybackCompleteEvent {
+  responseId: string;
+  generationId: number;
+  playedAudio: boolean;
 }
 
 export class AudioPlaybackManager {
@@ -20,14 +36,23 @@ export class AudioPlaybackManager {
   private nextPlayTime = 0;
   private discardedChunks = 0;
   private activeResponseId: string | null = null;
+  private responseStates = new Map<string, ResponsePlaybackState>();
 
   private playbackStateListeners = new Set<(playing: boolean, responseId: string | null) => void>();
+  private responseCompleteListeners = new Set<(event: ResponsePlaybackCompleteEvent) => void>();
 
   public onPlaybackStateChange(
     listener: (playing: boolean, responseId: string | null) => void
   ): () => void {
     this.playbackStateListeners.add(listener);
     return () => this.playbackStateListeners.delete(listener);
+  }
+
+  public onResponsePlaybackComplete(
+    listener: (event: ResponsePlaybackCompleteEvent) => void
+  ): () => void {
+    this.responseCompleteListeners.add(listener);
+    return () => this.responseCompleteListeners.delete(listener);
   }
 
   private notifyState(): void {
@@ -66,7 +91,7 @@ export class AudioPlaybackManager {
       sampleRate: params.sampleRate,
       responseId: params.responseId,
       generationId: params.generationId,
-    });
+    }, { tracksResponseCompletion: true });
   }
 
   public enqueueFloat32(params: {
@@ -74,7 +99,7 @@ export class AudioPlaybackManager {
     sampleRate: number;
     responseId: string;
     generationId: number;
-  }): boolean {
+  }, options: { onPlaybackComplete?: () => void; tracksResponseCompletion?: boolean } = {}): boolean {
     if (
       params.generationId < this.minAcceptedGenerationId ||
       this.cancelledResponseIds.has(params.responseId)
@@ -119,13 +144,25 @@ export class AudioPlaybackManager {
       generationId: params.generationId,
       startTime,
       endTime,
+      onPlaybackComplete: options.onPlaybackComplete,
+      tracksResponseCompletion: options.tracksResponseCompletion ?? false,
     };
+
+    if (entry.tracksResponseCompletion) {
+      const state = this.getOrCreateResponseState(params.responseId, params.generationId);
+      if (!state) return false;
+      state.pendingChunks += 1;
+    }
 
     const wasEmpty = this.scheduled.size === 0;
     this.scheduled.add(entry);
 
     source.onended = () => {
       this.scheduled.delete(entry);
+      if (entry.tracksResponseCompletion) {
+        this.completeResponseChunk(entry.responseId, entry.generationId);
+      }
+      entry.onPlaybackComplete?.();
       if (this.scheduled.size === 0) {
         this.activeResponseId = null;
         this.notifyState();
@@ -138,6 +175,57 @@ export class AudioPlaybackManager {
     }
 
     return true;
+  }
+
+  public markResponseGenerationComplete(responseId: string, generationId: number): void {
+    const state = this.getOrCreateResponseState(responseId, generationId);
+    if (!state) return;
+    state.generationComplete = true;
+    this.notifyResponseCompleteIfReady(state);
+  }
+
+  private getResponseKey(responseId: string, generationId: number): string {
+    return `${responseId}\u0000${generationId}`;
+  }
+
+  private getOrCreateResponseState(
+    responseId: string,
+    generationId: number
+  ): ResponsePlaybackState | null {
+    const key = this.getResponseKey(responseId, generationId);
+    const existing = this.responseStates.get(key);
+    if (existing) return existing;
+    if (generationId < this.minAcceptedGenerationId || this.cancelledResponseIds.has(responseId)) {
+      return null;
+    }
+    const state: ResponsePlaybackState = {
+      responseId,
+      generationId,
+      pendingChunks: 0,
+      generationComplete: false,
+      playedAudio: false,
+    };
+    this.responseStates.set(key, state);
+    return state;
+  }
+
+  private completeResponseChunk(responseId: string, generationId: number): void {
+    const state = this.responseStates.get(this.getResponseKey(responseId, generationId));
+    if (!state) return;
+    state.pendingChunks = Math.max(0, state.pendingChunks - 1);
+    state.playedAudio = true;
+    this.notifyResponseCompleteIfReady(state);
+  }
+
+  private notifyResponseCompleteIfReady(state: ResponsePlaybackState): void {
+    if (!state.generationComplete || state.pendingChunks > 0) return;
+    this.responseStates.delete(this.getResponseKey(state.responseId, state.generationId));
+    const event = {
+      responseId: state.responseId,
+      generationId: state.generationId,
+      playedAudio: state.playedAudio,
+    };
+    for (const listener of this.responseCompleteListeners) listener(event);
   }
 
   /**
@@ -170,6 +258,7 @@ export class AudioPlaybackManager {
 
     const cancelledCount = this.scheduled.size;
     for (const chunk of this.scheduled) {
+      this.cancelledResponseIds.add(chunk.responseId);
       chunk.source.onended = null;
       try {
         chunk.source.stop(0);
@@ -183,6 +272,7 @@ export class AudioPlaybackManager {
       }
     }
     this.scheduled.clear();
+    this.responseStates.clear();
     this.discardedChunks += cancelledCount;
     this.activeResponseId = null;
 
@@ -196,6 +286,11 @@ export class AudioPlaybackManager {
 
   public advanceGenerationFloor(nextMinGenerationId: number): void {
     this.minAcceptedGenerationId = Math.max(this.minAcceptedGenerationId, nextMinGenerationId);
+  }
+
+  public resetSession(): void {
+    this.stopAllImmediate();
+    this.minAcceptedGenerationId = 0;
   }
 
   public isResponseCancelled(responseId: string, generationId?: number): boolean {

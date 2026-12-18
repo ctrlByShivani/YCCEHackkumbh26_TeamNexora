@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadConfig } from '../config/env.js';
 import { ProviderRouter } from '../providers/ProviderRouter.js';
 import { validateModelConfiguration } from '../server.js';
@@ -33,6 +33,8 @@ describe('QuotaManager & ProviderRouter', () => {
     const cfg = loadConfig({
       GEMINI_API_KEY: '',
       GROQ_API_KEY: 'gsk_test_mock_key',
+      PRIMARY_PROVIDER: 'groq',
+      FALLBACK_PROVIDER: 'gemini',
       ENABLE_AUTO_FALLBACK: 'true',
     });
     const quota = new QuotaManager({ geminiConfigured: false, groqConfigured: true });
@@ -83,5 +85,37 @@ describe('QuotaManager & ProviderRouter', () => {
     expect(snap.groq.limitRequests).toBe(100);
     expect(snap.groq.remainingTokens).toBe(7500);
     expect(snap.groq.limitTokens).toBe(8000);
+  });
+
+  it('uses only Ollama in Ollama-only mode', async () => {
+    const cfg = loadConfig({
+      OLLAMA_BASE_URL: 'http://127.0.0.1:11434',
+      OLLAMA_MODEL: 'lfm3:1.7b',
+      GEMINI_API_KEY: '',
+      GROQ_API_KEY: '',
+    });
+    const quota = new QuotaManager({
+      geminiConfigured: false,
+      groqConfigured: false,
+      ollamaConfigured: true,
+    });
+    const conv = new ConversationService();
+    const tools = new TutorToolExecutor(new KnowledgeRetrievalService());
+    const router = new ProviderRouter(cfg, conv, quota, tools, {
+      language: 'auto',
+      level: 'general',
+      subject: '',
+      providerMode: 'ollama-only',
+    });
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ models: [{ name: 'lfm3:1.7b' }] }), { status: 200 })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(router.connect()).resolves.toBe('ollama');
+    expect(router.getActiveProviderId()).toBe('ollama');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await router.disconnect();
+    vi.unstubAllGlobals();
   });
 });

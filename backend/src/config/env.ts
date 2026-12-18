@@ -38,8 +38,11 @@ const envSchema = z.object({
   GROQ_FALLBACK_MODEL: z.string().trim().default('openai/gpt-oss-20b'),
   GROQ_STT_MODEL: z.string().trim().default('whisper-large-v3-turbo'),
 
-  PRIMARY_PROVIDER: z.enum(['gemini', 'groq']).default('gemini'),
-  FALLBACK_PROVIDER: z.enum(['gemini', 'groq']).default('groq'),
+  OLLAMA_BASE_URL: z.string().trim().url().default('http://127.0.0.1:11434'),
+  OLLAMA_MODEL: z.string().trim().min(1).default('lfm3:1.7b'),
+
+  PRIMARY_PROVIDER: z.enum(['gemini', 'groq', 'ollama']).default('ollama'),
+  FALLBACK_PROVIDER: z.enum(['gemini', 'groq', 'ollama']).default('ollama'),
   ENABLE_AUTO_FALLBACK: booleanStringSchema.transform((v) => v ?? true),
 
   ENABLE_NOISE_CANCELLATION: booleanStringSchema.transform((v) => v ?? true),

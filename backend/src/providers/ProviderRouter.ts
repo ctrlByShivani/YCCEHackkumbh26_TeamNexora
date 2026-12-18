@@ -4,6 +4,7 @@ import type { ProviderId, QuotaManager } from '../services/QuotaManager.js';
 import type { TutorToolExecutor } from '../tools/toolExecutor.js';
 import { GeminiLiveProvider } from './GeminiLiveProvider.js';
 import { GroqProvider } from './GroqProvider.js';
+import { OllamaProvider } from './OllamaProvider.js';
 import type {
   ProviderMode,
   ProviderStatus,
@@ -34,6 +35,7 @@ export type RouterEventListener = (event: RouterEvent) => void;
 export class ProviderRouter {
   private gemini: GeminiLiveProvider;
   private groq: GroqProvider;
+  private ollama: OllamaProvider;
   private activeProviderId: ProviderId | null = null;
   private listeners = new Set<RouterEventListener>();
   private unsubscribers: Array<() => void> = [];
@@ -51,10 +53,12 @@ export class ProviderRouter {
     this.settings = { ...initialSettings };
     this.gemini = new GeminiLiveProvider(cfg, conversation, quota, tools, this.settings);
     this.groq = new GroqProvider(cfg, conversation, quota, tools, this.settings);
+    this.ollama = new OllamaProvider(cfg, conversation, quota, this.settings);
 
     this.unsubscribers.push(
       this.gemini.onEvent((ev) => this.handleProviderEvent('gemini', ev)),
-      this.groq.onEvent((ev) => this.handleProviderEvent('groq', ev))
+      this.groq.onEvent((ev) => this.handleProviderEvent('groq', ev)),
+      this.ollama.onEvent((ev) => this.handleProviderEvent('ollama', ev))
     );
   }
 
@@ -78,7 +82,14 @@ export class ProviderRouter {
   public getActiveProvider(): TutorProvider | null {
     if (this.activeProviderId === 'gemini') return this.gemini;
     if (this.activeProviderId === 'groq') return this.groq;
+    if (this.activeProviderId === 'ollama') return this.ollama;
     return null;
+  }
+
+  private getProvider(providerId: ProviderId): TutorProvider {
+    if (providerId === 'gemini') return this.gemini;
+    if (providerId === 'groq') return this.groq;
+    return this.ollama;
   }
 
   public getStatus(): ProviderStatus | null {
@@ -88,6 +99,7 @@ export class ProviderRouter {
   private getOrderedCandidates(mode: ProviderMode = this.settings.providerMode): ProviderId[] {
     if (mode === 'gemini-only') return ['gemini'];
     if (mode === 'groq-only') return ['groq'];
+    if (mode === 'ollama-only') return ['ollama'];
 
     const primary = this.cfg.PRIMARY_PROVIDER;
     const fallback = this.cfg.FALLBACK_PROVIDER;
@@ -108,7 +120,7 @@ export class ProviderRouter {
       }
 
       try {
-        const provider = candidate === 'gemini' ? this.gemini : this.groq;
+        const provider = this.getProvider(candidate);
         await provider.connect();
         this.activeProviderId = candidate;
         return candidate;
@@ -118,7 +130,12 @@ export class ProviderRouter {
     }
 
     const snap = this.quota.getSnapshot();
-    const message = this.buildExhaustedMessage(snap.gemini.lastError, snap.groq.lastError, lastErrMsg);
+    const message = this.buildExhaustedMessage(
+      snap.gemini.lastError,
+      snap.groq.lastError,
+      lastErrMsg,
+      snap.ollama.lastError
+    );
     this.emit({
       type: 'all_providers_exhausted',
       message,
@@ -131,9 +148,13 @@ export class ProviderRouter {
   private buildExhaustedMessage(
     geminiErr: string | null,
     groqErr: string | null,
-    fallbackMsg: string
+    fallbackMsg: string,
+    ollamaErr: string | null = null
   ): string {
     const parts: string[] = [];
+    if (this.settings.providerMode !== 'gemini-only' && this.settings.providerMode !== 'groq-only' && ollamaErr) {
+      parts.push(`Ollama: ${ollamaErr}`);
+    }
     if (this.settings.providerMode !== 'groq-only' && geminiErr) {
       parts.push(`Gemini: ${geminiErr}`);
     }
@@ -171,7 +192,12 @@ export class ProviderRouter {
           const snap = this.quota.getSnapshot();
           this.emit({
             type: 'all_providers_exhausted',
-            message: this.buildExhaustedMessage(snap.gemini.lastError, snap.groq.lastError, event.classified.message),
+            message: this.buildExhaustedMessage(
+              snap.gemini.lastError,
+              snap.groq.lastError,
+              event.classified.message,
+              snap.ollama.lastError
+            ),
             geminiError: snap.gemini.lastError,
             groqError: snap.groq.lastError,
           });
@@ -188,7 +214,7 @@ export class ProviderRouter {
     this.switching = true;
 
     try {
-      const oldProvider = from === 'gemini' ? this.gemini : this.groq;
+      const oldProvider = this.getProvider(from);
       const oldStatus = oldProvider.getStatus();
 
       // 1. Stop active audio & invalidate pending responses
@@ -197,7 +223,7 @@ export class ProviderRouter {
       await oldProvider.disconnect();
 
       // 3. Connect target provider (ConversationService already preserves verified played transcript)
-      const nextProvider = to === 'gemini' ? this.gemini : this.groq;
+      const nextProvider = this.getProvider(to);
       await nextProvider.updateContext(this.settings);
       await nextProvider.connect();
       this.activeProviderId = to;
@@ -214,7 +240,7 @@ export class ProviderRouter {
       const msg = err instanceof Error ? err.message : String(err);
       this.emit({
         type: 'all_providers_exhausted',
-        message: this.buildExhaustedMessage(snap.gemini.lastError, snap.groq.lastError, msg),
+        message: this.buildExhaustedMessage(snap.gemini.lastError, snap.groq.lastError, msg, snap.ollama.lastError),
         geminiError: snap.gemini.lastError,
         groqError: snap.groq.lastError,
       });
@@ -230,6 +256,7 @@ export class ProviderRouter {
     await Promise.all([
       this.gemini.updateContext(next),
       this.groq.updateContext(next),
+      this.ollama.updateContext(next),
     ]);
 
     if (!this.activeProviderId) return;
@@ -239,6 +266,8 @@ export class ProviderRouter {
         await this.switchProvider(this.activeProviderId, 'groq', 'User selected Groq-only mode');
       } else if (next.providerMode === 'gemini-only' && this.activeProviderId !== 'gemini') {
         await this.switchProvider(this.activeProviderId, 'gemini', 'User selected Gemini-only mode');
+      } else if (next.providerMode === 'ollama-only' && this.activeProviderId !== 'ollama') {
+        await this.switchProvider(this.activeProviderId, 'ollama', 'User selected Ollama-only mode');
       }
     }
   }
@@ -271,7 +300,7 @@ export class ProviderRouter {
     this.disposed = true;
     for (const unsub of this.unsubscribers) unsub();
     this.unsubscribers = [];
-    await Promise.all([this.gemini.disconnect(), this.groq.disconnect()]);
+    await Promise.all([this.gemini.disconnect(), this.groq.disconnect(), this.ollama.disconnect()]);
     this.activeProviderId = null;
   }
 }

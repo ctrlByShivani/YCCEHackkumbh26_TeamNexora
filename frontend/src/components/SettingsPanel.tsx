@@ -3,9 +3,9 @@ import type {
   EducationLevel,
   LanguagePreference,
   NoiseSuppressionStrength,
-  ProviderMode,
   SessionSettings,
 } from '../types/tutor';
+import { isProviderMode, PROVIDER_MODE_OPTIONS } from '../utils/providerDisplay';
 
 interface SettingsPanelProps {
   open: boolean;
@@ -120,13 +120,23 @@ export function SettingsPanel({
               <span className="text-xs font-medium opacity-80">AI Provider Routing</span>
               <select
                 value={settings.providerMode}
-                onChange={(e) => onUpdate({ providerMode: e.target.value as ProviderMode })}
+                onChange={(e) => {
+                  if (isProviderMode(e.target.value)) {
+                    onUpdate({ providerMode: e.target.value });
+                  }
+                }}
                 className={`mt-1.5 w-full rounded-xl border px-3 py-2 text-sm ${inputStyle}`}
               >
-                <option value="auto">Auto (Gemini Live → Groq Fallback)</option>
-                <option value="gemini-only">Gemini Live Only</option>
-                <option value="groq-only">Groq Fallback Only</option>
+                {PROVIDER_MODE_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
+              <span className="mt-1.5 block text-[11px] leading-relaxed opacity-65">
+                Auto follows backend configuration. Ollama Local is text-only in the current
+                backend; choose Gemini Live or Groq for microphone input.
+              </span>
             </label>
 
             <label className="block">
@@ -267,9 +277,9 @@ export function SettingsPanel({
           </div>
 
           <p className="text-[11px] leading-relaxed opacity-65">
-            Privacy notice: During active cloud tutoring sessions, speech audio is streamed to Google
-            Gemini Live API or Groq Whisper/LLM APIs using your backend keys. Free-tier APIs may be
-            subject to provider terms; avoid sharing sensitive personal identifiers.
+            Privacy notice: Gemini Live and Groq use their configured cloud services. Ollama Local
+            generates text on your machine, but microphone input is not supported in Ollama-only
+            mode by the current backend. Avoid sharing sensitive personal identifiers.
           </p>
         </div>
       </div>

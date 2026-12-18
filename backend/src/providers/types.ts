@@ -1,7 +1,7 @@
 import type { EducationLevel, LanguagePreference } from '../prompts/tutorSystemPrompt.js';
 import type { ClassifiedError, ProviderId } from '../services/QuotaManager.js';
 
-export type ProviderMode = 'auto' | 'gemini-only' | 'groq-only';
+export type ProviderMode = 'auto' | 'gemini-only' | 'groq-only' | 'ollama-only';
 
 export type ProviderConnectionState =
   | 'disconnected'
