@@ -19,9 +19,11 @@ from livekit.agents import (
     cli,
     metrics,
 )
+from livekit.agents.voice import room_io
 from livekit.plugins import google as lk_google
 from livekit.plugins import sarvam, silero
 
+from agent.deepfilternet import DeepFilterNet3Denoiser, DeepFilterNetFrameProcessor
 from agent.prompts import build_tutor_instructions
 from agent.smartboard_parser import TurnCoordinator, extract_board_events, strip_markdown_for_tts
 from app.config import Settings, get_settings
@@ -90,7 +92,6 @@ class AnuvadStemAgent(Agent):
                     self._coordinator.llm_first_token_mono = time.perf_counter()
 
                 buffer += delta
-                # Extract complete [BOARD_JSON]...[/BOARD_JSON] blocks asynchronously as soon as closed
                 while "[/BOARD_JSON]" in buffer:
                     pre, rest = buffer.split("[/BOARD_JSON]", 1)
                     if "[BOARD_JSON]" in pre:
@@ -111,7 +112,6 @@ class AnuvadStemAgent(Agent):
                             yield clean + " "
                     buffer = rest
 
-                # Flush speakable text outside any open [BOARD_JSON] tag immediately
                 if "[BOARD_JSON]" not in buffer and len(buffer) >= 18:
                     clean = strip_markdown_for_tts(buffer)
                     buffer = ""
@@ -164,11 +164,17 @@ class AnuvadStemAgent(Agent):
 
 
 def prewarm(proc: JobProcess) -> None:
+    cfg = get_settings()
     proc.userdata["vad"] = silero.VAD.load(
-        min_speech_duration=0.08,
-        min_silence_duration=0.35,
-        activation_threshold=0.55,
+        min_speech_duration=cfg.silero_min_speech_ms / 1000.0,
+        min_silence_duration=cfg.silero_min_silence_ms / 1000.0,
+        activation_threshold=cfg.silero_vad_threshold,
     )
+    try:
+        proc.userdata["denoiser"] = DeepFilterNet3Denoiser()
+    except (OSError, RuntimeError, FileNotFoundError) as exc:
+        logger.warning("DeepFilterNet3 prewarm skipped: %s", exc)
+        proc.userdata["denoiser"] = None
 
 
 server = AgentServer()
@@ -195,7 +201,19 @@ async def entrypoint(ctx: JobContext) -> None:
     keyterms, _ = sanitize_keyterms(raw_terms if isinstance(raw_terms, list) else [])
 
     coordinator = TurnCoordinator()
-    vad = ctx.proc.userdata.get("vad") or silero.VAD.load()
+    vad = ctx.proc.userdata.get("vad") or silero.VAD.load(
+        min_speech_duration=settings.silero_min_speech_ms / 1000.0,
+        min_silence_duration=settings.silero_min_silence_ms / 1000.0,
+        activation_threshold=settings.silero_vad_threshold,
+    )
+    denoiser = ctx.proc.userdata.get("denoiser")
+    if denoiser is None and settings.use_deepfilternet:
+        denoiser = DeepFilterNet3Denoiser()
+    df_processor = (
+        DeepFilterNetFrameProcessor(denoiser=denoiser, enabled=settings.use_deepfilternet)
+        if denoiser is not None
+        else None
+    )
 
     stt_provider = sarvam.STTRealtime(
         language=language,
@@ -278,6 +296,26 @@ async def entrypoint(ctx: JobContext) -> None:
             coordinator.vad_speech_end_mono = time.perf_counter()
             if room_state:
                 room_state.vad_state = "silence"
+        if df_processor is not None:
+            session_store.update_noise_cancellation(
+                ctx.room.name,
+                enabled=df_processor.enabled,
+                avg_frame_ms=df_processor.avg_frame_ms if df_processor.frames_processed else None,
+            )
+            asyncio.create_task(
+                publish(
+                    "anuvad.telemetry",
+                    {
+                        "type": "audio_pipeline",
+                        "vadState": room_state.vad_state if room_state else "silence",
+                        "vadProvider": "silero-vad",
+                        "noiseCancellationEnabled": df_processor.enabled,
+                        "denoiserAvgFrameMs": (
+                            df_processor.avg_frame_ms if df_processor.frames_processed else None
+                        ),
+                    },
+                )
+            )
 
     @session.on("user_input_transcribed")
     def _on_transcribed(ev: Any) -> None:
@@ -371,6 +409,20 @@ async def entrypoint(ctx: JobContext) -> None:
                     target_language_code=new_lang,
                     speaker=pick_speaker_for_language(new_lang, settings),
                 )
+        elif msg_type == "set_noise_cancellation" and df_processor is not None:
+            enabled = bool(msg.get("enabled", True))
+            df_processor.enabled = enabled
+            session_store.update_noise_cancellation(ctx.room.name, enabled=enabled)
+            asyncio.create_task(
+                publish(
+                    "anuvad.telemetry",
+                    {
+                        "type": "audio_pipeline",
+                        "noiseCancellationEnabled": enabled,
+                        "denoiserAvgFrameMs": df_processor.avg_frame_ms,
+                    },
+                )
+            )
 
     agent = AnuvadStemAgent(
         room=ctx.room,
@@ -379,7 +431,19 @@ async def entrypoint(ctx: JobContext) -> None:
         topic_id=topic_id,
         keyterms=keyterms,
     )
-    await session.start(agent=agent, room=ctx.room)
+    await session.start(
+        agent=agent,
+        room=ctx.room,
+        room_options=room_io.RoomOptions(
+            audio_input=room_io.AudioInputOptions(
+                sample_rate=16000,
+                num_channels=1,
+                frame_size_ms=50,
+                noise_cancellation=df_processor,
+                auto_gain_control=True,
+            )
+        ),
+    )
 
 
 if __name__ == "__main__":

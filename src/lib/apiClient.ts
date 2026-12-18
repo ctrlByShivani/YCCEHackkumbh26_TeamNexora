@@ -40,6 +40,8 @@ export interface BackendHealthResponse {
     stt: string;
     tts: string;
     llm: string;
+    noiseCancellation?: string;
+    vad?: string;
   };
   limitations: string[];
 }
@@ -91,6 +93,18 @@ export function updateRoomKeyterms(
   );
 }
 
+export function updateRoomNoiseCancellation(
+  roomName: string,
+  enabled: boolean,
+  idToken?: string | null,
+): Promise<{ roomName: string; enabled: boolean; dispatched: boolean }> {
+  return apiFetch<{ roomName: string; enabled: boolean; dispatched: boolean }>(
+    '/api/session/noise-cancellation',
+    { method: 'POST', body: JSON.stringify({ roomName, enabled }) },
+    idToken,
+  );
+}
+
 export function fetchTelemetrySnapshot(roomName?: string): Promise<TelemetrySnapshot> {
   const query = roomName ? `?room_name=${encodeURIComponent(roomName)}` : '';
   return apiFetch<TelemetrySnapshot>(`/api/telemetry${query}`);
@@ -126,6 +140,7 @@ export function startEvaluationRun(params: {
   seed: number;
   snrDb: number;
   mode: 'dry-run' | 'live-sarvam';
+  noiseCancellation: 'deepfilternet' | 'none';
 }): Promise<{ runId: string }> {
   return apiFetch<{ runId: string }>('/api/evaluation/run', {
     method: 'POST',

@@ -90,9 +90,10 @@ export const LanguagesAndTechSection: React.FC = () => {
                 Barge-in &amp; stale-audio defense
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#695D52]">
-                Silero VAD speech start increments a monotonic turn ID, mutes current playback,
-                cancels in-flight LLM/TTS coroutines, and rejects late audio chunks. Target:{' '}
-                <strong>&lt;300 ms cutoff</strong> with zero stale audio.
+                Browser WebRTC echo cancellation pairs with server-side{' '}
+                <strong>DeepFilterNet3</strong> neural denoising and <strong>Silero VAD</strong> to
+                cleanly detect speech start/end in noisy rooms and trigger sub-300 ms barge-in
+                cutoff.
               </p>
             </div>
             <div className="rounded-3xl border border-[#DED7C9] bg-[#FFFCF5] p-6">

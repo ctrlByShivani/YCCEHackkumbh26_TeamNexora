@@ -44,8 +44,19 @@ class Settings(BaseSettings):
     guest_session_ttl_seconds: int = 900
     rate_limit_per_minute: int = 30
 
+    # Noise cancellation & VAD (DeepFilterNet3 ONNX + Silero VAD)
+    noise_cancellation_mode: str = "deepfilternet"
+    silero_vad_threshold: float = 0.52
+    silero_min_speech_ms: int = 80
+    silero_min_silence_ms: int = 320
+
+    # Audio & telemetry privacy defaults (no raw audio retention by default)
     store_raw_audio: bool = False
     log_transcripts: bool = False
+
+    @property
+    def use_deepfilternet(self) -> bool:
+        return self.noise_cancellation_mode.lower() == "deepfilternet"
 
     @property
     def cors_origin_list(self) -> list[str]:

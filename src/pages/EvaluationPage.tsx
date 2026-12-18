@@ -22,6 +22,9 @@ export const EvaluationPage: React.FC = () => {
   const [seed, setSeed] = useState(2026);
   const [snrDb, setSnrDb] = useState(10);
   const [mode, setMode] = useState<'dry-run' | 'live-sarvam'>('dry-run');
+  const [noiseCancellation, setNoiseCancellation] = useState<'deepfilternet' | 'none'>(
+    'deepfilternet',
+  );
   const [runId, setRunId] = useState<string | null>(null);
   const [progress, setProgress] = useState<EvalRunProgress | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -51,7 +54,12 @@ export const EvaluationPage: React.FC = () => {
     setErrorMsg(null);
     setProgress(null);
     try {
-      const { runId: newId } = await startEvaluationRun({ seed, snrDb, mode });
+      const { runId: newId } = await startEvaluationRun({
+        seed,
+        snrDb,
+        mode,
+        noiseCancellation,
+      });
       setRunId(newId);
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to start evaluation.');
@@ -112,7 +120,7 @@ export const EvaluationPage: React.FC = () => {
 
         {/* Controls */}
         <section className="mt-6 rounded-3xl border border-[#DED7C9] bg-[#FFFCF5] p-6">
-          <div className="grid gap-4 sm:grid-cols-4 sm:items-end">
+          <div className="grid gap-4 sm:grid-cols-5 sm:items-end">
             <div>
               <label htmlFor="eval-seed" className="block text-xs font-bold uppercase text-[#695D52]">
                 Deterministic Seed
@@ -138,6 +146,21 @@ export const EvaluationPage: React.FC = () => {
                 onChange={(e) => setSnrDb(Number(e.target.value))}
                 className="mt-1.5 min-h-11 w-full rounded-2xl border border-[#DED7C9] bg-[#F5F2E9] px-3 text-sm font-mono"
               />
+            </div>
+
+            <div>
+              <label htmlFor="eval-nc" className="block text-xs font-bold uppercase text-[#695D52]">
+                Denoiser + VAD
+              </label>
+              <select
+                id="eval-nc"
+                value={noiseCancellation}
+                onChange={(e) => setNoiseCancellation(e.target.value as 'deepfilternet' | 'none')}
+                className="mt-1.5 min-h-11 w-full rounded-2xl border border-[#DED7C9] bg-[#F5F2E9] px-3 text-sm"
+              >
+                <option value="deepfilternet">DeepFilterNet3 + Silero VAD</option>
+                <option value="none">Raw Noisy + Silero VAD</option>
+              </select>
             </div>
 
             <div>
@@ -228,10 +251,14 @@ export const EvaluationPage: React.FC = () => {
                 <p className="mt-1 text-xs text-[#695D52]">Stale audio leaked: {summary.staleAudioTotal}</p>
               </div>
               <div className="rounded-3xl border border-[#DED7C9] bg-[#FFFCF5] p-5">
-                <p className="text-xs font-bold uppercase text-[#695D52]">Stress Checks</p>
+                <p className="text-xs font-bold uppercase text-[#695D52]">Denoiser + Silero VAD</p>
                 <p className="mt-2 font-editorial text-lg font-bold">
-                  Noisy: {summary.noisyRoomPassed ? 'PASS' : 'UNMEASURED'} · Reconnect:{' '}
-                  {summary.reconnectRecovered ? 'PASS' : 'FAIL'}
+                  {summary.noiseAttenP50Db !== null && summary.noiseAttenP50Db !== undefined
+                    ? `${summary.noiseAttenP50Db} dB atten`
+                    : 'No denoiser'}
+                </p>
+                <p className="mt-1 text-xs text-[#695D52]">
+                  Silero VAD boundary rate: {summary.vadDetectionRatePct ?? 0}%
                 </p>
               </div>
             </div>

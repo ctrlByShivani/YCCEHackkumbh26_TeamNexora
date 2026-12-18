@@ -25,7 +25,7 @@ Anuvad AI is a full-duplex conversational STEM tutor where Indian secondary-scho
                                      v
 +------------------------------------+------------------------------------+
 | FastAPI Control Plane & LiveKit Agents Worker (Azure VM / Docker)       |
-|  - Firebase Admin SDK token check  - Silero VAD (livekit-plugins-silero)|
+|  - Firebase Admin SDK token check  - DeepFilterNet3 ONNX -> Silero VAD     |
 |  - Room-scoped LiveKit JWT minting - Sarvam Saaras v4 STT (codemix)     |
 |  - Dynamic 50-term STEM keyterms   - Sarvam 105B Conversations LLM      |
 |  - In-memory RAM TelemetryRegistry - Sarvam Bulbul v4 Flash Linear16 TTS|
@@ -43,7 +43,8 @@ All SDK versions and model identifiers were verified against installed packages 
 |---|---|---|
 | Frontend LiveKit | `livekit-client ^2.9.9`, `@livekit/components-react ^2.9.9` | Full-duplex WebRTC + AEC/NS |
 | Python Agent Core | `livekit-agents == 1.9.5`, `livekit-api == 2.0.1` | `AgentSession` + `preemptive_generation` |
-| VAD | `livekit-plugins-silero == 1.9.5` | Local ONNX Silero VAD (`0.08s` min speech) |
+| Noise Cancellation | `DeepFilterNet3` ONNX (`enc`, `erb_dec`, `df_dec` via `onnxruntime`) | Streaming `rtc.FrameProcessor` (48 kHz STFT/ERB/DF before VAD & STT) |
+| VAD | `livekit-plugins-silero == 1.9.5` | Local ONNX Silero VAD (`0.08s` min speech, `0.32s` min silence) |
 | Streaming STT | `livekit-plugins-sarvam == 1.9.5` (`STTRealtime`) | `saaras:v4`, `mode="codemix"`, `stream_type="fast"`, up to 50 dynamic `keyterms` |
 | Reasoning LLM | `livekit-plugins-google == 1.9.5` / `livekit-plugins-sarvam == 1.9.5` | `gemini-3.5-flash-lite` (low-cost fast default) or `sarvam-105b-conversations` |
 | Streaming TTS | `livekit-plugins-sarvam == 1.9.5` (`TTS`) | `bulbul:v4-flash`, `linear16` 24 kHz (`ishita_mr_conversational`, `ishita_hi_edtech`, `aparna_en_edtech`) |

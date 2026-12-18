@@ -35,6 +35,10 @@ function readInitialGuest(): AuthUserProfile | null {
 const DEFAULT_TELEMETRY: TelemetrySnapshot = {
   connectionHealth: 'disconnected',
   vadState: 'silence',
+  vadProvider: 'silero-vad',
+  noiseCancellation: 'deepfilternet3-onnx',
+  noiseCancellationEnabled: true,
+  denoiserAvgFrameMs: null,
   activeLanguage: 'mr-IN',
   partialTranscript: '',
   activeTurnId: 0,
@@ -62,6 +66,7 @@ interface AppState {
   selectedMicId: string;
   echoCancellation: boolean;
   noiseSuppression: boolean;
+  deepFilterNetEnabled: boolean;
   authReady: boolean;
   user: AuthUserProfile | null;
   telemetry: TelemetrySnapshot;
@@ -73,7 +78,11 @@ interface AppState {
   setClassroomDark: (dark: boolean) => void;
   setSpeakerVolume: (volume: number) => void;
   setSelectedMicId: (deviceId: string) => void;
-  setAudioProcessing: (opts: { echoCancellation?: boolean; noiseSuppression?: boolean }) => void;
+  setAudioProcessing: (opts: {
+    echoCancellation?: boolean;
+    noiseSuppression?: boolean;
+    deepFilterNetEnabled?: boolean;
+  }) => void;
   setAuthUser: (user: AuthUserProfile | null) => void;
   setAuthReady: (ready: boolean) => void;
   startGuestSession: () => AuthUserProfile;
@@ -94,6 +103,7 @@ export const useAppStore = create<AppState>((set) => ({
   selectedMicId: 'default',
   echoCancellation: true,
   noiseSuppression: true,
+  deepFilterNetEnabled: true,
   authReady: false,
   user: readInitialGuest(),
   telemetry: DEFAULT_TELEMETRY,
@@ -142,6 +152,7 @@ export const useAppStore = create<AppState>((set) => ({
     set((state) => ({
       echoCancellation: opts.echoCancellation ?? state.echoCancellation,
       noiseSuppression: opts.noiseSuppression ?? state.noiseSuppression,
+      deepFilterNetEnabled: opts.deepFilterNetEnabled ?? state.deepFilterNetEnabled,
     })),
   setAuthUser: (user) => set({ user, authReady: true }),
   setAuthReady: (authReady) => set({ authReady }),

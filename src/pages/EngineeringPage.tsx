@@ -123,7 +123,19 @@ export const EngineeringPage: React.FC = () => {
                 <dd className="font-semibold capitalize">{telemetry.connectionHealth}</dd>
               </div>
               <div className="flex justify-between border-b border-[#DED7C9]/60 pb-2">
-                <dt className="text-[#695D52]">VAD state</dt>
+                <dt className="text-[#695D52]">Noise cancellation</dt>
+                <dd className="font-mono">
+                  {telemetry.noiseCancellation ?? 'deepfilternet3-onnx'} (
+                  {telemetry.noiseCancellationEnabled === false ? 'OFF' : 'ON'}
+                  {telemetry.denoiserAvgFrameMs !== null &&
+                  telemetry.denoiserAvgFrameMs !== undefined
+                    ? ` · ${telemetry.denoiserAvgFrameMs} ms/50ms`
+                    : ''}
+                  )
+                </dd>
+              </div>
+              <div className="flex justify-between border-b border-[#DED7C9]/60 pb-2">
+                <dt className="text-[#695D52]">VAD state ({telemetry.vadProvider ?? 'silero-vad'})</dt>
                 <dd className="font-semibold capitalize">{telemetry.vadState}</dd>
               </div>
               <div className="flex justify-between border-b border-[#DED7C9]/60 pb-2">
@@ -167,6 +179,11 @@ export const EngineeringPage: React.FC = () => {
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F2E9] px-3 py-1 font-semibold">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#19794B]" aria-hidden="true" />
                     LLM: {health.models.llm}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F2E9] px-3 py-1 font-semibold">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#19794B]" aria-hidden="true" />
+                    Denoise + VAD: {health.models.noiseCancellation ?? 'deepfilternet3-onnx'} +{' '}
+                    {health.models.vad ?? 'silero-vad'}
                   </span>
                 </div>
                 {health.limitations.length > 0 && (

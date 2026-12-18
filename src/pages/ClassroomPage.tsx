@@ -23,6 +23,7 @@ import {
   fetchTelemetrySnapshot,
   mintLiveKitToken,
   updateRoomKeyterms,
+  updateRoomNoiseCancellation,
   type LiveKitTokenResponse,
 } from '../lib/apiClient';
 import { getTopicPreset } from '../lib/subjects';
@@ -60,6 +61,8 @@ export const ClassroomPage: React.FC = () => {
   const setSelectedMicId = useAppStore((s) => s.setSelectedMicId);
   const echoCancellation = useAppStore((s) => s.echoCancellation);
   const noiseSuppression = useAppStore((s) => s.noiseSuppression);
+  const deepFilterNetEnabled = useAppStore((s) => s.deepFilterNetEnabled);
+  const setAudioProcessing = useAppStore((s) => s.setAudioProcessing);
   const telemetry = useAppStore((s) => s.telemetry);
   const updateTelemetry = useAppStore((s) => s.updateTelemetry);
 
@@ -189,6 +192,16 @@ export const ClassroomPage: React.FC = () => {
     [sessionCreds?.roomName, user?.idToken],
   );
 
+  const handleToggleDeepFilterNet = useCallback(async () => {
+    const next = !deepFilterNetEnabled;
+    setAudioProcessing({ deepFilterNetEnabled: next });
+    updateTelemetry({ noiseCancellationEnabled: next });
+    if (sessionCreds?.roomName) {
+      await sendControlRef.current?.({ type: 'set_noise_cancellation', enabled: next }).catch(() => {});
+      await updateRoomNoiseCancellation(sessionCreds.roomName, next, user?.idToken).catch(() => {});
+    }
+  }, [deepFilterNetEnabled, setAudioProcessing, updateTelemetry, sessionCreds?.roomName, user?.idToken]);
+
   // Accessible keyboard shortcuts outside form inputs
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -280,6 +293,20 @@ export const ClassroomPage: React.FC = () => {
             >
               <Sliders className="h-4 w-4 text-[#B43E16]" aria-hidden="true" />
               <span>Keyterms ({keyterms.length})</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={deepFilterNetEnabled}
+              onClick={handleToggleDeepFilterNet}
+              className={`min-h-11 inline-flex items-center gap-1.5 rounded-2xl border px-3 text-xs font-semibold cursor-pointer ${
+                deepFilterNetEnabled
+                  ? 'border-[#19794B] bg-[#19794B]/15 text-[#19794B]'
+                  : cardClass
+              }`}
+              title="Toggle server-side DeepFilterNet3 ONNX noise cancellation before Silero VAD"
+            >
+              <span>DeepFilterNet3: {deepFilterNetEnabled ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
@@ -531,7 +558,13 @@ export const ClassroomPage: React.FC = () => {
               {telemetry.browserTtfaP50Ms !== null ? `${telemetry.browserTtfaP50Ms} ms` : 'Not measured'}
             </span>
             <span>Turn #{telemetry.activeTurnId}</span>
-            <span>VAD: {telemetry.vadState}</span>
+            <span>Silero VAD: {telemetry.vadState}</span>
+            <span>
+              DeepFilterNet3: {deepFilterNetEnabled ? 'ON' : 'OFF'}
+              {telemetry.denoiserAvgFrameMs !== null && telemetry.denoiserAvgFrameMs !== undefined
+                ? ` (${telemetry.denoiserAvgFrameMs} ms/frame)`
+                : ''}
+            </span>
           </div>
           <Link to="/engineering" className="font-semibold text-[#B43E16] underline">
             Open Engineering Dashboard

@@ -258,6 +258,17 @@ const RoomObserver: React.FC<InnerSessionProps> = ({
           if (typeof msg.serverTtfaMs === 'number') {
             updateTelemetry({ activeTurnId: Number(msg.turnId ?? currentTurnRef.current) });
           }
+          if (msg.type === 'audio_pipeline') {
+            updateTelemetry({
+              vadProvider: typeof msg.vadProvider === 'string' ? msg.vadProvider : 'silero-vad',
+              noiseCancellationEnabled:
+                typeof msg.noiseCancellationEnabled === 'boolean'
+                  ? msg.noiseCancellationEnabled
+                  : undefined,
+              denoiserAvgFrameMs:
+                typeof msg.denoiserAvgFrameMs === 'number' ? msg.denoiserAvgFrameMs : null,
+            });
+          }
         }
       } catch {
         // Ignore malformed packets

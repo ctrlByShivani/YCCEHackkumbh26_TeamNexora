@@ -38,3 +38,4 @@ Thumbs.db
 *.log
 coverage/
 tmp/
+backend/models/

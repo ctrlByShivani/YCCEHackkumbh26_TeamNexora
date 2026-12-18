@@ -2,15 +2,31 @@ from __future__ import annotations
 
 import asyncio
 
+import numpy as np
+from livekit import rtc
+from livekit.plugins import silero
+
+from agent.deepfilternet import (
+    DF_FFT_SIZE,
+    DF_HOP_SIZE,
+    DeepFilterNet3Denoiser,
+    DeepFilterNetFrameProcessor,
+)
 from agent.smartboard_parser import TurnCoordinator, extract_board_events
 from app.config import Settings
 from eval.audio_dsp import (
+    float32_to_pcm16_bytes,
     generate_classroom_noise,
     generate_speech_like_pcm,
     mix_at_snr_db,
 )
 from eval.datasets import STEM_STRESS_UTTERANCES, TWENTY_FIVE_STEM_KEYTERMS
-from eval.suite import _RUN_STORE, compute_term_recall, execute_evaluation_run
+from eval.suite import (
+    _RUN_STORE,
+    compute_term_recall,
+    execute_evaluation_run,
+    run_silero_vad_check,
+)
 
 
 def test_strip_markdown_removes_syntax_and_board_blocks() -> None:
@@ -73,6 +89,7 @@ def test_dry_run_evaluation_is_reproducible_and_honest() -> None:
             seed=2026,
             snr_db=10.0,
             mode="dry-run",
+            noise_cancellation="deepfilternet",
         )
     )
     job = _RUN_STORE[run_id]
@@ -80,4 +97,59 @@ def test_dry_run_evaluation_is_reproducible_and_honest() -> None:
     summary = job["summary"]
     assert summary["utteranceCount"] == 20
     assert summary["ttfaP50Ms"] is None
+    assert summary["noiseAttenP50Db"] is not None
+    assert summary["noiseAttenP50Db"] > 5.0
     assert "Not measured" in summary["reportMarkdown"]
+
+
+def test_deepfilternet_stft_identity_and_streaming_frame_processor() -> None:
+    denoiser = DeepFilterNet3Denoiser()
+    t = np.linspace(0.0, 0.4, 19200, endpoint=False, dtype=np.float32)
+    sig = 0.4 * np.sin(2.0 * np.pi * 440.0 * t)
+    padded = np.pad(sig, (0, DF_FFT_SIZE))
+    rec = denoiser._istft_frames(denoiser._stft_frames(padded, stateless=True), stateless=True)
+    delay = DF_FFT_SIZE - DF_HOP_SIZE
+    assert float(np.max(np.abs(rec[delay : delay + len(sig)] - sig))) < 1e-5
+
+    proc = DeepFilterNetFrameProcessor(denoiser=denoiser, enabled=True)
+    clean = np.concatenate(
+        [np.zeros(8000, np.float32), generate_speech_like_pcm(0.8, 16000, 12)]
+    )
+    noisy, _ = mix_at_snr_db(
+        clean, generate_classroom_noise(len(clean), 16000, 77), snr_db=10.0
+    )
+    pcm = float32_to_pcm16_bytes(noisy)
+    chunks = []
+    for off in range(0, len(pcm) - 1599, 1600):
+        frame = rtc.AudioFrame(
+            data=pcm[off : off + 1600],
+            sample_rate=16000,
+            num_channels=1,
+            samples_per_channel=800,
+        )
+        out_frame = proc._process(frame)
+        chunks.append(np.frombuffer(out_frame.data, dtype="<i2").astype(np.float32) / 32768.0)
+    enh = np.concatenate(chunks)
+    sil_in = float(np.sqrt(np.mean(noisy[:6400] ** 2)))
+    sil_out = float(np.sqrt(np.mean(enh[:6400] ** 2)))
+    assert sil_out < sil_in * 0.5
+
+
+def test_deepfilternet_plus_silero_vad_speech_boundaries() -> None:
+    denoiser = DeepFilterNet3Denoiser()
+    vad = silero.VAD.load(min_speech_duration=0.06, min_silence_duration=0.25)
+    clean = np.concatenate(
+        [
+            np.zeros(8000, np.float32),
+            generate_speech_like_pcm(1.2, 16000, 31),
+            np.zeros(8000, np.float32),
+        ]
+    )
+    noisy, _ = mix_at_snr_db(
+        clean, generate_classroom_noise(len(clean), 16000, 88), snr_db=10.0
+    )
+    denoised = denoiser.enhance_audio(noisy, sample_rate=16000)
+    saw_start, saw_end, false_early = asyncio.run(run_silero_vad_check(vad, denoised, 16000))
+    assert saw_start is True
+    assert saw_end is True
+    assert false_early == 0

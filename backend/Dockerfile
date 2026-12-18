@@ -16,8 +16,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Pre-download Silero VAD weights into image if available during build
-RUN python -c "from livekit.plugins import silero; silero.VAD.load()" || true
+# Pre-download Silero VAD and DeepFilterNet3 ONNX weights into image if available during build
+RUN python -c "from livekit.plugins import silero; from agent.deepfilternet import ensure_deepfilternet_models; silero.VAD.load(); ensure_deepfilternet_models()" || true
 
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

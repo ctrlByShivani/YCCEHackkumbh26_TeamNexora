@@ -86,6 +86,10 @@ export interface StageTimingMetrics {
 export interface TelemetrySnapshot {
   connectionHealth: 'disconnected' | 'connected' | 'degraded' | 'reconnecting';
   vadState: 'silence' | 'speech' | 'barge-in';
+  vadProvider?: string;
+  noiseCancellation?: string;
+  noiseCancellationEnabled?: boolean;
+  denoiserAvgFrameMs?: number | null;
   activeLanguage: VoiceLanguageCode;
   partialTranscript: string;
   activeTurnId: number;
@@ -122,6 +126,7 @@ export interface EvalUtteranceResult {
 
 export interface EvalRunSummary {
   runId: string;
+  noiseCancellation?: string;
   seed: number;
   datasetSource: string;
   datasetLicense: string;
@@ -133,6 +138,9 @@ export interface EvalRunSummary {
   termRecallDeltaPct: number;
   ttfaP50Ms: number | null;
   ttfaP95Ms: number | null;
+  noiseAttenP50Db?: number | null;
+  denoiserP50Ms?: number | null;
+  vadDetectionRatePct?: number;
   bargeInP50Ms: number | null;
   staleAudioTotal: number;
   reconnectRecovered: boolean;

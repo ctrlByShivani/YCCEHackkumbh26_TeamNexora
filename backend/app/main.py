@@ -58,6 +58,12 @@ class EvalRunRequest(BaseModel):
     seed: int = Field(default=2026, ge=0, le=1_000_000)
     snrDb: float = Field(default=10.0, ge=-5.0, le=40.0)
     mode: str = Field(default="dry-run", pattern="^(dry-run|live-sarvam)$")
+    noiseCancellation: str = Field(default="deepfilternet", pattern="^(deepfilternet|none)$")
+
+
+class NoiseCancellationRequest(BaseModel):
+    roomName: str = Field(..., min_length=3, max_length=80)
+    enabled: bool = True
 
 
 @app.get("/api/health")
@@ -85,6 +91,8 @@ def health(cfg: Annotated[Settings, Depends(get_settings)]) -> dict:
             "stt": cfg.sarvam_stt_model,
             "tts": cfg.sarvam_tts_model,
             "llm": active_llm,
+            "noiseCancellation": "deepfilternet3-onnx" if cfg.use_deepfilternet else "none",
+            "vad": "silero-vad",
         },
         "limitations": limitations,
     }
@@ -142,6 +150,7 @@ def issue_livekit_token(
         language=body.language,
         topic_id=body.topicId,
         keyterms=accepted_terms,
+        noise_cancellation_enabled=cfg.use_deepfilternet,
     )
     return {
         "token": jwt_token,
@@ -184,6 +193,23 @@ async def update_session_keyterms(
     }
 
 
+@app.post("/api/session/noise-cancellation")
+async def update_noise_cancellation(
+    body: NoiseCancellationRequest,
+    request: Request,
+    cfg: Annotated[Settings, Depends(get_settings)],
+) -> dict:
+    client_ip = request.client.host if request.client else "unknown"
+    rate_limiter.check(f"nc:{client_ip}", cfg.rate_limit_per_minute)
+    session_store.update_noise_cancellation(body.roomName, enabled=body.enabled)
+    dispatched = await push_room_control_event(
+        settings=cfg,
+        room_name=body.roomName,
+        payload={"type": "set_noise_cancellation", "enabled": body.enabled},
+    )
+    return {"roomName": body.roomName, "enabled": body.enabled, "dispatched": dispatched}
+
+
 @app.get("/api/telemetry")
 def get_telemetry(room_name: str | None = None) -> dict:
     return session_store.snapshot(room_name=room_name)
@@ -216,7 +242,13 @@ async def start_evaluation(
             status_code=400,
             detail="Live Sarvam evaluation requires SARVAM_API_KEY configured on the backend.",
         )
-    run_id = create_eval_job(cfg, seed=body.seed, snr_db=body.snrDb, mode=body.mode)
+    run_id = create_eval_job(
+        cfg,
+        seed=body.seed,
+        snr_db=body.snrDb,
+        mode=body.mode,
+        noise_cancellation=body.noiseCancellation,
+    )
     return {"runId": run_id}
 
 

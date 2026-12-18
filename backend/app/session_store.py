@@ -52,6 +52,9 @@ class RoomSessionState:
     stale_audio_events: int = 0
     false_interruptions: int = 0
     last_error: str | None = None
+    noise_cancellation_enabled: bool = True
+    denoiser_avg_frame_ms: float | None = None
+    vad_provider: str = "silero-vad"
     turns: deque[TurnTimingRecord] = field(default_factory=lambda: deque(maxlen=100))
     updated_at_mono: float = field(default_factory=time.monotonic)
 
@@ -71,6 +74,7 @@ class InMemorySessionStore:
         language: str,
         topic_id: str,
         keyterms: list[str],
+        noise_cancellation_enabled: bool = True,
     ) -> RoomSessionState:
         state = RoomSessionState(
             room_name=room_name,
@@ -80,6 +84,7 @@ class InMemorySessionStore:
             topic_id=topic_id,
             keyterms=list(keyterms),
             connection_health="connected",
+            noise_cancellation_enabled=noise_cancellation_enabled,
         )
         self._rooms[room_name] = state
         return state
@@ -91,6 +96,21 @@ class InMemorySessionStore:
         room = self._rooms.get(room_name)
         if room:
             room.keyterms = list(keyterms)
+            room.updated_at_mono = time.monotonic()
+        return room
+
+    def update_noise_cancellation(
+        self,
+        room_name: str,
+        *,
+        enabled: bool,
+        avg_frame_ms: float | None = None,
+    ) -> RoomSessionState | None:
+        room = self._rooms.get(room_name)
+        if room:
+            room.noise_cancellation_enabled = enabled
+            if avg_frame_ms is not None:
+                room.denoiser_avg_frame_ms = avg_frame_ms
             room.updated_at_mono = time.monotonic()
         return room
 
@@ -126,6 +146,10 @@ class InMemorySessionStore:
             return {
                 "connectionHealth": "disconnected",
                 "vadState": "silence",
+                "vadProvider": "silero-vad",
+                "noiseCancellation": "deepfilternet3-onnx",
+                "noiseCancellationEnabled": True,
+                "denoiserAvgFrameMs": None,
                 "activeLanguage": "mr-IN",
                 "partialTranscript": "",
                 "activeTurnId": 0,
@@ -154,6 +178,10 @@ class InMemorySessionStore:
         return {
             "connectionHealth": latest.connection_health,
             "vadState": latest.vad_state,
+            "vadProvider": latest.vad_provider,
+            "noiseCancellation": "deepfilternet3-onnx",
+            "noiseCancellationEnabled": latest.noise_cancellation_enabled,
+            "denoiserAvgFrameMs": latest.denoiser_avg_frame_ms,
             "activeLanguage": latest.language,
             "partialTranscript": latest.partial_transcript,
             "activeTurnId": latest.active_turn_id,
