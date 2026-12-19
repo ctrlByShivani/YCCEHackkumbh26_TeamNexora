@@ -1,0 +1,428 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "pipeline": {
+   "utterances": 8,
+   "answered": 5,
+   "ttfa_p50_ms": 572.6,
+   "ttfa_p95_ms": 717.1,
+   "ttfa_max_ms": 717.1,
+   "ttfa_all_turns_p50_ms": 522.9,
+   "ttfa_all_turns_p95_ms": 717.1,
+   "server_ttfa_p50_ms": 551.5,
+   "true_speech_end_to_vad_end_p50_ms": 756.2,
+   "preemptive_share": 0.88,
+   "barge_tests": 2,
+   "barge_detected": 2,
+   "barge_cutoff_p50_ms": 20.9,
+   "barge_cutoff_max_ms": 35.2,
+   "barge_onset_to_speech_start_p50_ms": 219.1,
+   "stale_samples_played_total": 0,
+   "pipeline_term_recall_raw": 0.9091,
+   "pipeline_term_recall_corrected": 0.9091,
+   "idle_noise": {
+    "seconds": 10.0,
+    "speech_starts": 0,
+    "answers": 0
+   },
+   "false_speech_starts_during_session": 1,
+   "false_barge_pauses": 1,
+   "keyterm_injection": {
+    "terms": 50,
+    "provider_acks": 1
+   },
+   "languages_detected": [
+    "hi-IN",
+    "mr-IN"
+   ]
+  }
+ },
+ "pipeline": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "turn": 1,
+    "transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "raw_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.62,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 1016.4,
+    "ttfa_ms": null,
+    "metrics": null,
+    "raw_hits": [
+     "Dijkstra"
+    ],
+    "hits": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "reference": "इस matrix का eigenvalue क्या बताता है?",
+    "turn": 2,
+    "transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो? eigenvalue क्या बताता है?",
+    "raw_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो? eigenvalue क्या बताता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.5,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 1606.9,
+    "ttfa_ms": 465.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592789618.4094,
+     "turn": 2,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592789153.6426,
+     "stt_final_after_soft_end_ms": 112.6,
+     "stt_final_after_speech_end_ms": -153.9,
+     "llm_first_token_ms": 331.1,
+     "tts_first_audio_after_text_ms": 212.9,
+     "server_ttfa_ms": 464.8,
+     "lang": "hi-IN",
+     "code_mix": 0.5,
+     "recv": 1797592789.6195703
+    },
+    "raw_hits": [
+     "eigenvalue"
+    ],
+    "hits": [
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "reference": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+    "turn": 4,
+    "transcript": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "raw_transcript": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 841.0,
+    "ttfa_ms": 577.3,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592817744.9375,
+     "turn": 4,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592817168.4011,
+     "stt_final_after_soft_end_ms": 236.5,
+     "stt_final_after_speech_end_ms": -23.6,
+     "llm_first_token_ms": 348.5,
+     "tts_first_audio_after_text_ms": 167.4,
+     "server_ttfa_ms": 576.5,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797592817.746144
+    },
+    "raw_hits": [
+     "Kirchhoff"
+    ],
+    "hits": [
+     "Kirchhoff"
+    ]
+   },
+   {
+    "id": "u04",
+    "language": "hi-IN",
+    "terms": [
+     "Big-O"
+    ],
+    "reference": "इस algorithm की Big-O complexity समझाओ.",
+    "turn": 5,
+    "transcript": "इस algorithm की Big-O complexity समझाओ।",
+    "raw_transcript": "इस algorithm की Big-O complexity समझाओ।",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.57,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 756.2,
+    "ttfa_ms": 572.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592824169.4082,
+     "turn": 5,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592823617.8599,
+     "stt_final_after_soft_end_ms": 208.1,
+     "stt_final_after_speech_end_ms": -21.6,
+     "llm_first_token_ms": 232.6,
+     "tts_first_audio_after_text_ms": 315.4,
+     "server_ttfa_ms": 551.5,
+     "lang": "hi-IN",
+     "code_mix": 0.57,
+     "recv": 1797592824.1700075
+    },
+    "raw_hits": [
+     "Big-O"
+    ],
+    "hits": [
+     "Big-O"
+    ]
+   },
+   {
+    "id": "u05",
+    "language": "mr-IN",
+    "terms": [
+     "recursion"
+    ],
+    "reference": "recursion आणि iteration यात काय फरक आहे?",
+    "turn": 7,
+    "transcript": "recursion और iteration यात काय फरक आहे?",
+    "raw_transcript": "recursion और iteration यात काय फरक आहे?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 343.6,
+    "ttfa_ms": 517.3,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592835083.185,
+     "turn": 7,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592834587.7017,
+     "stt_final_after_soft_end_ms": 192.8,
+     "stt_final_after_speech_end_ms": -67.2,
+     "llm_first_token_ms": 298.3,
+     "tts_first_audio_after_text_ms": 209.2,
+     "server_ttfa_ms": 495.5,
+     "lang": "mr-IN",
+     "code_mix": 0.29,
+     "recv": 1797592835.0837734
+    },
+    "raw_hits": [
+     "recursion"
+    ],
+    "hits": [
+     "recursion"
+    ]
+   },
+   {
+    "id": "u06",
+    "language": "hi-IN",
+    "terms": [
+     "acceleration",
+     "velocity"
+    ],
+    "reference": "acceleration और velocity का फर्क उदाहरण से बताओ.",
+    "turn": 8,
+    "transcript": "acceleration और velocity का फर्क?",
+    "raw_transcript": "acceleration और velocity का फर्क?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.4,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 361.0,
+    "ttfa_ms": null,
+    "metrics": null,
+    "raw_hits": [
+     "acceleration",
+     "velocity"
+    ],
+    "hits": [
+     "acceleration",
+     "velocity"
+    ]
+   },
+   {
+    "id": "u07",
+    "language": "mr-IN",
+    "terms": [
+     "entropy",
+     "enthalpy"
+    ],
+    "reference": "entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+    "turn": 10,
+    "transcript": "entropy और enthalpy का अर्थ सोप्या भाषा में बताओ।",
+    "raw_transcript": "entropy और enthalpy का अर्थ सोप्या भाषा में बताओ।",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.22,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 570.2,
+    "ttfa_ms": 717.1,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797592869089.938,
+     "turn": 10,
+     "preemptive": false,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797592868401.5518,
+     "stt_final_after_soft_end_ms": 283.6,
+     "stt_final_after_speech_end_ms": 21.0,
+     "llm_first_token_ms": 384.1,
+     "tts_first_audio_after_text_ms": 238.8,
+     "server_ttfa_ms": 688.4,
+     "lang": "hi-IN",
+     "code_mix": 0.22,
+     "recv": 1797592869.089938
+    },
+    "raw_hits": [
+     "entropy",
+     "enthalpy"
+    ],
+    "hits": [
+     "entropy",
+     "enthalpy"
+    ]
+   },
+   {
+    "id": "u08",
+    "language": "hi-IN",
+    "terms": [
+     "derivative"
+    ],
+    "reference": "derivative से curve की slope कैसे मिलती है?",
+    "turn": 11,
+    "transcript": "derivative से curve की",
+    "raw_transcript": "derivative से curve की",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.5,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 1157.8,
+    "ttfa_ms": null,
+    "metrics": null,
+    "raw_hits": [
+     "derivative"
+    ],
+    "hits": [
+     "derivative"
+    ]
+   }
+  ],
+  "barges": [
+   {
+    "turn": 2,
+    "interrupt": "int00",
+    "onset_to_speech_start_ms": 293.8,
+    "cutoff_ms": 35.2,
+    "confirmed": true,
+    "confirm_ms": 134.1,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 127,
+    "followup_text": "रुको Big-O notation फिर से simple तरीके से बताओ।",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 495.4
+   },
+   {
+    "turn": 5,
+    "interrupt": "int01",
+    "onset_to_speech_start_ms": 219.1,
+    "cutoff_ms": 20.9,
+    "confirmed": true,
+    "confirm_ms": 120.9,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 293,
+    "followup_text": "थांबा. recursion का base case म्हणजे काय?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 522.9
+   }
+  ],
+  "idle_noise": {
+   "seconds": 10.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "false_speech_starts_during_session": 1,
+  "false_barge_pauses": 1,
+  "stale_samples_played_total": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  }
+ },
+ "recall": null,
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": "pipeline",
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 10.0,
+  "barge_after": 1.2,
+  "barge": true,
+  "human": false,
+  "limit": 8
+ }
+}

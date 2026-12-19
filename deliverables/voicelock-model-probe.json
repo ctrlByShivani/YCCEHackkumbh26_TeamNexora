@@ -1,0 +1,55 @@
+{
+  "kind": "limited CPU model probe; synthetic other speaker; not classroom evaluation",
+  "model_load_ms": 350.73549998924136,
+  "enrollment_4s_ms": 38.30710001057014,
+  "embedding_dimensions": 256,
+  "inputs": [
+    [
+      "logpow",
+      [
+        1,
+        "T",
+        161
+      ]
+    ],
+    [
+      "mask",
+      [
+        1,
+        "T"
+      ]
+    ]
+  ],
+  "results": [
+    {
+      "case": "enrolled",
+      "input_seconds": 4.0,
+      "extraction_p50_ms": 4.985999985365197,
+      "extraction_p95_ms": 5.890625031315722,
+      "realtime_factor": 0.25237904985260684,
+      "input_similarity": 1.0000001192092896,
+      "output_similarity": 0.9996027946472168,
+      "attenuation_db": -0.011061170138418674
+    },
+    {
+      "case": "different_synthetic",
+      "input_seconds": 5.28,
+      "extraction_p50_ms": 5.184349982300773,
+      "extraction_p95_ms": 5.973629985237494,
+      "realtime_factor": 0.26258899630523624,
+      "input_similarity": 0.9486253261566162,
+      "output_similarity": 0.946554958820343,
+      "attenuation_db": -7.137218475341797
+    },
+    {
+      "case": "overlap",
+      "input_seconds": 5.28,
+      "extraction_p50_ms": 5.306300008669496,
+      "extraction_p95_ms": 7.212309987517074,
+      "realtime_factor": 0.2777529922737317,
+      "input_similarity": 0.9759734869003296,
+      "output_similarity": 0.9940122961997986,
+      "attenuation_db": -9.621578216552734
+    }
+  ]
+}

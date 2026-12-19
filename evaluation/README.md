@@ -1,0 +1,9 @@
+# Evaluation corpus
+
+`corpus.json` contains twenty original code-mixed recording scripts and exactly 25 target English STEM terms. These are **scripts, not recordings and not measured results**. Record each prompt with an informed, consenting speaker, mono 16-bit PCM WAV at 16 kHz. Record consented classroom noise separately. Do not submit identifiable student recordings without authorization.
+
+Set each `audio` field to its WAV path relative to the manifest, `recording_consent` to true only after consent, `noise_audio` to a real noise recording and `license` to the applicable recording license/consent reference. Noise must not contain identifiable conversation without consent. The validator rejects the supplied unrecorded template.
+
+From `backend`, run `python evaluate.py --manifest ../evaluation/corpus.json --output ../deliverables/evaluation`. This uses the same Saaras v4 realtime adapter as the engine. Both conditions use identical noisy input, mixed to 10 dB SNR with seed 20261218. Baseline and hinted order alternate across utterances. Failed/time-out turns remain in the denominator. Raw recognition output is never rewritten. Recall is case-insensitive phrase matching of the expected English terms, with Unicode punctuation/space normalization only, and macro/micro results are separate.
+
+This STT suite does not measure acoustic TTFA or cutoff. Use actual live classroom playback loopback/acoustic recordings for those. `analyze_timings.py` imports same-clock speech-end/first-audible and speech-start/silence measurements with provenance; failed turns must be included. Results are not inferred from command acknowledgements or server clocks. Run deliberate barge-in, echo, silent/noise-only, network loss, reconnect and live unseen questions separately using `manual-device-checklist.md`.

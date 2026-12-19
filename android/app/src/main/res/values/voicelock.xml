@@ -1,0 +1,33 @@
+<resources>
+<string name="stop_and_listen">Stop speaking and listen</string>
+<string name="vl_title">VoiceLock AI</string>
+<string name="vl_subtitle">Personalized Voice Isolation</string>
+<string name="vl_privacy">Your encrypted voice profile stays on this phone. With your permission, 8 seconds of calibration audio stream to your configured backend for ECAPA processing in memory, then are discarded. Each protected session sends the profile to that backend in memory only. Sarvam receives filtered session speech, never the profile. This is optional speaker filtering, not biometric authentication or guaranteed isolation.</string>
+<string name="vl_consent">I consent to creating this voice profile and the temporary backend processing described above.</string>
+<string name="vl_guardian">I am 18 or older, or I am the parent/guardian present and explicitly consent for this learner.</string>
+<string name="vl_calibrate">Calibrate voice · 8 seconds</string>
+<string name="vl_recalibrate">Recalibrate voice</string>
+<string name="vl_instructions">Find a quiet space. Only you should speak. Hold the phone comfortably nearby and explain a familiar topic naturally for 8 seconds. Inconsistent or noisy samples may be rejected. Calibration ends if the app leaves the foreground.</string>
+<string name="vl_saved">Encrypted voice profile saved</string>
+<string name="vl_none">No voice profile yet</string>
+<string name="vl_delete">Delete voice profile</string>
+<string name="vl_delete_body">Delete the encrypted profile and its device key? This also ends any active classroom.</string>
+<string name="vl_balanced">Balanced</string>
+<string name="vl_strict">Strict</string>
+<string name="vl_open">Open Conversation</string>
+<string name="vl_modes">Balanced is the default. Strict raises the acceptance threshold and may miss quiet speech. Open Conversation deliberately allows multiple speakers. Changes apply to the next classroom.</string>
+<string name="vl_sensitivity">Voice isolation sensitivity</string>
+<string name="vl_sensitivity_note">Left: easier acceptance. Right: stronger rejection. Enrollment-derived thresholds still need real testing with other speakers.</string>
+<string name="vl_noise">Noise suppression</string>
+<string name="vl_noise_standard">WebRTC standard</string>
+<string name="vl_noise_off">Off · diagnostic only</string>
+<string name="vl_active">VoiceLock active</string>
+<string name="vl_listening">Listening to you</string>
+<string name="vl_filtered">Background speech filtered</string>
+<string name="vl_unclear">Voice unclear · try speaking again</string>
+<string name="vl_recalibrate_recommended">Recalibration recommended · try a quiet room</string>
+<string name="vl_level">Learning level</string>
+<string name="vl_school">School</string>
+<string name="vl_secondary">Secondary / college</string>
+<string name="vl_university">University</string>
+</resources>

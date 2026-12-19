@@ -1,0 +1,14 @@
+[
+  {
+    "model": "sarvam-105b",
+    "status": "PASS",
+    "reply_chars": 236,
+    "request_ms": 688.0000000237487
+  },
+  {
+    "model": "gemma4",
+    "status": "PASS",
+    "reply_chars": 142,
+    "request_ms": 406.00000001722947
+  }
+]

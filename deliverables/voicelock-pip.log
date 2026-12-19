@@ -1,0 +1,19 @@
+Collecting sympy==1.14.0
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting scipy==1.18.1
+  Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in d:\anuvad ai\backend\.venv\lib\site-packages (from sympy==1.14.0) (1.3.0)
+Requirement already satisfied: numpy<2.8,>=2.0.0 in d:\anuvad ai\backend\.venv\lib\site-packages (from scipy==1.18.1) (2.5.5)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl (36.7 MB)
+Installing collected packages: sympy, scipy
+Successfully installed scipy-1.18.1 sympy-1.14.0
+python.exe : 
+At line:2 char:1
++ & backend\.venv\Scripts\python.exe -m pip install sympy==1.14.0 scipy ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\ANUVAD AI\backend\.venv\Scripts\python.exe -m pip install --upgrade pip

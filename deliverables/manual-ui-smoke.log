@@ -1,0 +1,11 @@
+python : Traceback (most recent call last):
+At line:2 char:103
++ ... og -Tail 5; python tools\device_smoke.py *> deliverables\manual-ui-sm ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\ANUVAD AI\tools\device_smoke.py", line 64, in <module>
+    assert any(n.get('text')=='Not measured' for n in tree().iter('node'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

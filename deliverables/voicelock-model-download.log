@@ -1,0 +1,15 @@
+README.md 18464
+LICENSE 11358
+agent-10m/int8/config.json 7454
+agent-10m/int8/enroll.onnx 3477116
+agent-10m/int8/step.onnx 12239244
+voice_isolator/__init__.py 1251
+voice_isolator/backends.py 15412
+voice_isolator/isolator.py 13669
+voice_isolator/onnx_stream.py 21279
+voice_isolator/README.md 17328
+voice_isolator/resources/LICENSE.voicebot_decoy 719
+voice_isolator/resources/voicebot_decoy.npy 128128
+ecapa/README.md 3228
+ecapa/config.yaml 1537
+ecapa/voxceleb_ECAPA512_LM.onnx 24861931

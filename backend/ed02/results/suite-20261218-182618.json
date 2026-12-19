@@ -1,0 +1,176 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "pipeline": {
+   "utterances": 2,
+   "answered": 1,
+   "ttfa_p50_ms": 1296.0,
+   "ttfa_p95_ms": 1296.0,
+   "ttfa_max_ms": 1296.0,
+   "ttfa_all_turns_p50_ms": 1296.0,
+   "ttfa_all_turns_p95_ms": 1296.0,
+   "server_ttfa_p50_ms": 1275.2,
+   "true_speech_end_to_vad_end_p50_ms": 320.1,
+   "preemptive_share": 0.5,
+   "barge_tests": 0,
+   "barge_detected": 0,
+   "barge_cutoff_p50_ms": null,
+   "barge_cutoff_max_ms": null,
+   "barge_onset_to_speech_start_p50_ms": null,
+   "stale_samples_played_total": 0,
+   "pipeline_term_recall_raw": 0.3333,
+   "pipeline_term_recall_corrected": 0.3333,
+   "idle_noise": {
+    "seconds": 2.0,
+    "speech_starts": 0,
+    "answers": 0
+   },
+   "false_speech_starts_during_session": 0,
+   "false_barge_pauses": 0,
+   "keyterm_injection": {
+    "terms": 50,
+    "provider_acks": 1
+   },
+   "languages_detected": [
+    "hi-IN"
+   ]
+  }
+ },
+ "pipeline": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "turn": 1,
+    "transcript": "Dijkstra algorithm graph में shortest path कैसे खोजता है?",
+    "raw_transcript": "Dijkstra algorithm graph में shortest path कैसे खोजता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.56,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 320.1,
+    "ttfa_ms": 1296.0,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797598536272.1677,
+     "turn": 1,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "edge",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797598534996.9314,
+     "stt_final_after_soft_end_ms": 229.1,
+     "stt_final_after_speech_end_ms": -22.8,
+     "llm_first_token_ms": 354.0,
+     "tts_first_audio_after_text_ms": 929.3,
+     "server_ttfa_ms": 1275.2,
+     "lang": "hi-IN",
+     "code_mix": 0.56,
+     "recv": 1797598536.2727373
+    },
+    "raw_hits": [
+     "Dijkstra"
+    ],
+    "hits": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "reference": "इस matrix का eigenvalue क्या बताता है?",
+    "error": "no answer audio"
+   }
+  ],
+  "barges": [],
+  "idle_noise": {
+   "seconds": 2.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "stale_samples_played_total": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  }
+ },
+ "recall": null,
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": "pipeline",
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 2.0,
+  "barge_after": 1.2,
+  "barge": true,
+  "human": false,
+  "limit": 2
+ }
+}

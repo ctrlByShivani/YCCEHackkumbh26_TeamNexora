@@ -1,0 +1,11 @@
+{
+  "kind": "real RTC synthetic echo replay and double-talk; no physical handset measurement",
+  "echo_only_no_interrupt": true,
+  "echo_only_no_extra_student_turn": true,
+  "status": "PASS",
+  "double_talk_cancelled": true,
+  "decoded_replay_to_control_ms": 22906.00000001723,
+  "confirmation_under_2500ms": false,
+  "echo_matched_frames": 439,
+  "physical_cutoff": "NOT MEASURED; client reversible mute is a separate path"
+}

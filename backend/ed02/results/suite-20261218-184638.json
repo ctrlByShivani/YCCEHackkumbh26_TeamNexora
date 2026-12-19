@@ -1,0 +1,400 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "recall": {
+   "total_terms": 25,
+   "recall_none": 1.0,
+   "recall_keyterms": 1.0
+  }
+ },
+ "pipeline": null,
+ "recall": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "none": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "keyterms": "Dijkstra algorithm graph-मध्ये shortest path कसा शोधतो?",
+    "hits_none": [
+     "Dijkstra"
+    ],
+    "hits_keyterms": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "none": "इस matrix का eigenvalue क्या बताता है?",
+    "keyterms": "इस matrix का eigenvalue क्या बताता है?",
+    "hits_none": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "hits_keyterms": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "none": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "keyterms": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "hits_none": [
+     "Kirchhoff"
+    ],
+    "hits_keyterms": [
+     "Kirchhoff"
+    ]
+   },
+   {
+    "id": "u04",
+    "language": "hi-IN",
+    "terms": [
+     "Big-O"
+    ],
+    "none": "इस algorithm की Big O complexity समझाओ।",
+    "keyterms": "इस algorithm की Big-O complexity समझाओ।",
+    "hits_none": [
+     "Big-O"
+    ],
+    "hits_keyterms": [
+     "Big-O"
+    ]
+   },
+   {
+    "id": "u05",
+    "language": "mr-IN",
+    "terms": [
+     "recursion"
+    ],
+    "none": "recursion और iteration यात काय फरक आहे?",
+    "keyterms": "recursion आणि iteration यात काय फरक आहे?",
+    "hits_none": [
+     "recursion"
+    ],
+    "hits_keyterms": [
+     "recursion"
+    ]
+   },
+   {
+    "id": "u06",
+    "language": "hi-IN",
+    "terms": [
+     "acceleration",
+     "velocity"
+    ],
+    "none": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+    "keyterms": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+    "hits_none": [
+     "acceleration",
+     "velocity"
+    ],
+    "hits_keyterms": [
+     "acceleration",
+     "velocity"
+    ]
+   },
+   {
+    "id": "u07",
+    "language": "mr-IN",
+    "terms": [
+     "entropy",
+     "enthalpy"
+    ],
+    "none": "Entropy और enthalpy का अर्थ सोप्या भाषा में सांग।",
+    "keyterms": "Entropy और enthalpy का अर्थ सोप्या भाषा में सांग।",
+    "hits_none": [
+     "entropy",
+     "enthalpy"
+    ],
+    "hits_keyterms": [
+     "entropy",
+     "enthalpy"
+    ]
+   },
+   {
+    "id": "u08",
+    "language": "hi-IN",
+    "terms": [
+     "derivative"
+    ],
+    "none": "Derivative से curve की slope कैसे मिलती है?",
+    "keyterms": "derivative से curve की slope कैसे मिलती है?",
+    "hits_none": [
+     "derivative"
+    ],
+    "hits_keyterms": [
+     "derivative"
+    ]
+   },
+   {
+    "id": "u09",
+    "language": "mr-IN",
+    "terms": [
+     "integral"
+    ],
+    "none": "integral वापरून वक्राखालील क्षेत्रफळ कैसे काढायचे?",
+    "keyterms": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "hits_none": [
+     "integral"
+    ],
+    "hits_keyterms": [
+     "integral"
+    ]
+   },
+   {
+    "id": "u10",
+    "language": "hi-IN",
+    "terms": [
+     "probability"
+    ],
+    "none": "इस घटना की probability कैसे निकालेंगे?",
+    "keyterms": "इस घटना की probability कैसे निकालेंगे?",
+    "hits_none": [
+     "probability"
+    ],
+    "hits_keyterms": [
+     "probability"
+    ]
+   },
+   {
+    "id": "u11",
+    "language": "mr-IN",
+    "terms": [
+     "vector"
+    ],
+    "none": "Vector की दिशा और magnitude कैसे तय करते?",
+    "keyterms": "vector की दिशा और magnitude कैसे ठरवतात?",
+    "hits_none": [
+     "vector"
+    ],
+    "hits_keyterms": [
+     "vector"
+    ]
+   },
+   {
+    "id": "u12",
+    "language": "hi-IN",
+    "terms": [
+     "momentum"
+    ],
+    "none": "टक्कर में momentum क्यों conserve होता है?",
+    "keyterms": "टक्कर में momentum क्यों conserve होता है?",
+    "hits_none": [
+     "momentum"
+    ],
+    "hits_keyterms": [
+     "momentum"
+    ]
+   },
+   {
+    "id": "u13",
+    "language": "mr-IN",
+    "terms": [
+     "resistance"
+    ],
+    "none": "Resistance बढ़ने पर current कैसे बदलता है?",
+    "keyterms": "resistance बढ़ने पर current कैसे बदलता है?",
+    "hits_none": [
+     "resistance"
+    ],
+    "hits_keyterms": [
+     "resistance"
+    ]
+   },
+   {
+    "id": "u14",
+    "language": "hi-IN",
+    "terms": [
+     "voltage",
+     "force"
+    ],
+    "none": "Voltage और Force में क्या संबंध है?",
+    "keyterms": "Voltage और Force में क्या संबंध है?",
+    "hits_none": [
+     "voltage",
+     "force"
+    ],
+    "hits_keyterms": [
+     "voltage",
+     "force"
+    ]
+   },
+   {
+    "id": "u15",
+    "language": "mr-IN",
+    "terms": [
+     "molecule"
+    ],
+    "none": "molecule और atom यात फरक क्या है?",
+    "keyterms": "molecule और atom यात फरक काय आहे?",
+    "hits_none": [
+     "molecule"
+    ],
+    "hits_keyterms": [
+     "molecule"
+    ]
+   },
+   {
+    "id": "u16",
+    "language": "hi-IN",
+    "terms": [
+     "catalyst"
+    ],
+    "none": "catalyst reaction की गति कैसे बदलता है?",
+    "keyterms": "catalyst reaction की गति कैसे बदलता है?",
+    "hits_none": [
+     "catalyst"
+    ],
+    "hits_keyterms": [
+     "catalyst"
+    ]
+   },
+   {
+    "id": "u17",
+    "language": "mr-IN",
+    "terms": [
+     "equilibrium"
+    ],
+    "none": "equilibrium बदलल्यावर reaction कोणत्या दिशा ने जाते?",
+    "keyterms": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+    "hits_none": [
+     "equilibrium"
+    ],
+    "hits_keyterms": [
+     "equilibrium"
+    ]
+   },
+   {
+    "id": "u18",
+    "language": "hi-IN",
+    "terms": [
+     "oxidation",
+     "electron"
+    ],
+    "none": "Oxidation में electron क्यों निकलता है?",
+    "keyterms": "oxidation में electron क्यों निकलता है?",
+    "hits_none": [
+     "oxidation",
+     "electron"
+    ],
+    "hits_keyterms": [
+     "oxidation",
+     "electron"
+    ]
+   },
+   {
+    "id": "u19",
+    "language": "mr-IN",
+    "terms": [
+     "binary search"
+    ],
+    "none": "Binary Search-ला sorted array का लगता है।",
+    "keyterms": "binary search-ला sorted array का लगता है?",
+    "hits_none": [
+     "binary search"
+    ],
+    "hits_keyterms": [
+     "binary search"
+    ]
+   },
+   {
+    "id": "u20",
+    "language": "hi-IN",
+    "terms": [
+     "polymorphism"
+    ],
+    "none": "Polymorphism का एक छोटा code example समझाओ।",
+    "keyterms": "Polymorphism का एक छोटा code example समझाओ।",
+    "hits_none": [
+     "polymorphism"
+    ],
+    "hits_keyterms": [
+     "polymorphism"
+    ]
+   }
+  ],
+  "total_terms": 25,
+  "recall_none": 1.0,
+  "recall_keyterms": 1.0
+ },
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": "recall",
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 20.0,
+  "barge_after": 1.2,
+  "barge": true,
+  "human": false,
+  "limit": 0
+ }
+}

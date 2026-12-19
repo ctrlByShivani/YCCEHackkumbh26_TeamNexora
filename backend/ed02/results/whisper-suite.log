@@ -1,0 +1,77 @@
+glossary: 50 terms; target terms not in glossary: ['molecule']
+idle noise: {'seconds': 5.0, 'speech_starts': 0, 'answers': 0}
+u01 mr-IN ttfa=1407.9ms pre=False hits=1/1 :: Dijkstra ॐ ौ ृ ॑ ू ॉ ै ु । ॒ ० ॥ ॗ
+u02 hi-IN ttfa=1844.1ms pre=False hits=0/2 :: इस माट्रिक्स के ।
+  BARGE cutoff=30.3ms detect=275.6ms confirmed=True stale=0 followup_ttfa=2484.5
+u03 mr-IN ttfa=1453.3ms pre=False hits=0/1 :: वह तो क्या बचलित, ये जी आपने लगाए नादर था?
+u04 hi-IN ttfa=867.8ms pre=False hits=0/1 :: इस्लगोरिदं की बिक वाजा, Ohm complexity, somehow.
+  BARGE cutoff=58.9ms detect=154.6ms confirmed=True stale=0 followup_ttfa=1296.5
+u05 mr-IN ttfa=1715.4ms pre=False hits=0/1 :: रीकर्षन अंि इत्रेशन यात काय पहरागा है
+u06 hi-IN ttfa=1969.0ms pre=False hits=2/2 :: Acceleration ृ velocity ॉ उदारन से बताओ.
+  BARGE cutoff=29.2ms detect=183.4ms confirmed=True stale=0 followup_ttfa=2091.6
+u07 mr-IN ttfa=945.3ms pre=False hits=2/2 :: entropy nd enthalpy ṭā artha, sopya bhashit saang.
+u08 hi-IN ttfa=1843.8ms pre=False hits=1/1 :: derivative । कर्व की सलोक कैसे मिلती है?
+  BARGE cutoff=60.6ms detect=214.3ms confirmed=True stale=0 followup_ttfa=1880.5
+u09 mr-IN ttfa=1607.5ms pre=False hits=1/1 :: Integral Vapru, ॐ वक्रा कहली लिखसे तर फल गया जाएजे.
+u10 hi-IN ttfa=3322.5ms pre=False hits=0/1 :: इस गटना की प्रोबिलती कै से निकालें?
+  BARGE cutoff=27.2ms detect=174.8ms confirmed=True stale=0 followup_ttfa=1640.7
+u11 mr-IN ttfa=13723.8ms pre=False hits=1/1 :: vector ृ दिशा अनी magnitude कसे त्हरोताते?
+u12 hi-IN ttfa=2646.0ms pre=False hits=0/1 :: कर में ुमैन्तम कियوں ूईव होता है?
+  BARGE cutoff=26.5ms detect=266.3ms confirmed=True stale=0 followup_ttfa=None
+u13 ERROR no answer audio
+u14 ERROR no answer audio
+u15 ERROR no answer audio
+u16 ERROR no answer audio
+u17 ERROR no answer audio
+u18 ERROR no answer audio
+u19 ERROR no answer audio
+u20 ERROR no answer audio
+{
+ "snr_db": 10.0,
+ "echo_db": -25.0,
+ "language_code": "hi-IN",
+ "source": "synthetic (Bulbul learner voices, not tutor voice)",
+ "pipeline": {
+  "utterances": 20,
+  "answered": 12,
+  "ttfa_p50_ms": 1715.4,
+  "ttfa_p95_ms": 13723.8,
+  "ttfa_max_ms": 13723.8,
+  "ttfa_all_turns_p50_ms": 1843.8,
+  "ttfa_all_turns_p95_ms": 13723.8,
+  "server_ttfa_p50_ms": 1715.1,
+  "true_speech_end_to_vad_end_p50_ms": 365.6,
+  "preemptive_share": 0.0,
+  "barge_tests": 6,
+  "barge_detected": 6,
+  "barge_cutoff_p50_ms": 29.2,
+  "barge_cutoff_max_ms": 60.6,
+  "barge_onset_to_speech_start_p50_ms": 183.4,
+  "stale_samples_played_total": 0,
+  "pipeline_term_recall_raw": 0.32,
+  "pipeline_term_recall_corrected": 0.32,
+  "idle_noise": {
+   "seconds": 5.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  },
+  "providers": {
+   "stt": "faster-whisper small (cuda)",
+   "llm": "sarvam sarvam-105b",
+   "tts": "sarvam bulbul:v4-flash"
+  },
+  "languages_detected": [
+   "en-IN",
+   "hi-IN",
+   "mr-IN"
+  ]
+ }
+}
+results: D:\ANUVAD AI\backend\ed02\results\suite-20261218-192544.json
+exit=0

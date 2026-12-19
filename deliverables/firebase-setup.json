@@ -1,0 +1,13 @@
+{
+  "project": "anuvad-aii",
+  "required_package": "com.anuvad.in",
+  "matching_client_downloaded": true,
+  "management_status": 200,
+  "registered_packages": [
+    "com.anuvad.in"
+  ],
+  "config_status": 200,
+  "web_oauth_client_present": true,
+  "sha_status": 200,
+  "registered_certificate_types": []
+}

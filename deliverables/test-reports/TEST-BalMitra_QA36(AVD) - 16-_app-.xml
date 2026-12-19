@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="ai.anuvad.app.SmokeTest" tests="5" failures="0" errors="0" skipped="0" time="22.653" timestamp="2026-12-18T07:06:53" hostname="localhost">
+  <properties>
+    <property name="device" value="BalMitra_QA36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="unconfiguredAuthIsHonestAndHomeHasNoFixtures" classname="ai.anuvad.app.SmokeTest" time="6.996" />
+  <testcase name="historySearchIsActualAndEmpty" classname="ai.anuvad.app.SmokeTest" time="4.142" />
+  <testcase name="settingsEngineeringAndUnmeasuredTelemetryWork" classname="ai.anuvad.app.SmokeTest" time="3.923" />
+  <testcase name="classroomStartsSilentAndRequiresAuthentication" classname="ai.anuvad.app.SmokeTest" time="2.913" />
+  <testcase name="appSurvivesActivityRecreation" classname="ai.anuvad.app.SmokeTest" time="2.979" />
+</testsuite>

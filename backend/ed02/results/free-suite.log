@@ -1,0 +1,55 @@
+glossary: 50 terms; target terms not in glossary: ['molecule']
+idle noise: {'seconds': 5.0, 'speech_starts': 0, 'answers': 0}
+u01 ERROR no answer audio
+u02 ERROR no answer audio
+u03 ERROR no answer audio
+u04 hi-IN ttfa=3454.4ms pre=False hits=1/1 :: This algorithm key big, O complexity samchau.
+  BARGE cutoff=22.7ms detect=315.3ms confirmed=True stale=0 followup_ttfa=2194.1
+u05 mr-IN ttfa=3159.7ms pre=False hits=1/1 :: recursion, and iteration, are there?
+u06 hi-IN ttfa=1781.1ms pre=False hits=2/2 :: acceleration, and velocity of acceleration and velocity of acceleration.
+  BARGE cutoff=34.0ms detect=223.7ms confirmed=True stale=0 followup_ttfa=1955.6
+u07 mr-IN ttfa=1335.4ms pre=False hits=2/2 :: entropy आणि enthalpy चा अर्थ सूपय भाशेचा.
+u08 hi-IN ttfa=1780.4ms pre=False hits=1/1 :: derivative से कर्व की How do people get to know?
+  BARGE cutoff=30.7ms detect=182.5ms confirmed=True stale=0 followup_ttfa=1503.9
+u09 mr-IN ttfa=1103.0ms pre=True hits=1/1 :: Integral Vaproon, Vakra Khalilik Shetra, phal, kaset, kaadhai, tze.
+u10 hi-IN ttfa=1474.4ms pre=False hits=1/1 :: इस घटना की probability कैसे निकालेंगे?
+  BARGE cutoff=42.8ms detect=217.7ms confirmed=True stale=0 followup_ttfa=1655.8
+u11 mr-IN ttfa=1901.9ms pre=False hits=1/1 :: vector-치, disha, and magnitude, kashi, tharauta.
+u12 hi-IN ttfa=1189.7ms pre=False hits=0/1 :: Okay. अगर में मोमेंटम क्यों कंजर्व होता है?
+  BARGE cutoff=6.8ms detect=190.7ms confirmed=True stale=0 followup_ttfa=1324.7
+u13 mr-IN ttfa=993.6ms pre=True hits=1/1 :: Resistance wildflower current kasa badal to.
+u14 hi-IN ttfa=1692.9ms pre=False hits=2/2 :: voltage, and force.
+  BARGE cutoff=4.4ms detect=318.4ms confirmed=True stale=0 followup_ttfa=1193.8
+u15 mr-IN ttfa=2312.7ms pre=True hits=1/1 :: molecule, and atom, or the other thing is different.
+u16 hi-IN ttfa=2048.6ms pre=False hits=1/1 :: catalyst reaction की guti कैसे बदलता है?
+  BARGE cutoff=1.4ms detect=397.5ms confirmed=True stale=0 followup_ttfa=1812.3
+u17 mr-IN ttfa=2127.4ms pre=True hits=1/1 :: equilibrium, badalya, and reaction, kornita, addition, is a threat.
+u18 hi-IN ttfa=1886.7ms pre=False hits=2/2 :: Oxidation में electron क्यों निकलता है?
+  BARGE cutoff=12.1ms detect=387.3ms confirmed=True stale=0 followup_ttfa=1833.4
+u19 mr-IN ttfa=1363.2ms pre=True hits=1/1 :: binary search la sorted array का Lacto.
+u20 hi-IN ttfa=1023.1ms pre=True hits=0/1 :: Allymorphism, a small code example.
+  BARGE cutoff=9.0ms detect=204.9ms confirmed=True stale=0 followup_ttfa=1407.8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ANUVAD AI\backend\ed02\suite.py", line 554, in <module>
+    asyncio.run(main())
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "D:\ANUVAD AI\backend\ed02\suite.py", line 541, in main
+    recall = await run_recall(args, utts, audio, glossary)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ANUVAD AI\backend\ed02\suite.py", line 464, in run_recall
+    res[cond] = await stt_once(http, args.language, pcm, None if cond == 'none' else glossary)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ANUVAD AI\backend\ed02\suite.py", line 436, in stt_once
+    raise RuntimeError(f'Sarvam: {fatal[0]}')
+RuntimeError: Sarvam: Credits exhausted. Visit the API Dashboard to review and manage your subscription.
+exit=1

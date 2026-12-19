@@ -1,0 +1,20 @@
+{
+  "package": "com.anuvad.in",
+  "firebase_project": "anuvad-aii",
+  "firebase_build_fields_present": true,
+  "backend_admin_project_matches": true,
+  "server_secret_scan_passed": [
+    "app-debug.apk",
+    "AnuvadAI-source.zip"
+  ],
+  "git_ignore_verified": [
+    "anuvad-aii-firebase-adminsdk-fbsvc-0d2ef54eb4.json",
+    "google-services (3).json",
+    "android/app/google-services.json",
+    "backend/.secrets/firebase-admin.json",
+    "backend/.env",
+    "android/local.properties"
+  ],
+  "livekit_missing": [],
+  "github_upload_performed": false
+}

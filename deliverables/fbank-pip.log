@@ -1,0 +1,14 @@
+Collecting kaldi-native-fbank==1.24.0
+  Using cached kaldi_native_fbank-1.24.0-cp312-cp312-win_amd64.whl.metadata (4.7 kB)
+Using cached kaldi_native_fbank-1.24.0-cp312-cp312-win_amd64.whl (435 kB)
+Installing collected packages: kaldi-native-fbank
+Successfully installed kaldi-native-fbank-1.24.0
+python.exe : 
+At line:2 char:1
++ & backend\.venv\Scripts\python.exe -m pip install kaldi-native-fbank= ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\ANUVAD AI\backend\.venv\Scripts\python.exe -m pip install --upgrade pip

@@ -1,0 +1,105 @@
+glossary: 50 terms; target terms not in glossary: ['molecule']
+idle noise: {'seconds': 10.0, 'speech_starts': 0, 'answers': 0}
+u01 mr-IN ttfa=84.2ms pre=True hits=1/1 :: Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?
+u02 hi-IN ttfa=588.8ms pre=False hits=2/2 :: इस matrix. का। eigenvalue क्या बताता है?
+  BARGE cutoff=45.0ms detect=292.6ms confirmed=True stale=0 followup_ttfa=369.6
+u03 mr-IN ttfa=854.0ms pre=True hits=1/1 :: Kirchhoff का नियम circuit में कैसे वापरायचा?
+u04 hi-IN ttfa=685.0ms pre=True hits=1/1 :: इस algorithm की Big-O. ओ complexity समझाइए।
+  BARGE cutoff=19.7ms detect=361.0ms confirmed=True stale=0 followup_ttfa=492.3
+u05 mr-IN ttfa=722.8ms pre=True hits=1/1 :: recursion आणि iteration यात काय फरक आहे?
+u06 hi-IN ttfa=438.9ms pre=True hits=2/2 :: acceleration और velocity का फर्क। उदाहरण से बताओ।
+  BARGE cutoff=22.0ms detect=398.9ms confirmed=True stale=0 followup_ttfa=506.1
+u07 mr-IN ttfa=463.1ms pre=True hits=2/2 :: entropy आणि enthalpy का अर्थ सोप्या भाषा में सांग।
+u08 hi-IN ttfa=570.6ms pre=True hits=1/1 :: derivative से curve की slope. कैसे मिलती है?
+  BARGE cutoff=21.6ms detect=198.5ms confirmed=True stale=0 followup_ttfa=152.4
+u09 mr-IN ttfa=845.5ms pre=False hits=1/1 :: integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?
+u10 hi-IN ttfa=595.7ms pre=False hits=1/1 :: इस घटना की probability कैसे निकालेंगे?
+  BARGE cutoff=20.4ms detect=179.5ms confirmed=True stale=0 followup_ttfa=963.1
+u11 mr-IN ttfa=386.2ms pre=True hits=1/1 :: vector की दिशा और magnitude कैसे ठरवतात?
+u12 hi-IN ttfa=373.3ms pre=True hits=1/1 :: कर में momentum क्यों conserve होता है?
+  BARGE cutoff=21.7ms detect=290.2ms confirmed=True stale=0 followup_ttfa=578.0
+u13 mr-IN ttfa=489.7ms pre=False hits=1/1 :: resistance बढ़ने पर current कैसे बदलता है?
+u14 hi-IN ttfa=474.6ms pre=True hits=2/2 :: voltage और force में क्या संबंध है?
+  BARGE cutoff=21.5ms detect=213.1ms confirmed=True stale=0 followup_ttfa=498.9
+u15 mr-IN ttfa=448.6ms pre=True hits=1/1 :: molecule और atom यात फरक काय आहे?
+u16 hi-IN ttfa=2583.2ms pre=False hits=1/1 :: catalyst reaction की गति। कैसे बदलता है?
+  BARGE cutoff=21.7ms detect=1478.5ms confirmed=True stale=0 followup_ttfa=338.9
+u17 mr-IN ttfa=406.1ms pre=True hits=1/1 :: equilibrium बदलल्यावर reaction कोणत्या दिशा ने जाते?
+u18 hi-IN ttfa=485.6ms pre=True hits=2/2 :: oxidation में electron क्यों निकलता है?
+  BARGE cutoff=39.3ms detect=179.7ms confirmed=True stale=0 followup_ttfa=516.3
+u19 mr-IN ttfa=429.8ms pre=True hits=1/1 :: binary search ला. sorted array का। लागता।
+u20 hi-IN ttfa=565.8ms pre=True hits=1/1 :: polymorphism का एक। छोटा code example समझाओ।
+  BARGE cutoff=45.8ms detect=167.8ms confirmed=True stale=0 followup_ttfa=721.0
+recall u01: none 1/1 keyterms 1/1 | Dijkstra algorithm graph-मध्ये shortest path कसा शोधतो?
+recall u02: none 2/2 keyterms 2/2 | इस matrix का eigenvalue क्या बताता है?
+recall u03: none 1/1 keyterms 1/1 | Kirchhoff का नियम circuit में कैसे वापरायचा?
+recall u04: none 1/1 keyterms 1/1 | इस algorithm की Big-O complexity समझाओ।
+recall u05: none 1/1 keyterms 1/1 | recursion आणि iteration यात काय फरक आहे?
+recall u06: none 2/2 keyterms 2/2 | acceleration और velocity का फर्क उदाहरण से बताओ।
+recall u07: none 2/2 keyterms 2/2 | Entropy और enthalpy का अर्थ सोप्या भाषा में सांग।
+recall u08: none 1/1 keyterms 1/1 | derivative से curve की slope कैसे मिलती है?
+recall u09: none 1/1 keyterms 0/1 | 
+recall u10: none 1/1 keyterms 1/1 | इस घटना की probability कैसे निकालेंगे?
+recall u11: none 1/1 keyterms 1/1 | vector की दिशा और magnitude कैसे ठरवतात?
+recall u12: none 1/1 keyterms 1/1 | टक्कर में momentum क्यों conserve होता है?
+recall u13: none 1/1 keyterms 1/1 | resistance बढ़ने पर current कैसे बदलता है?
+recall u14: none 2/2 keyterms 2/2 | Voltage और Force में क्या संबंध है?
+recall u15: none 1/1 keyterms 1/1 | molecule और atom यात फरक काय आहे?
+recall u16: none 1/1 keyterms 1/1 | catalyst reaction की गति कैसे बदलता है?
+recall u17: none 1/1 keyterms 1/1 | equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?
+recall u18: none 0/2 keyterms 0/2 | 
+recall u19: none 1/1 keyterms 1/1 | binary search-ला sorted array का लगता है?
+recall u20: none 1/1 keyterms 1/1 | Polymorphism का एक छोटा code example समझाओ।
+{
+ "snr_db": 10.0,
+ "echo_db": -25.0,
+ "language_code": "hi-IN",
+ "source": "synthetic (Bulbul learner voices, not tutor voice)",
+ "pipeline": {
+  "utterances": 20,
+  "answered": 20,
+  "ttfa_p50_ms": 485.6,
+  "ttfa_p95_ms": 854.0,
+  "ttfa_max_ms": 2583.2,
+  "ttfa_all_turns_p50_ms": 492.3,
+  "ttfa_all_turns_p95_ms": 963.1,
+  "server_ttfa_p50_ms": 474.1,
+  "true_speech_end_to_vad_end_p50_ms": 380.7,
+  "preemptive_share": 0.75,
+  "barge_tests": 10,
+  "barge_detected": 10,
+  "barge_cutoff_p50_ms": 21.7,
+  "barge_cutoff_max_ms": 45.8,
+  "barge_onset_to_speech_start_p50_ms": 213.1,
+  "stale_samples_played_total": 0,
+  "pipeline_term_recall_raw": 1.0,
+  "pipeline_term_recall_corrected": 1.0,
+  "idle_noise": {
+   "seconds": 10.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  },
+  "providers": {
+   "stt": "sarvam saaras:v4",
+   "llm": "sarvam sarvam-105b",
+   "tts": "sarvam bulbul:v4-flash"
+  },
+  "languages_detected": [
+   "hi-IN",
+   "mr-IN"
+  ]
+ },
+ "recall": {
+  "total_terms": 25,
+  "recall_none": 0.92,
+  "recall_keyterms": 0.88
+ }
+}
+results: D:\ANUVAD AI\backend\ed02\results\suite-20261218-184516.json
+exit=0

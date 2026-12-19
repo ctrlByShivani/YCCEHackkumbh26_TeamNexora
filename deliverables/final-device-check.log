@@ -1,0 +1,23 @@
+Performing Streamed Install
+
+Success
+
+
+Starting: Intent { cmp=ai.anuvad.app/.MainActivity }
+
+Status: ok
+
+LaunchState: COLD
+
+Activity: ai.anuvad.app/.MainActivity
+
+TotalTime: 3241
+
+WaitTime: 3243
+
+Complete
+
+
+PASS: language change, idle classroom, settings, dark/light theme, real backend health and unknown telemetry.
+PASS: 320 dp with 1.5x font, landscape and tablet idle classroom controls present.
+PASS: final APK installation, launch, manual UI flow and responsive profile.

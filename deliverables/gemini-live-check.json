@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "bg_idle_ignored": true,
+  "first_audio_after_speech_ms": -4147,
+  "server_first_frame_ms": 1015.0,
+  "audio_frames_24k": 784,
+  "tutor_transcript": "To calculate force, I need a bit more information. Could you tell me the mass of the object and its acceleration, or perhaps the change in momentum over time? What values do you have?"
+}

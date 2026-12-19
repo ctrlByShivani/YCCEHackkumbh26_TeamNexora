@@ -1,0 +1,52 @@
+Synthesizing licensed-provider test fixture: shubh_en_ads
+Synthesizing licensed-provider test fixture: aparna_en_edtech
+Synthesizing licensed-provider test fixture: ashwin_en_sports
+Synthesizing licensed-provider test fixture: shubh_en_ads
+Synthesizing licensed-provider test fixture: shubh_en_ads
+Synthesizing licensed-provider test fixture: shubh_en_ads
+Connecting real VoiceLock WebRTC room
+Testing background-only rejection
+Testing verified student calculation
+Testing background speech during tutor output
+Testing genuine student interruption
+{
+  "kind": "live WebRTC room with real VoiceLock + Sarvam + SymPy",
+  "checks": {
+    "bg_idle_ignored": true,
+    "primary_physics_12N": true,
+    "tutor_1_answer": "The force is 12 Newtons. Using Newton's Second Law, F = m * a, where m is mass in kilograms and a is acceleration in meters per second squared. Substituting 4 kg and 3 m/s^2 gives 12 N, which is dimensionally consistent as kg*m/s^2.",
+    "bg_during_ai_no_cancel": true,
+    "genuine_barge_cancelled": true,
+    "loud_audio_frames": 3364,
+    "voice_stats_events": [
+      {
+        "similarity": null,
+        "threshold": 0.36,
+        "snr_db": -10.0,
+        "accepted_events": 3,
+        "rejected_events": 2,
+        "false_interruptions": 2,
+        "recalibrate_recommended": true
+      },
+      {
+        "similarity": null,
+        "threshold": 0.36,
+        "snr_db": -10.0,
+        "accepted_events": 3,
+        "rejected_events": 2,
+        "false_interruptions": 2,
+        "recalibrate_recommended": true
+      },
+      {
+        "similarity": null,
+        "threshold": 0.36,
+        "snr_db": -10.0,
+        "accepted_events": 3,
+        "rejected_events": 2,
+        "false_interruptions": 2,
+        "recalibrate_recommended": true
+      }
+    ]
+  },
+  "status": "PASS"
+}

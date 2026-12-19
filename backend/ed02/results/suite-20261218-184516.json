@@ -1,0 +1,1440 @@
+{
+ "summary": {
+  "snr_db": 10.0,
+  "echo_db": -25.0,
+  "language_code": "hi-IN",
+  "source": "synthetic (Bulbul learner voices, not tutor voice)",
+  "pipeline": {
+   "utterances": 20,
+   "answered": 20,
+   "ttfa_p50_ms": 485.6,
+   "ttfa_p95_ms": 854.0,
+   "ttfa_max_ms": 2583.2,
+   "ttfa_all_turns_p50_ms": 492.3,
+   "ttfa_all_turns_p95_ms": 963.1,
+   "server_ttfa_p50_ms": 474.1,
+   "true_speech_end_to_vad_end_p50_ms": 380.7,
+   "preemptive_share": 0.75,
+   "barge_tests": 10,
+   "barge_detected": 10,
+   "barge_cutoff_p50_ms": 21.7,
+   "barge_cutoff_max_ms": 45.8,
+   "barge_onset_to_speech_start_p50_ms": 213.1,
+   "stale_samples_played_total": 0,
+   "pipeline_term_recall_raw": 1.0,
+   "pipeline_term_recall_corrected": 1.0,
+   "idle_noise": {
+    "seconds": 10.0,
+    "speech_starts": 0,
+    "answers": 0
+   },
+   "false_speech_starts_during_session": 0,
+   "false_barge_pauses": 0,
+   "keyterm_injection": {
+    "terms": 50,
+    "provider_acks": 1
+   },
+   "providers": {
+    "stt": "sarvam saaras:v4",
+    "llm": "sarvam sarvam-105b",
+    "tts": "sarvam bulbul:v4-flash"
+   },
+   "languages_detected": [
+    "hi-IN",
+    "mr-IN"
+   ]
+  },
+  "recall": {
+   "total_terms": 25,
+   "recall_none": 0.92,
+   "recall_keyterms": 0.88
+  }
+ },
+ "pipeline": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "reference": "Dijkstra algorithm graph मध्ये shortest path कसा शोधतो?",
+    "turn": 1,
+    "transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "raw_transcript": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.62,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 1121.0,
+    "ttfa_ms": 84.2,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599149372.0803,
+     "turn": 1,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": false,
+     "t_speech_end": 1797599149288.7402,
+     "stt_final_after_soft_end_ms": 143.9,
+     "stt_final_after_speech_end_ms": -576.6,
+     "llm_first_token_ms": 455.3,
+     "tts_first_audio_after_text_ms": 174.9,
+     "server_ttfa_ms": 83.3,
+     "lang": "mr-IN",
+     "code_mix": 0.62,
+     "recv": 1797599149.3733675
+    },
+    "raw_hits": [
+     "Dijkstra"
+    ],
+    "hits": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "reference": "इस matrix का eigenvalue क्या बताता है?",
+    "turn": 2,
+    "transcript": "इस matrix. का। eigenvalue क्या बताता है?",
+    "raw_transcript": "इस matrix. का। eigenvalue क्या बताता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 595.1,
+    "ttfa_ms": 588.8,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599173479.5535,
+     "turn": 2,
+     "preemptive": false,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599172891.1682,
+     "stt_final_after_soft_end_ms": 255.3,
+     "stt_final_after_speech_end_ms": 8.4,
+     "llm_first_token_ms": 258.2,
+     "tts_first_audio_after_text_ms": 197.8,
+     "server_ttfa_ms": 588.4,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599173.480152
+    },
+    "raw_hits": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "hits": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "reference": "Kirchhoff चा नियम circuit मध्ये कसा वापरायचा?",
+    "turn": 4,
+    "transcript": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "raw_transcript": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 340.9,
+    "ttfa_ms": 854.0,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599201367.8955,
+     "turn": 4,
+     "preemptive": true,
+     "hedged": true,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599200514.4336,
+     "stt_final_after_soft_end_ms": 200.7,
+     "stt_final_after_speech_end_ms": -59.7,
+     "llm_first_token_ms": 487.6,
+     "tts_first_audio_after_text_ms": 327.6,
+     "server_ttfa_ms": 853.5,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599201.3685393
+    },
+    "raw_hits": [
+     "Kirchhoff"
+    ],
+    "hits": [
+     "Kirchhoff"
+    ]
+   },
+   {
+    "id": "u04",
+    "language": "hi-IN",
+    "terms": [
+     "Big-O"
+    ],
+    "reference": "इस algorithm की Big-O complexity समझाओ.",
+    "turn": 6,
+    "transcript": "इस algorithm की Big-O. ओ complexity समझाइए।",
+    "raw_transcript": "इस algorithm की Big-O. ओ complexity समझाइए।",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.5,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 280.3,
+    "ttfa_ms": 685.0,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599223738.79,
+     "turn": 6,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599223073.6975,
+     "stt_final_after_soft_end_ms": 196.5,
+     "stt_final_after_speech_end_ms": -63.4,
+     "llm_first_token_ms": 344.6,
+     "tts_first_audio_after_text_ms": 283.3,
+     "server_ttfa_ms": 665.1,
+     "lang": "hi-IN",
+     "code_mix": 0.5,
+     "recv": 1797599223.7393832
+    },
+    "raw_hits": [
+     "Big-O"
+    ],
+    "hits": [
+     "Big-O"
+    ]
+   },
+   {
+    "id": "u05",
+    "language": "mr-IN",
+    "terms": [
+     "recursion"
+    ],
+    "reference": "recursion आणि iteration यात काय फरक आहे?",
+    "turn": 8,
+    "transcript": "recursion आणि iteration यात काय फरक आहे?",
+    "raw_transcript": "recursion आणि iteration यात काय फरक आहे?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 600.4,
+    "ttfa_ms": 722.8,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599252559.2722,
+     "turn": 8,
+     "preemptive": true,
+     "hedged": true,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599251854.9338,
+     "stt_final_after_soft_end_ms": 218.5,
+     "stt_final_after_speech_end_ms": -42.3,
+     "llm_first_token_ms": 485.9,
+     "tts_first_audio_after_text_ms": 209.4,
+     "server_ttfa_ms": 704.3,
+     "lang": "mr-IN",
+     "code_mix": 0.29,
+     "recv": 1797599252.5592723
+    },
+    "raw_hits": [
+     "recursion"
+    ],
+    "hits": [
+     "recursion"
+    ]
+   },
+   {
+    "id": "u06",
+    "language": "hi-IN",
+    "terms": [
+     "acceleration",
+     "velocity"
+    ],
+    "reference": "acceleration और velocity का फर्क उदाहरण से बताओ.",
+    "turn": 10,
+    "transcript": "acceleration और velocity का फर्क। उदाहरण से बताओ।",
+    "raw_transcript": "acceleration और velocity का फर्क। उदाहरण से बताओ।",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.25,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 361.4,
+    "ttfa_ms": 438.9,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599272351.2124,
+     "turn": 10,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599271913.8843,
+     "stt_final_after_soft_end_ms": 143.9,
+     "stt_final_after_speech_end_ms": -114.9,
+     "llm_first_token_ms": 294.5,
+     "tts_first_audio_after_text_ms": 213.9,
+     "server_ttfa_ms": 437.3,
+     "lang": "hi-IN",
+     "code_mix": 0.25,
+     "recv": 1797599272.3517902
+    },
+    "raw_hits": [
+     "acceleration",
+     "velocity"
+    ],
+    "hits": [
+     "acceleration",
+     "velocity"
+    ]
+   },
+   {
+    "id": "u07",
+    "language": "mr-IN",
+    "terms": [
+     "entropy",
+     "enthalpy"
+    ],
+    "reference": "entropy आणि enthalpy चा अर्थ सोप्या भाषेत सांग.",
+    "turn": 13,
+    "transcript": "entropy आणि enthalpy का अर्थ सोप्या भाषा में सांग।",
+    "raw_transcript": "entropy आणि enthalpy का अर्थ सोप्या भाषा में सांग।",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.22,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 400.9,
+    "ttfa_ms": 463.1,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599296779.4153,
+     "turn": 13,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599296334.34,
+     "stt_final_after_soft_end_ms": 172.0,
+     "stt_final_after_speech_end_ms": -88.1,
+     "llm_first_token_ms": 310.5,
+     "tts_first_audio_after_text_ms": 154.2,
+     "server_ttfa_ms": 445.1,
+     "lang": "mr-IN",
+     "code_mix": 0.22,
+     "recv": 1797599296.7800024
+    },
+    "raw_hits": [
+     "entropy",
+     "enthalpy"
+    ],
+    "hits": [
+     "entropy",
+     "enthalpy"
+    ]
+   },
+   {
+    "id": "u08",
+    "language": "hi-IN",
+    "terms": [
+     "derivative"
+    ],
+    "reference": "derivative से curve की slope कैसे मिलती है?",
+    "turn": 15,
+    "transcript": "derivative से curve की slope. कैसे मिलती है?",
+    "raw_transcript": "derivative से curve की slope. कैसे मिलती है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.38,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 320.7,
+    "ttfa_ms": 570.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599321763.7373,
+     "turn": 15,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599321193.863,
+     "stt_final_after_soft_end_ms": 160.7,
+     "stt_final_after_speech_end_ms": -99.2,
+     "llm_first_token_ms": 377.0,
+     "tts_first_audio_after_text_ms": 205.2,
+     "server_ttfa_ms": 569.9,
+     "lang": "hi-IN",
+     "code_mix": 0.38,
+     "recv": 1797599321.764915
+    },
+    "raw_hits": [
+     "derivative"
+    ],
+    "hits": [
+     "derivative"
+    ]
+   },
+   {
+    "id": "u09",
+    "language": "mr-IN",
+    "terms": [
+     "integral"
+    ],
+    "reference": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "turn": 17,
+    "transcript": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "raw_transcript": "integral वापरून वक्राखालील क्षेत्रफळ कसे काढायचे?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.17,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 382.0,
+    "ttfa_ms": 845.5,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599349238.966,
+     "turn": 17,
+     "preemptive": false,
+     "hedged": true,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599348414.54,
+     "stt_final_after_soft_end_ms": 313.5,
+     "stt_final_after_speech_end_ms": 72.3,
+     "llm_first_token_ms": 468.6,
+     "tts_first_audio_after_text_ms": 267.5,
+     "server_ttfa_ms": 824.4,
+     "lang": "mr-IN",
+     "code_mix": 0.17,
+     "recv": 1797599349.2395618
+    },
+    "raw_hits": [
+     "integral"
+    ],
+    "hits": [
+     "integral"
+    ]
+   },
+   {
+    "id": "u10",
+    "language": "hi-IN",
+    "terms": [
+     "probability"
+    ],
+    "reference": "इस घटना की probability कैसे निकालेंगे?",
+    "turn": 18,
+    "transcript": "इस घटना की probability कैसे निकालेंगे?",
+    "raw_transcript": "इस घटना की probability कैसे निकालेंगे?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.17,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 1960.2,
+    "ttfa_ms": 595.7,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599370368.609,
+     "turn": 18,
+     "preemptive": false,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599369773.4373,
+     "stt_final_after_soft_end_ms": 305.4,
+     "stt_final_after_speech_end_ms": 46.2,
+     "llm_first_token_ms": 317.7,
+     "tts_first_audio_after_text_ms": 172.9,
+     "server_ttfa_ms": 595.2,
+     "lang": "hi-IN",
+     "code_mix": 0.17,
+     "recv": 1797599370.369188
+    },
+    "raw_hits": [
+     "probability"
+    ],
+    "hits": [
+     "probability"
+    ]
+   },
+   {
+    "id": "u11",
+    "language": "mr-IN",
+    "terms": [
+     "vector"
+    ],
+    "reference": "vector ची दिशा आणि magnitude कशी ठरवतात?",
+    "turn": 20,
+    "transcript": "vector की दिशा और magnitude कैसे ठरवतात?",
+    "raw_transcript": "vector की दिशा और magnitude कैसे ठरवतात?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 401.1,
+    "ttfa_ms": 386.2,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599399839.5105,
+     "turn": 20,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599399454.0513,
+     "stt_final_after_soft_end_ms": 137.0,
+     "stt_final_after_speech_end_ms": -102.1,
+     "llm_first_token_ms": 275.8,
+     "tts_first_audio_after_text_ms": 192.5,
+     "server_ttfa_ms": 385.5,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599399.8401096
+    },
+    "raw_hits": [
+     "vector"
+    ],
+    "hits": [
+     "vector"
+    ]
+   },
+   {
+    "id": "u12",
+    "language": "hi-IN",
+    "terms": [
+     "momentum"
+    ],
+    "reference": "टक्कर में momentum क्यों conserve होता है?",
+    "turn": 21,
+    "transcript": "कर में momentum क्यों conserve होता है?",
+    "raw_transcript": "कर में momentum क्यों conserve होता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 340.8,
+    "ttfa_ms": 373.3,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599417068.6663,
+     "turn": 21,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599416713.768,
+     "stt_final_after_soft_end_ms": 160.3,
+     "stt_final_after_speech_end_ms": -99.3,
+     "llm_first_token_ms": 227.7,
+     "tts_first_audio_after_text_ms": 177.1,
+     "server_ttfa_ms": 354.3,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599417.0686662
+    },
+    "raw_hits": [
+     "momentum"
+    ],
+    "hits": [
+     "momentum"
+    ]
+   },
+   {
+    "id": "u13",
+    "language": "mr-IN",
+    "terms": [
+     "resistance"
+    ],
+    "reference": "resistance वाढल्यावर current कसा बदलतो?",
+    "turn": 23,
+    "transcript": "resistance बढ़ने पर current कैसे बदलता है?",
+    "raw_transcript": "resistance बढ़ने पर current कैसे बदलता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 422.1,
+    "ttfa_ms": 489.7,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599438604.2795,
+     "turn": 23,
+     "preemptive": false,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599438115.091,
+     "stt_final_after_soft_end_ms": 288.7,
+     "stt_final_after_speech_end_ms": 27.9,
+     "llm_first_token_ms": 274.6,
+     "tts_first_audio_after_text_ms": 155.9,
+     "server_ttfa_ms": 489.2,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599438.6048439
+    },
+    "raw_hits": [
+     "resistance"
+    ],
+    "hits": [
+     "resistance"
+    ]
+   },
+   {
+    "id": "u14",
+    "language": "hi-IN",
+    "terms": [
+     "voltage",
+     "force"
+    ],
+    "reference": "voltage और force में क्या संबंध है?",
+    "turn": 24,
+    "transcript": "voltage और force में क्या संबंध है?",
+    "raw_transcript": "voltage और force में क्या संबंध है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 361.5,
+    "ttfa_ms": 474.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599458248.6558,
+     "turn": 24,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599457774.5955,
+     "stt_final_after_soft_end_ms": 170.3,
+     "stt_final_after_speech_end_ms": -90.7,
+     "llm_first_token_ms": 332.9,
+     "tts_first_audio_after_text_ms": 198.4,
+     "server_ttfa_ms": 474.1,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599458.2492254
+    },
+    "raw_hits": [
+     "voltage",
+     "force"
+    ],
+    "hits": [
+     "voltage",
+     "force"
+    ]
+   },
+   {
+    "id": "u15",
+    "language": "mr-IN",
+    "terms": [
+     "molecule"
+    ],
+    "reference": "molecule आणि atom यात फरक काय आहे?",
+    "turn": 26,
+    "transcript": "molecule और atom यात फरक काय आहे?",
+    "raw_transcript": "molecule और atom यात फरक काय आहे?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 362.0,
+    "ttfa_ms": 448.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599482222.9656,
+     "turn": 26,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599481774.8674,
+     "stt_final_after_soft_end_ms": 182.8,
+     "stt_final_after_speech_end_ms": -77.3,
+     "llm_first_token_ms": 272.7,
+     "tts_first_audio_after_text_ms": 192.8,
+     "server_ttfa_ms": 448.1,
+     "lang": "mr-IN",
+     "code_mix": 0.29,
+     "recv": 1797599482.223549
+    },
+    "raw_hits": [
+     "molecule"
+    ],
+    "hits": [
+     "molecule"
+    ]
+   },
+   {
+    "id": "u16",
+    "language": "hi-IN",
+    "terms": [
+     "catalyst"
+    ],
+    "reference": "catalyst reaction की गति कैसे बदलता है?",
+    "turn": 27,
+    "transcript": "catalyst reaction की गति। कैसे बदलता है?",
+    "raw_transcript": "catalyst reaction की गति। कैसे बदलता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.29,
+    "preemptive": false,
+    "true_end_to_vad_end_ms": 380.7,
+    "ttfa_ms": 2583.2,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599505557.0806,
+     "turn": 27,
+     "preemptive": false,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599502974.228,
+     "stt_final_after_soft_end_ms": 378.9,
+     "stt_final_after_speech_end_ms": 138.0,
+     "llm_first_token_ms": 289.2,
+     "tts_first_audio_after_text_ms": 1878.8,
+     "server_ttfa_ms": 2582.9,
+     "lang": "hi-IN",
+     "code_mix": 0.29,
+     "recv": 1797599505.5576603
+    },
+    "raw_hits": [
+     "catalyst"
+    ],
+    "hits": [
+     "catalyst"
+    ]
+   },
+   {
+    "id": "u17",
+    "language": "mr-IN",
+    "terms": [
+     "equilibrium"
+    ],
+    "reference": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+    "turn": 30,
+    "transcript": "equilibrium बदलल्यावर reaction कोणत्या दिशा ने जाते?",
+    "raw_transcript": "equilibrium बदलल्यावर reaction कोणत्या दिशा ने जाते?",
+    "lang_detected": "mr-IN",
+    "code_mix": 0.29,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 302.7,
+    "ttfa_ms": 406.1,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599528739.8745,
+     "turn": 30,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599528355.312,
+     "stt_final_after_soft_end_ms": 148.7,
+     "stt_final_after_speech_end_ms": -113.1,
+     "llm_first_token_ms": 317.3,
+     "tts_first_audio_after_text_ms": 155.5,
+     "server_ttfa_ms": 384.6,
+     "lang": "mr-IN",
+     "code_mix": 0.29,
+     "recv": 1797599528.7398746
+    },
+    "raw_hits": [
+     "equilibrium"
+    ],
+    "hits": [
+     "equilibrium"
+    ]
+   },
+   {
+    "id": "u18",
+    "language": "hi-IN",
+    "terms": [
+     "oxidation",
+     "electron"
+    ],
+    "reference": "oxidation में electron क्यों निकलता है?",
+    "turn": 31,
+    "transcript": "oxidation में electron क्यों निकलता है?",
+    "raw_transcript": "oxidation में electron क्यों निकलता है?",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.33,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 420.4,
+    "ttfa_ms": 485.6,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599549178.8264,
+     "turn": 31,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599548714.171,
+     "stt_final_after_soft_end_ms": 128.3,
+     "stt_final_after_speech_end_ms": -131.9,
+     "llm_first_token_ms": 291.9,
+     "tts_first_audio_after_text_ms": 183.5,
+     "server_ttfa_ms": 464.7,
+     "lang": "hi-IN",
+     "code_mix": 0.33,
+     "recv": 1797599549.1794286
+    },
+    "raw_hits": [
+     "oxidation",
+     "electron"
+    ],
+    "hits": [
+     "oxidation",
+     "electron"
+    ]
+   },
+   {
+    "id": "u19",
+    "language": "mr-IN",
+    "terms": [
+     "binary search"
+    ],
+    "reference": "binary search ला sorted array का लागतो?",
+    "turn": 35,
+    "transcript": "binary search ला. sorted array का। लागता।",
+    "raw_transcript": "binary search ला. sorted array का। लागता।",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.57,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 353.1,
+    "ttfa_ms": 429.8,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599579473.0273,
+     "turn": 35,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599579066.1367,
+     "stt_final_after_soft_end_ms": 130.7,
+     "stt_final_after_speech_end_ms": -117.1,
+     "llm_first_token_ms": 240.7,
+     "tts_first_audio_after_text_ms": 238.3,
+     "server_ttfa_ms": 406.9,
+     "lang": "hi-IN",
+     "code_mix": 0.57,
+     "recv": 1797599579.473633
+    },
+    "raw_hits": [
+     "binary search"
+    ],
+    "hits": [
+     "binary search"
+    ]
+   },
+   {
+    "id": "u20",
+    "language": "hi-IN",
+    "terms": [
+     "polymorphism"
+    ],
+    "reference": "polymorphism का एक छोटा code example समझाओ.",
+    "turn": 37,
+    "transcript": "polymorphism का एक। छोटा code example समझाओ।",
+    "raw_transcript": "polymorphism का एक। छोटा code example समझाओ।",
+    "lang_detected": "hi-IN",
+    "code_mix": 0.43,
+    "preemptive": true,
+    "true_end_to_vad_end_ms": 423.6,
+    "ttfa_ms": 565.8,
+    "metrics": {
+     "type": "turn_metrics",
+     "t_server": 1797599598783.7493,
+     "turn": 37,
+     "preemptive": true,
+     "hedged": false,
+     "model": "sarvam-105b",
+     "provider": "sarvam",
+     "tts": "sarvam",
+     "tts_socket_warm": true,
+     "t_speech_end": 1797599598218.576,
+     "stt_final_after_soft_end_ms": 213.2,
+     "stt_final_after_speech_end_ms": -60.1,
+     "llm_first_token_ms": 279.9,
+     "tts_first_audio_after_text_ms": 272.9,
+     "server_ttfa_ms": 565.2,
+     "lang": "hi-IN",
+     "code_mix": 0.43,
+     "recv": 1797599598.784349
+    },
+    "raw_hits": [
+     "polymorphism"
+    ],
+    "hits": [
+     "polymorphism"
+    ]
+   }
+  ],
+  "barges": [
+   {
+    "turn": 2,
+    "interrupt": "int00",
+    "onset_to_speech_start_ms": 292.6,
+    "cutoff_ms": 45.0,
+    "confirmed": true,
+    "confirm_ms": 121.6,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 71,
+    "followup_text": "रुको, Big-O notation फिर से simple तरीके से बताओ।",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 369.6
+   },
+   {
+    "turn": 6,
+    "interrupt": "int01",
+    "onset_to_speech_start_ms": 361.0,
+    "cutoff_ms": 19.7,
+    "confirmed": true,
+    "confirm_ms": 139.0,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 178,
+    "followup_text": "थांबा. recursion का base case म्हणजे क्या?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 492.3
+   },
+   {
+    "turn": 10,
+    "interrupt": "int02",
+    "onset_to_speech_start_ms": 398.9,
+    "cutoff_ms": 22.0,
+    "confirmed": true,
+    "confirm_ms": 141.4,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 274,
+    "followup_text": "1 minute. Dijkstra. और negative weights के साथ काम करता है क्या?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 506.1
+   },
+   {
+    "turn": 15,
+    "interrupt": "int03",
+    "onset_to_speech_start_ms": 198.5,
+    "cutoff_ms": 21.6,
+    "confirmed": true,
+    "confirm_ms": 141.3,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 309,
+    "followup_text": "थांबा थांबा, eigenvalue का उपयोग कुठे होतो?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 152.4
+   },
+   {
+    "turn": 18,
+    "interrupt": "int04",
+    "onset_to_speech_start_ms": 179.5,
+    "cutoff_ms": 20.4,
+    "confirmed": true,
+    "confirm_ms": 201.0,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 399,
+    "followup_text": "रुको Kirchhoff। voltage law का example दो।",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 963.1
+   },
+   {
+    "turn": 21,
+    "interrupt": "int00",
+    "onset_to_speech_start_ms": 290.2,
+    "cutoff_ms": 21.7,
+    "confirmed": true,
+    "confirm_ms": 119.6,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 456,
+    "followup_text": "रुको Big-O notation फिर से simple तरीके से बताओ।",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 578.0
+   },
+   {
+    "turn": 24,
+    "interrupt": "int01",
+    "onset_to_speech_start_ms": 213.1,
+    "cutoff_ms": 21.5,
+    "confirmed": true,
+    "confirm_ms": 119.7,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 548,
+    "followup_text": "थांबा. recursion का base case म्हणजे काय?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 498.9
+   },
+   {
+    "turn": 27,
+    "interrupt": "int02",
+    "onset_to_speech_start_ms": 1478.5,
+    "cutoff_ms": 21.7,
+    "confirmed": true,
+    "confirm_ms": 119.9,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 596,
+    "followup_text": "straw. negative weights के साथ काम करता है क्या?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 338.9
+   },
+   {
+    "turn": 31,
+    "interrupt": "int03",
+    "onset_to_speech_start_ms": 179.7,
+    "cutoff_ms": 39.3,
+    "confirmed": true,
+    "confirm_ms": 139.8,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 653,
+    "followup_text": "थांबा थांबा. eigenvalue का उपयोग कुठे होतो?",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 516.3
+   },
+   {
+    "turn": 37,
+    "interrupt": "int04",
+    "onset_to_speech_start_ms": 167.8,
+    "cutoff_ms": 45.8,
+    "confirmed": true,
+    "confirm_ms": 170.3,
+    "stale_samples_after_cut": 0,
+    "stale_frames_dropped": 692,
+    "followup_text": "रुको Kirchhoff. voltage law का example दो।",
+    "followup_merged_prefix": false,
+    "followup_ttfa_ms": 721.0
+   }
+  ],
+  "idle_noise": {
+   "seconds": 10.0,
+   "speech_starts": 0,
+   "answers": 0
+  },
+  "providers": {
+   "stt": "sarvam saaras:v4",
+   "llm": "sarvam sarvam-105b",
+   "tts": "sarvam bulbul:v4-flash"
+  },
+  "gpu": true,
+  "false_speech_starts_during_session": 0,
+  "false_barge_pauses": 0,
+  "stale_samples_played_total": 0,
+  "keyterm_injection": {
+   "terms": 50,
+   "provider_acks": 1
+  }
+ },
+ "recall": {
+  "rows": [
+   {
+    "id": "u01",
+    "language": "mr-IN",
+    "terms": [
+     "Dijkstra"
+    ],
+    "none": "Dijkstra algorithm graph-मध्ये shortest path कसा खोजतो?",
+    "keyterms": "Dijkstra algorithm graph-मध्ये shortest path कसा शोधतो?",
+    "hits_none": [
+     "Dijkstra"
+    ],
+    "hits_keyterms": [
+     "Dijkstra"
+    ]
+   },
+   {
+    "id": "u02",
+    "language": "hi-IN",
+    "terms": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "none": "इस matrix का eigenvalue क्या बताता है?",
+    "keyterms": "इस matrix का eigenvalue क्या बताता है?",
+    "hits_none": [
+     "matrix",
+     "eigenvalue"
+    ],
+    "hits_keyterms": [
+     "matrix",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "u03",
+    "language": "mr-IN",
+    "terms": [
+     "Kirchhoff"
+    ],
+    "none": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "keyterms": "Kirchhoff का नियम circuit में कैसे वापरायचा?",
+    "hits_none": [
+     "Kirchhoff"
+    ],
+    "hits_keyterms": [
+     "Kirchhoff"
+    ]
+   },
+   {
+    "id": "u04",
+    "language": "hi-IN",
+    "terms": [
+     "Big-O"
+    ],
+    "none": "इस algorithm की Big O complexity समझाओ।",
+    "keyterms": "इस algorithm की Big-O complexity समझाओ।",
+    "hits_none": [
+     "Big-O"
+    ],
+    "hits_keyterms": [
+     "Big-O"
+    ]
+   },
+   {
+    "id": "u05",
+    "language": "mr-IN",
+    "terms": [
+     "recursion"
+    ],
+    "none": "recursion आणि iteration यात काय फरक आहे?",
+    "keyterms": "recursion आणि iteration यात काय फरक आहे?",
+    "hits_none": [
+     "recursion"
+    ],
+    "hits_keyterms": [
+     "recursion"
+    ]
+   },
+   {
+    "id": "u06",
+    "language": "hi-IN",
+    "terms": [
+     "acceleration",
+     "velocity"
+    ],
+    "none": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+    "keyterms": "acceleration और velocity का फर्क उदाहरण से बताओ।",
+    "hits_none": [
+     "acceleration",
+     "velocity"
+    ],
+    "hits_keyterms": [
+     "acceleration",
+     "velocity"
+    ]
+   },
+   {
+    "id": "u07",
+    "language": "mr-IN",
+    "terms": [
+     "entropy",
+     "enthalpy"
+    ],
+    "none": "Entropy और enthalpy का अर्थ सोप्या भाषा में सांग।",
+    "keyterms": "Entropy और enthalpy का अर्थ सोप्या भाषा में सांग।",
+    "hits_none": [
+     "entropy",
+     "enthalpy"
+    ],
+    "hits_keyterms": [
+     "entropy",
+     "enthalpy"
+    ]
+   },
+   {
+    "id": "u08",
+    "language": "hi-IN",
+    "terms": [
+     "derivative"
+    ],
+    "none": "Derivative से curve की slope कैसे मिलती है?",
+    "keyterms": "derivative से curve की slope कैसे मिलती है?",
+    "hits_none": [
+     "derivative"
+    ],
+    "hits_keyterms": [
+     "derivative"
+    ]
+   },
+   {
+    "id": "u09",
+    "language": "mr-IN",
+    "terms": [
+     "integral"
+    ],
+    "none": "integral वापरून वक्राखालील क्षेत्रफळ कैसे काढायचे?",
+    "keyterms": "",
+    "hits_none": [
+     "integral"
+    ],
+    "hits_keyterms": []
+   },
+   {
+    "id": "u10",
+    "language": "hi-IN",
+    "terms": [
+     "probability"
+    ],
+    "none": "इस घटना की probability कैसे निकालेंगे?",
+    "keyterms": "इस घटना की probability कैसे निकालेंगे?",
+    "hits_none": [
+     "probability"
+    ],
+    "hits_keyterms": [
+     "probability"
+    ]
+   },
+   {
+    "id": "u11",
+    "language": "mr-IN",
+    "terms": [
+     "vector"
+    ],
+    "none": "Vector की दिशा और magnitude कैसे तय करते?",
+    "keyterms": "vector की दिशा और magnitude कैसे ठरवतात?",
+    "hits_none": [
+     "vector"
+    ],
+    "hits_keyterms": [
+     "vector"
+    ]
+   },
+   {
+    "id": "u12",
+    "language": "hi-IN",
+    "terms": [
+     "momentum"
+    ],
+    "none": "टक्कर में momentum क्यों conserve होता है?",
+    "keyterms": "टक्कर में momentum क्यों conserve होता है?",
+    "hits_none": [
+     "momentum"
+    ],
+    "hits_keyterms": [
+     "momentum"
+    ]
+   },
+   {
+    "id": "u13",
+    "language": "mr-IN",
+    "terms": [
+     "resistance"
+    ],
+    "none": "Resistance बढ़ने पर current कैसे बदलता है?",
+    "keyterms": "resistance बढ़ने पर current कैसे बदलता है?",
+    "hits_none": [
+     "resistance"
+    ],
+    "hits_keyterms": [
+     "resistance"
+    ]
+   },
+   {
+    "id": "u14",
+    "language": "hi-IN",
+    "terms": [
+     "voltage",
+     "force"
+    ],
+    "none": "Voltage और Force में क्या संबंध है?",
+    "keyterms": "Voltage और Force में क्या संबंध है?",
+    "hits_none": [
+     "voltage",
+     "force"
+    ],
+    "hits_keyterms": [
+     "voltage",
+     "force"
+    ]
+   },
+   {
+    "id": "u15",
+    "language": "mr-IN",
+    "terms": [
+     "molecule"
+    ],
+    "none": "molecule और atom यात फरक क्या है?",
+    "keyterms": "molecule और atom यात फरक काय आहे?",
+    "hits_none": [
+     "molecule"
+    ],
+    "hits_keyterms": [
+     "molecule"
+    ]
+   },
+   {
+    "id": "u16",
+    "language": "hi-IN",
+    "terms": [
+     "catalyst"
+    ],
+    "none": "catalyst reaction की गति कैसे बदलता है?",
+    "keyterms": "catalyst reaction की गति कैसे बदलता है?",
+    "hits_none": [
+     "catalyst"
+    ],
+    "hits_keyterms": [
+     "catalyst"
+    ]
+   },
+   {
+    "id": "u17",
+    "language": "mr-IN",
+    "terms": [
+     "equilibrium"
+    ],
+    "none": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+    "keyterms": "equilibrium बदलल्यावर reaction कोणत्या दिशेने जाते?",
+    "hits_none": [
+     "equilibrium"
+    ],
+    "hits_keyterms": [
+     "equilibrium"
+    ]
+   },
+   {
+    "id": "u18",
+    "language": "hi-IN",
+    "terms": [
+     "oxidation",
+     "electron"
+    ],
+    "none": "",
+    "keyterms": "",
+    "hits_none": [],
+    "hits_keyterms": []
+   },
+   {
+    "id": "u19",
+    "language": "mr-IN",
+    "terms": [
+     "binary search"
+    ],
+    "none": "Binary Search-ला sorted array का लगता है।",
+    "keyterms": "binary search-ला sorted array का लगता है?",
+    "hits_none": [
+     "binary search"
+    ],
+    "hits_keyterms": [
+     "binary search"
+    ]
+   },
+   {
+    "id": "u20",
+    "language": "hi-IN",
+    "terms": [
+     "polymorphism"
+    ],
+    "none": "Polymorphism का एक छोटा code example समझाओ।",
+    "keyterms": "Polymorphism का एक छोटा code example समझाओ।",
+    "hits_none": [
+     "polymorphism"
+    ],
+    "hits_keyterms": [
+     "polymorphism"
+    ]
+   }
+  ],
+  "total_terms": 25,
+  "recall_none": 0.92,
+  "recall_keyterms": 0.88
+ },
+ "glossary": [
+  "Kirchhoff",
+  "Dijkstra",
+  "eigenvalue",
+  "eigenvector",
+  "Big-O",
+  "recursion",
+  "polymorphism",
+  "thermodynamics",
+  "semiconductor",
+  "differentiation",
+  "integration",
+  "electromagnetic induction",
+  "acceleration",
+  "momentum",
+  "entropy",
+  "enthalpy",
+  "derivative",
+  "integral",
+  "matrix",
+  "probability",
+  "catalyst",
+  "equilibrium",
+  "oxidation",
+  "electron",
+  "binary search",
+  "iteration",
+  "algorithm",
+  "graph",
+  "priority queue",
+  "stack",
+  "queue",
+  "inheritance",
+  "linked list",
+  "dynamic programming",
+  "hash table",
+  "time complexity",
+  "velocity",
+  "resistance",
+  "voltage",
+  "current",
+  "force",
+  "Newton",
+  "Ohm",
+  "Faraday",
+  "Lenz",
+  "kinetic energy",
+  "determinant",
+  "vector",
+  "quadratic",
+  "calculus"
+ ],
+ "args": {
+  "url": "ws://127.0.0.1:8765/ws",
+  "only": null,
+  "snr": 10.0,
+  "echo_db": -25.0,
+  "language": "hi-IN",
+  "idle_noise": 10.0,
+  "barge_after": 1.2,
+  "barge": true,
+  "human": false,
+  "limit": 0
+ }
+}

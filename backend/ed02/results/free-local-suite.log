@@ -1,0 +1,19 @@
+glossary: 50 terms; target terms not in glossary: ['molecule']
+idle noise: {'seconds': 5.0, 'speech_starts': 0, 'answers': 0}
+u01 mr-IN ttfa=3255.6ms pre=False hits=0/1 :: ताएक्स्त्रा, ॐ आल्गुरिदम, ्GRAPH में स्योटेस्ट पात का साशुथ
+u02 hi-IN ttfa=2411.8ms pre=False hits=0/2 :: अग, विद्यार्थी है, में आपन अइगन, value क्या बताता है?
+  BARGE cutoff=41.5ms detect=309.1ms confirmed=True stale=0 followup_ttfa=2883.3
+u03 mr-IN ttfa=3734.8ms pre=False hits=0/1 :: किर चाफ्ता नीम सरकेत मदे कसा वाप्रायचा?
+u04 hi-IN ttfa=2125.6ms pre=False hits=0/1 :: इस आलगोरिदम की बिक्ता... Ohm complexity, Sun Show.
+  BARGE cutoff=37.1ms detect=208.9ms confirmed=True stale=0 followup_ttfa=2623.7
+u05 mr-IN ttfa=4172.3ms pre=False hits=0/1 :: रीकर्षन अंि इत्रेशन यात काई पहलागा है
+u06 ERROR no answer audio
+u07 ERROR no answer audio
+u08 hi-IN ttfa=1864.8ms pre=False hits=1/1 :: derivative, curve key. लोप क्या से मिलती है?
+  BARGE cutoff=30.5ms detect=181.6ms confirmed=True stale=0 followup_ttfa=2655.1
+u09 ERROR no answer audio
+u10 hi-IN ttfa=3349.1ms pre=False hits=0/1 :: इस गटना की प्रोबिलती कै से निकालें?
+  BARGE cutoff=29.6ms detect=230.4ms confirmed=True stale=0 followup_ttfa=None
+u11 ERROR no answer audio
+u12 hi-IN ttfa=3098.8ms pre=False hits=0/1 :: कर में, विद्यार्थी होता है?
+exit=127

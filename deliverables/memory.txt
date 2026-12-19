@@ -1,0 +1,65 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1532986 Realtime: 1532986
+
+** MEMINFO in pid 9540 [ai.anuvad.app] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap     8227     8192       24       48     9104    22504    15884     1843
+  Dalvik Heap     5375     5272       88      150     6396     9273     4637     4636
+ Dalvik Other     9407     6012        0        3    13192                           
+        Stack      832      832        0        0      836                           
+       Ashmem       10        0        0        0      608                           
+    Other dev       11        0        8        0      316                           
+     .so mmap     4012      284     1936       17    33708                           
+    .jar mmap     2547        0      640        0    44036                           
+    .apk mmap      354        0      124        0     1500                           
+    .ttf mmap      576        0      448        0      704                           
+    .dex mmap       10        0        0        0      848                           
+    .oat mmap       24        0        0        0     1832                           
+    .art mmap    10540     8700     1564       89    25396                           
+   Other mmap     1769       32       28        0     4420                           
+      Unknown    75551    75544        4        1    76036                           
+        TOTAL   119553   104868     4864      308   218932    31777    20521     6479
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    15536                          31792
+         Native Heap:     8192                           9104
+                Code:     3924                          89908
+               Stack:      832                            836
+            Graphics:        0                              0
+       Private Other:    81248
+              System:     9821
+             Unknown:                                   87292
+ 
+           TOTAL PSS:   119553            TOTAL RSS:   218932       TOTAL SWAP PSS:      308
+ 
+ Objects
+               Views:        6         ViewRootImpl:        1
+         AppContexts:        8           Activities:        1
+              Assets:       21        AssetManagers:        0
+       Local Binders:       17        Proxy Binders:       52
+       Parcel memory:        4         Parcel count:       20
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      336                             30
+ Other (nonmalloced):       75                             56
+ 
+ SQL
+         MEMORY_USED:      176
+  PAGECACHE_OVERFLOW:       50          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       24             21     1    31     2  /data/user/0/ai.anuvad.app/databases/history.db
+         4        8                    0     0     0    (attached) temp
+         4       24             52     3    21     4  /data/user/0/ai.anuvad.app/databases/history.db (1)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+              4            56            60  /data/user/0/ai.anuvad.app/databases/history.db

@@ -1,0 +1,20 @@
+{
+  "project": "anuvad-aii",
+  "package": "com.anuvad.in",
+  "certificates": {
+    "SHA_1": {
+      "status": "registered",
+      "http_status": 200,
+      "fingerprint": "E009D9D71DE8687633C709BEFD90550764D020FA"
+    },
+    "SHA_256": {
+      "status": "registered",
+      "http_status": 200,
+      "fingerprint": "1820642AF219039C15C9C7FCA66A7A310C4981CB5A2255A6827227B2EAD6194F"
+    }
+  },
+  "google_provider_enabled": true,
+  "android_oauth_client_present": true,
+  "web_oauth_client_present": true,
+  "google_provider_status": 200
+}
